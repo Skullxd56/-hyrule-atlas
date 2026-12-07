@@ -39,6 +39,24 @@ const roleLabels = {
   fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO',
   ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE',
 };
+const inhabitantRaces = new Map([
+  ['hylian', 'HYLIANO'], ['hyliano', 'HYLIANO'], ['hyliana', 'HYLIANO'],
+  ['goron', 'GORON'], ['zora', 'ZORA'], ['gerudo', 'GERUDO'], ['kokiri', 'KOKIRI'],
+  ['korok', 'KOLOG'], ['kolog', 'KOLOG'], ['sheikah', 'SHEIKAH'], ['rito', 'ORNI'],
+  ['orni', 'ORNI'], ['deku', 'DEKU'], ['deku scrub', 'DEKU'], ['twili', 'TWILI'],
+  ['minish', 'MINISH'], ['picori', 'MINISH'], ['mogma', 'MOGMA'],
+  ['subrosian', 'SUBROSIO'], ['subrosio', 'SUBROSIO'], ['anouki', 'ANOUKI'],
+  ['lokomo', 'LOKOMO'], ['zonai', 'ZONAI'],
+]);
+const inhabitantContext = [
+  [/\b(?:deku scrub|deku)/i, 'DEKU'], [/\b(?:hylian|hyliana|hyliano)/i, 'HYLIANO'],
+  [/\bgoron\b/i, 'GORON'], [/\bzora\b/i, 'ZORA'], [/\bgerudo\b/i, 'GERUDO'],
+  [/\bkokiri\b/i, 'KOKIRI'], [/\b(?:korok|kolog)\b/i, 'KOLOG'],
+  [/\bsheikah\b/i, 'SHEIKAH'], [/\b(?:rito|orni)\b/i, 'ORNI'], [/\btwili\b/i, 'TWILI'],
+  [/\b(?:minish|picori)\b/i, 'MINISH'], [/\bmogma\b/i, 'MOGMA'],
+  [/\bsubrosian\b/i, 'SUBROSIO'], [/\banouki\b/i, 'ANOUKI'],
+  [/\blokomo\b/i, 'LOKOMO'], [/\bzonai\b/i, 'ZONAI'],
+];
 const lore = new Map(Object.entries({
   'princess zelda': 'Princesa heredera del Reino de Hyrule y portadora de la Trifuerza de la Sabiduría, guía de Link en la defensa del reino frente a Ganondorf.',
   'sheik': 'Identidad secreta de supervivencia adoptada por la Princesa Zelda bajo apariencia Sheikah durante los siete años de dominio de Ganondorf en Ocarina of Time.',
@@ -152,12 +170,23 @@ for (const record of records) {
   if (merchantName && !/\b(sell|sells|selling|trade|trades|trading|store|shop|venta|vende|vender|comercia|intercambia|intercambio|tienda|negocio|trueque|canjea)\b/i.test(String(record.description || ''))) record.description = `${record.description} En esta entrega vende productos y provisiones a los viajeros.`;
   const role = classify(record);
   record.entity_type = role;
-  counts[roleLabels[role]]++;
+  if (role === 'inhabitant') {
+    const race = normalize(record.race);
+    const context = `${record.name || ''} ${record.description || ''}`;
+    const tribe = inhabitantRaces.get(race) || inhabitantContext.find(([pattern]) => pattern.test(context))?.[1];
+    if (tribe) record.entity_label = `HABITANTE / ${tribe}`;
+    else delete record.entity_label;
+  } else delete record.entity_label;
+  const label = role === 'inhabitant' ? record.entity_label || roleLabels.inhabitant : roleLabels[role];
+  counts[label] = (counts[label] || 0) + 1;
 }
 const byId = new Map(records.map((record) => [record.id, record]));
 for (const record of cache.collections.characters || []) {
   const local = byId.get(record.id);
-  if (local) { record.name = local.name; record.description = local.description; record.entity_type = local.entity_type; }
+  if (local) {
+    record.name = local.name; record.description = local.description; record.entity_type = local.entity_type;
+    if (local.entity_label) record.entity_label = local.entity_label; else delete record.entity_label;
+  }
 }
 await writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
