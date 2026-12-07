@@ -1,0 +1,72 @@
+{
+  "audited_at": "2026-12-07T17:27:16.971Z",
+  "source": "backend\\src\\data\\zelda.json",
+  "unique_urls_checked": 5600,
+  "method": "HEAD; GET Range fallback; HTTPS image content-type required",
+  "categories": {
+    "games": {
+      "total": 31,
+      "missing": 0,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 31,
+      "failures": []
+    },
+    "characters": {
+      "total": 1649,
+      "missing": 168,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 1481,
+      "failures": []
+    },
+    "items": {
+      "total": 1855,
+      "missing": 214,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 1641,
+      "failures": []
+    },
+    "monsters": {
+      "total": 823,
+      "missing": 96,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 727,
+      "failures": []
+    },
+    "bosses": {
+      "total": 274,
+      "missing": 70,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 204,
+      "failures": []
+    },
+    "dungeons": {
+      "total": 351,
+      "missing": 65,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 286,
+      "failures": []
+    },
+    "places": {
+      "total": 1482,
+      "missing": 325,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 1157,
+      "failures": []
+    },
+    "staff": {
+      "total": 254,
+      "missing": 181,
+      "invalid": 0,
+      "broken": 0,
+      "valid": 73,
+      "failures": []
+    }
+  }
+}

@@ -18,6 +18,27 @@ function failed(image: HTMLImageElement) {
   const card = image.closest<HTMLElement>('.record-card');
   const root = image.closest<HTMLElement>('[data-record-media]');
   if (root) { delete root.dataset.imageReady; image.remove(); }
+  if (card?.dataset.recordCategory && card.dataset.recordId) {
+    const key = `${card.dataset.recordCategory}:${card.dataset.recordId}`;
+    if (!failedImages.has(key)) {
+      failedImages.add(key);
+      const categoryBadge = document.querySelector<HTMLElement>(`[data-filter="${card.dataset.recordCategory}"] .category-count`);
+      const allBadge = document.querySelector<HTMLElement>('[data-filter="all"] .category-count');
+      const decrement = (badge: HTMLElement | null) => {
+        if (!badge) return;
+        const count = Number(badge.textContent?.replace(/\D/g, '') || 0);
+        badge.textContent = String(Math.max(0, count - 1));
+      };
+      decrement(categoryBadge);
+      decrement(allBadge);
+      const archiveCount = document.querySelector<HTMLElement>('.archive-count');
+      if (archiveCount) {
+        const displayedCount = archiveCount.textContent?.match(/^[\d.]+/)?.[0] || '0';
+        const count = Number(displayedCount.replace(/\./g, ''));
+        archiveCount.textContent = `${Math.max(0, count - 1).toLocaleString('es-CL')} registros · 8 categorías`;
+      }
+    }
+  }
   const grid = card?.closest<HTMLElement>('#record-grid');
   card?.remove();
   if (grid) {
@@ -28,6 +49,7 @@ function failed(image: HTMLImageElement) {
     if (empty && visible === 0) empty.hidden = false;
   }
 }
+const failedImages = new Set<string>();
 export function initializeMedia() {
   document.addEventListener('load', (event) => { if (event.target instanceof HTMLImageElement && event.target.matches('[data-record-image]')) ready(event.target); }, true);
   document.addEventListener('error', (event) => { if (event.target instanceof HTMLImageElement && event.target.matches('[data-record-image]')) failed(event.target); }, true);
@@ -42,7 +64,7 @@ export function createRecordMedia(record: ZeldaRecord, category: Category = 'gam
   const name = document.createElement('span'); name.textContent = record.name; fallback.append(name); root.append(fallback);
   const source = imageSource(record);
   if (source) {
-    const image = document.createElement('img'); image.className = imageClasses; image.dataset.recordImage = ''; image.alt = ''; image.width = 600; image.height = 400; image.loading = 'lazy'; image.decoding = 'async'; image.addEventListener('load', () => ready(image)); image.addEventListener('error', () => failed(image)); image.src = source; root.append(image);
+    const image = document.createElement('img'); image.className = imageClasses; image.dataset.recordImage = ''; image.alt = ''; image.width = 600; image.height = 400; image.loading = 'lazy'; image.decoding = 'async'; image.src = source; root.append(image);
   }
   return root;
 }

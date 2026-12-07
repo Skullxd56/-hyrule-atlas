@@ -4,7 +4,7 @@ import RecordMedia from './RecordMedia.astro';
 interface Props { record: ZeldaRecord; category: Category; index: number }
 const { record, category, index } = Astro.props;
 ---
-<a class="record-card group" href={`/${category}/${encodeURIComponent(record.id)}`}>
+<a class="record-card group" href={`/${category}/${encodeURIComponent(record.id)}`} data-record-category={category} data-record-id={record.id}>
   <div class="card-image"><RecordMedia record={record} category={category} /><span class="image-index">ARCHIVO / {String(index + 1).padStart(2, '0')}</span></div>
   <div class="card-body"><div class="card-meta"><span>{(record.primary_game || 'Saga General').toLocaleUpperCase('es')} · {categories[category].toLocaleUpperCase('es')}</span><span aria-hidden="true">✧</span></div><h3>{record.name}</h3><p>{record.description || 'Explora todos los datos disponibles de este registro.'}</p><div class="card-link">Explorar registro <span aria-hidden="true">↗</span></div></div>
 </a>
