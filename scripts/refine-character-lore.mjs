@@ -15,10 +15,15 @@ const sets = {
   royalty: new Set(['princess zelda','zelda','sheik','king daphnes','king of red lions','red lion','princess hilda','hilda','princess midna','goddess hylia','hylia','din','nayru','farore','deku tree','great deku tree','venerable deku tree','lord jabu-jabu','jabu-jabu','valoo','levias']),
   companions: new Set(['navi','tatl','tael','midna','fi','ezlo','ciela','linebeck','fairy companion']),
   sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk']),
+  sageRoles: new Map([
+    ['impa', 'sage_guardian'], ['saria', 'sage_kokiri'], ['darunia', 'sage_patriarch'],
+    ['princess ruto', 'sage_princess'], ['ruto', 'sage_princess'], ['nabooru', 'sage_warrior'],
+    ['rauru', 'sage_ancestor'], ['medli', 'sage_rito'], ['makar', 'sage_korok'],
+  ]),
   leaders: new Set(['sidon','riju','teba','yunobo','mutoh','buzu','king zora','king daphnes','king of red lions','red lion','deku king','king rhoam']),
   antagonists: new Set(['ganondorf','ganon','skull kid','majora','vaati','zant','ghirahim','demise','herald of demise','yuga','twinrova','koume','kotake','bellum','malladus','agahnim','cia','king bulblin','zant','yuga ganon','dark link','shadow link','phantom ganon','calamity ganon','demon king ganondorf']),
   fauna: new Set(['cow','dog','cucco','chicken','horse','pig','cat','owl','frog','fish','goat','fox','squirrel','deer','sheep','bee','butterfly','bird','rabbit','crab','turtle','seal','monkey','eagle','parrot','rooster','duck','donkey','seahorse','animal companion','foolish monkey','frog choir','fabulous five froggish tenors','giant turtle','flying rooster','flying cucco','cucco chick','storytelling bird','wind fish','cheval','cloud','puini','storm','mama turtle','magic bee']),
-  artisans: new Set(['carpenter','carpenters','mutoh','gabora','zubora','blacksmith','craftsman']),
+  artisans: new Set(['carpenter','carpenters','mutoh','gabora','zubora','blacksmith','craftsman','biggoron','big goron']),
   allies: new Set(['bonooru','pierre','kaepora gaebora','tingle','guru-guru','dampe','dampe the gravedigger','deku butler','deku tree sprout','deku sprout']),
   merchants: new Set(['carpet merchant','beedle','terry','bean seller','mask salesman','happy mask salesman','bazaar owner','bombchu shop owner']),
 };
@@ -26,7 +31,11 @@ const enemyNames = new Set([...(data.monsters || []), ...(data.bosses || [])].fl
 const hostility = /\b(enemy|enemies|monster|monsters|hostile|boss|miniboss|attacks?|villain|antagonist|enemigo|monstruo|hostil|jefe|villano|ataca)\b/i;
 const roleLabels = {
   protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA',
-  sage: 'SABIO', leader: 'LÍDER / MONARCA', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO',
+  sage: 'SABIO', sage_guardian: 'SABIO / GUARDIANA', sage_kokiri: 'SABIO / KOKIRI',
+  sage_patriarch: 'SABIO / PATRIARCA', sage_princess: 'SABIO / PRINCESA',
+  sage_warrior: 'SABIO / GUERRERA', sage_ancestor: 'SABIO / ANCESTRO',
+  sage_rito: 'SABIO / ORNI', sage_korok: 'SABIO / KOLOG',
+  leader: 'LÍDER / MONARCA', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO',
   fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO',
   ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE',
 };
@@ -91,6 +100,8 @@ function classify(record) {
   const n = englishName(record), shown = displayName(record), both = `${record.original_name || ''} ${record.name || ''}`;
   if (protagonistPattern.test(n) || protagonistPattern.test(shown)) return 'protagonist';
   if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|ganon|majora|vaati|zant|ghirahim|demise|twinrova|malladus|bellum|agahnim|yuga)\b/i.test(both)) return 'antagonist';
+  const specificSage = sets.sageRoles.get(n) || sets.sageRoles.get(shown);
+  if (specificSage) return specificSage;
   if (sets.sages.has(n) || sets.sages.has(shown) || /\bsage\b/i.test(both)) return 'sage';
   if (sets.leaders.has(n) || sets.leaders.has(shown) || /\b(king|queen|monarch|patriarch|chief|tribal leader|tribe leader)\b/i.test(both)) return 'leader';
   if (sets.royalty.has(n) || sets.royalty.has(shown) || /^(?:princess|king|queen|goddess)\s+(?:zelda|hilda|midna|daphnes|hylia)$/i.test(record.original_name || '')) return 'royalty';

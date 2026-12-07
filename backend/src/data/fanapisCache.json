@@ -545,7 +545,7 @@
         "id": "5f6d186f246bd9a0809d6142",
         "original_name": "Makar",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/9/9a/TWWHD_Makar_Artwork.png/600px-TWWHD_Makar_Artwork.png",
-        "entity_type": "sage"
+        "entity_type": "sage_korok"
       },
       {
         "appearances": [
@@ -2148,7 +2148,7 @@
         "id": "5f6d186f246bd9a0809d62c8",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/9/9c/OoTNS2_Impa_Render.png",
         "original_name": "Impa",
-        "entity_type": "sage"
+        "entity_type": "sage_guardian"
       },
       {
         "appearances": [
@@ -8753,7 +8753,7 @@
         "id": "5f6d186f246bd9a0809d6393",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/1/15/OoTNS2_Nabooru_Model.png",
         "original_name": "Nabooru",
-        "entity_type": "sage"
+        "entity_type": "sage_warrior"
       },
       {
         "appearances": [
@@ -11584,7 +11584,7 @@
         "id": "5f6d186f246bd9a0809d650e",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/c/ce/OoTNS2_Darunia_Render.png",
         "original_name": "Darunia",
-        "entity_type": "sage"
+        "entity_type": "sage_patriarch"
       },
       {
         "appearances": [
@@ -13203,7 +13203,7 @@
         "id": "5f6d186f246bd9a0809d659f",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/c/cf/TWWHD_Medli_Artwork.png/600px-TWWHD_Medli_Artwork.png",
         "original_name": "Medli",
-        "entity_type": "sage"
+        "entity_type": "sage_rito"
       },
       {
         "appearances": [
@@ -14438,7 +14438,7 @@
         "id": "5f6d186f246bd9a0809d61e8",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/0/02/AoI_Rauru_Artwork.png/600px-AoI_Rauru_Artwork.png",
         "original_name": "Rauru",
-        "entity_type": "sage"
+        "entity_type": "sage_ancestor"
       },
       {
         "appearances": [
@@ -15106,7 +15106,7 @@
         "id": "5f6d186f246bd9a0809d674a",
         "original_name": "Biggoron",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/1/10/MM3D_Biggoron_Model.png/600px-MM3D_Biggoron_Model.png",
-        "entity_type": "inhabitant"
+        "entity_type": "artisan"
       },
       {
         "appearances": [
@@ -15539,7 +15539,7 @@
         "id": "5f6d186f246bd9a0809d6247",
         "original_name": "Princess Ruto",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/4/47/OoTNS2_Ruto_Render.png",
-        "entity_type": "sage"
+        "entity_type": "sage_princess"
       },
       {
         "appearances": [
@@ -19687,7 +19687,7 @@
         "id": "5f6d186f246bd9a0809d6517",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/4/48/OoTNS2_Saria_Render.png",
         "original_name": "Saria",
-        "entity_type": "sage"
+        "entity_type": "sage_kokiri"
       },
       {
         "appearances": [

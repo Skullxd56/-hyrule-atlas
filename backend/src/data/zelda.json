@@ -600,7 +600,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Impa",
-      "entity_type": "sage"
+      "entity_type": "sage_guardian"
     },
     {
       "appearances": [
@@ -617,7 +617,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Saria",
-      "entity_type": "sage"
+      "entity_type": "sage_kokiri"
     },
     {
       "appearances": [
@@ -634,7 +634,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Darunia",
-      "entity_type": "sage"
+      "entity_type": "sage_patriarch"
     },
     {
       "appearances": [
@@ -651,7 +651,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Princess Ruto",
-      "entity_type": "sage"
+      "entity_type": "sage_princess"
     },
     {
       "appearances": [
@@ -668,7 +668,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Nabooru",
-      "entity_type": "sage"
+      "entity_type": "sage_warrior"
     },
     {
       "appearances": [
@@ -729,7 +729,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Biggoron",
-      "entity_type": "inhabitant"
+      "entity_type": "artisan"
     },
     {
       "appearances": [
@@ -1758,7 +1758,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Rauru",
-      "entity_type": "sage"
+      "entity_type": "sage_ancestor"
     },
     {
       "appearances": [
@@ -3511,7 +3511,7 @@
       ],
       "primary_game": "The Wind Waker",
       "original_name": "Medli",
-      "entity_type": "sage"
+      "entity_type": "sage_rito"
     },
     {
       "appearances": [
@@ -3528,7 +3528,7 @@
       ],
       "primary_game": "The Wind Waker",
       "original_name": "Makar",
-      "entity_type": "sage"
+      "entity_type": "sage_korok"
     },
     {
       "appearances": [
