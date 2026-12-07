@@ -1,0 +1,88 @@
+{
+  "started_at": "2026-11-24T00:19:39.544Z",
+  "source": "https://zelda.fanapis.com/api",
+  "status": "complete",
+  "categories": {
+    "games": {
+      "downloaded": 32,
+      "pages": 2,
+      "empty_page": 1,
+      "unique": 31,
+      "duplicates_removed": 1,
+      "saved": 31,
+      "with_image": 31,
+      "without_image": 0
+    },
+    "characters": {
+      "downloaded": 1677,
+      "pages": 35,
+      "empty_page": 34,
+      "unique": 1673,
+      "duplicates_removed": 4,
+      "saved": 1673,
+      "with_image": 1562,
+      "without_image": 111
+    },
+    "items": {
+      "downloaded": 1869,
+      "pages": 39,
+      "empty_page": 38,
+      "unique": 1864,
+      "duplicates_removed": 5,
+      "saved": 1864,
+      "with_image": 1832,
+      "without_image": 32
+    },
+    "monsters": {
+      "downloaded": 835,
+      "pages": 18,
+      "empty_page": 17,
+      "unique": 835,
+      "duplicates_removed": 0,
+      "saved": 835,
+      "with_image": 827,
+      "without_image": 8
+    },
+    "bosses": {
+      "downloaded": 275,
+      "pages": 7,
+      "empty_page": 6,
+      "unique": 275,
+      "duplicates_removed": 0,
+      "saved": 275,
+      "with_image": 274,
+      "without_image": 1
+    },
+    "dungeons": {
+      "downloaded": 355,
+      "pages": 9,
+      "empty_page": 8,
+      "unique": 353,
+      "duplicates_removed": 2,
+      "saved": 353,
+      "with_image": 342,
+      "without_image": 11
+    },
+    "places": {
+      "downloaded": 1490,
+      "pages": 31,
+      "empty_page": 30,
+      "unique": 1486,
+      "duplicates_removed": 4,
+      "saved": 1486,
+      "with_image": 1426,
+      "without_image": 60
+    },
+    "staff": {
+      "downloaded": 254,
+      "pages": 7,
+      "empty_page": 6,
+      "unique": 254,
+      "duplicates_removed": 0,
+      "saved": 254,
+      "with_image": 73,
+      "without_image": 181
+    }
+  },
+  "finished_at": "2026-11-24T00:34:25.807Z"
+}

@@ -1,0 +1,4075 @@
+{
+  "verified_at": "2026-12-07T01:51:43.970Z",
+  "unique_urls": 6273,
+  "failed_urls": 671,
+  "categories": {
+    "games": {
+      "total": 31,
+      "marcadas_sin_imagen": 0,
+      "imagenes_validas": 31
+    },
+    "characters": {
+      "total": 1650,
+      "marcadas_sin_imagen": 109,
+      "imagenes_validas": 1481
+    },
+    "items": {
+      "total": 1855,
+      "marcadas_sin_imagen": 175,
+      "imagenes_validas": 1641
+    },
+    "monsters": {
+      "total": 828,
+      "marcadas_sin_imagen": 72,
+      "imagenes_validas": 729
+    },
+    "bosses": {
+      "total": 275,
+      "marcadas_sin_imagen": 37,
+      "imagenes_validas": 204
+    },
+    "dungeons": {
+      "total": 351,
+      "marcadas_sin_imagen": 36,
+      "imagenes_validas": 286
+    },
+    "places": {
+      "total": 1482,
+      "marcadas_sin_imagen": 218,
+      "imagenes_validas": 1157
+    },
+    "staff": {
+      "total": 254,
+      "marcadas_sin_imagen": 24,
+      "imagenes_validas": 73
+    }
+  },
+  "failures": [
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5c/OoT_Cucco_Lady_Model.png/revision/latest/scale-to-width-down/149?cb=20090321025508",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cf/BotW_Urbosa_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170302195936",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://cdn.wikimg.net/en/zeldawiki/images/f/fa/OoTNS2_Fishing_Hole_Man_Model.png",
+      "ok": false,
+      "status": 404,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/74/MM_Aviel_Model.png/revision/latest?cb=20110801163830",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e6/Gampy.png/revision/latest/scale-to-width-down/600?cb=20130507230436",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/23/MM3D_Mayor%27s_Residence.png/revision/latest?cb=20150406091645",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/03/TWW_Ilari_Model.png/revision/latest?cb=20220212052251",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/TWW_Linda_Model.png/revision/latest?cb=20220209065040",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0d/TWW_Baito_Model.png/revision/latest/scale-to-width-down/349?cb=20210811101944",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bb/TWW_Sam_Model.png/revision/latest?cb=20220209065615",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/35/TP_Gor_Coron_Render.png/revision/latest/scale-to-width-down/484?cb=20160207040545",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7d/TP_Hanch_Model.png/revision/latest?cb=20160404161135",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/07/TP_Kili_Model.png/revision/latest/scale-to-width-down/272?cb=20100826132918",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a1/SSSkyloftPatrolConcept.jpg/revision/latest/scale-to-width-down/600?cb=20120408033115",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/71/SSHD_Pumm_Model.png/revision/latest?cb=20211109141340",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/36/SSHD_Pipit_Model.png/revision/latest/scale-to-width-down/224?cb=20211109145717",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9c/SSHD_Croo_Model.png/revision/latest/scale-to-width-down/345?cb=20211109144738",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/67/LADX_Link_Obtaining_Ribbon.png/revision/latest?cb=20110212043807",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/dd/BotW_Ariane_Model.png/revision/latest?cb=20170325164707",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/01/BotW_Ashai_Model.png/revision/latest?cb=20170418170339",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fd/BotW_Aya_Model.png/revision/latest?cb=20170418174457",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e2/BotW_Banji_Model.png/revision/latest?cb=20170325174806",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4b/BotW_Blynne_Model.png/revision/latest?cb=20170409170849",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fe/BotW_Stable_Bridle_Icon.png/revision/latest?cb=20181011204455",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/40/BotW_Cara_Model.png/revision/latest/scale-to-width-down/217?cb=20170418201006",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6c/BotW_Frelly_Model.png/revision/latest?cb=20170418162010",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/73/BotW_Fronk_Model.png/revision/latest/scale-to-width-down/231?cb=20220110042810",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/40/BotW_Gaile_Model.png/revision/latest?cb=20170513224825",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/52/BotW_Keeha_Yoog_Shrine_Emerge.png/revision/latest/scale-to-width-down/600?cb=20210312201053",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/83/BotW_Dorill_Model.png/revision/latest?cb=20170716201530",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4c/BotW_Hino_Model.png/revision/latest?cb=20220514155547",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/03/BotW_Isha_Model.png/revision/latest/scale-to-width-down/234?cb=20170418200609",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ee/BotW_Jogo_Model.png/revision/latest?cb=20170325175452",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/24/BotW_Jules_Model.png/revision/latest?cb=20170418162220",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/70/BotW_Clavia_Model.png/revision/latest?cb=20180916190023",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e3/BotW_Kodah_Model.png/revision/latest?cb=20170504183101",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6c/BotW_Konba_Model.png/revision/latest?cb=20170409165833",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/BotW_Lasli_Model.png/revision/latest?cb=20170716210324",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0f/BotW_Leekah_Model.png/revision/latest/scale-to-width-down/226?cb=20210602002352",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/95/BotW_Watch_Out_for_the_Flowers.png/revision/latest/scale-to-width-down/600?cb=20220920195834",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/06/BotW_Malena_Model.png/revision/latest?cb=20170609221953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/58/BotW_Foothill_Stable.png/revision/latest/scale-to-width-down/600?cb=20190204162536",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fc/BotW_Hotel_Oasis.png/revision/latest/scale-to-width-down/600?cb=20210622033248",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/be/BotW_Highland_Stable.png/revision/latest/scale-to-width-down/600?cb=20210925010313",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2e/BotW_Pirou_Model.png/revision/latest?cb=20170515203512",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7b/BotW_Misae_Suma_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20170430141224",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9a/BotW_Pritana_Model.png/revision/latest?cb=20170418195341",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2f/BotW_Relationship_Classroom.png/revision/latest/scale-to-width-down/600?cb=20220722014040",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/ae/BotW_Ruli_Model.png/revision/latest?cb=20170717195930",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1a/BotW_Saula_Model.png/revision/latest?cb=20170418162138",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/44/BotW_Sayge_Model.png/revision/latest/scale-to-width-down/250?cb=20220108052358",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4f/BotW_Shaillu_Model.png/revision/latest?cb=20170516081328",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a6/BotW_Sophie_Model.png/revision/latest?cb=20170320082035",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a5/BotW_Dueling_Peaks_Stable.png/revision/latest/scale-to-width-down/600?cb=20170104203431",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/95/BotW_South_Akkala_Stable.png/revision/latest/scale-to-width-down/600?cb=20170522005029",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cb/BotW_Kara_Kara_Bazaar.png/revision/latest/scale-to-width-down/600?cb=20200510153956",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://cdn.wikimg.net/en/zeldawiki/images/f/fa/HumanChicken.gif",
+      "ok": false,
+      "status": 404,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://cdn.wikimg.net/en/zeldawiki/images/f/f5/Mamba.gif",
+      "ok": false,
+      "status": 404,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/24/King_Mutoh.png/revision/latest?cb=20071215210628",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/57/PH_Ho_Ho_Tribe_Model.png/revision/latest?cb=20230302054327",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/77/PH_Old_Wayfarer_Model.png/revision/latest/scale-to-width-down/224?cb=20151220225630",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d7/PH_SpiritIslandMap.png/revision/latest?cb=20120918111417",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a0/LANS_Rabbit_Model.png/revision/latest?cb=20200129053827",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d9/HW_Hylian_Captain_Icon.png/revision/latest?cb=20200428000523",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f9/Oracleofages.png/revision/latest/scale-to-width-down/398?cb=20150103131013",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fc/BotW_Robbie_Model.png/revision/latest?cb=20220108053913",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a1/KakarikoVillageFSA.png/revision/latest/scale-to-width-down/600?cb=20100524201643",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2c/ALBW_Golden_Bee_Model.png/revision/latest/scale-to-width-down/587?cb=20190926025639",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d8/Traveler.jpg/revision/latest?cb=20120617064638",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1b/Witch_of_Walls_%28Kiss%27n_Tell%29.png/revision/latest/scale-to-width-down/600?cb=20100811184315",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/dd/FPTRR_Captain_Stalfos_Sprite.gif/revision/latest?cb=20130216033447",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/86/BotW_Monk_A_Minor_Test_of_Strength_Model.png/revision/latest?cb=20170908184503",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e5/TWW_Kamo_Model.png/revision/latest?cb=20220209064738",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7f/SSBB_False_Zelda.png/revision/latest?cb=20180928165121",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/97/LANS_Madam_MeowMeow_Render.png/revision/latest/scale-to-width-down/600?cb=20190612043224",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0b/BotW_Monk_Blessing_Model_3.png/revision/latest?cb=20170409165315",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/87/LA_Evil_Eagle_Artwork.png/revision/latest/scale-to-width-down/600?cb=20150822235007",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/18/ALBW_Younger_Racing_Bro_Model.png/revision/latest?cb=20190210055733",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/51/BotW_Monk_A_Major_Test_of_Strength_Model.png/revision/latest?cb=20170325201938",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/CoH_Octavo_Artwork.png/revision/latest/scale-to-width-down/343?cb=20200720164309",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/26/OoA_Possessed_Nayru_Artwork.png/revision/latest/scale-to-width-down/332?cb=20200503162034",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5c/BotW_Monk_A_Modest_Test_of_Strength_Model.png/revision/latest?cb=20170409165230",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/84/BotW_Monk_Blessing_Model_7.png/revision/latest?cb=20170602191540",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f8/BotW_Monk_Blessing_Model_5.png/revision/latest?cb=20170602191359",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/BotW_Monk_Blessing_Model.png/revision/latest?cb=20170602190645",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d0/MM_Igos_du_Ikana_Model.png/revision/latest?cb=20110809064801",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fe/Glutko_01.png/revision/latest/scale-to-width-down/600?cb=20120321011159",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/45/BotW_Monk_Blessing_Model_6.png/revision/latest?cb=20170602191450",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e8/BotW_Monk_Blessing_Model_4.png/revision/latest?cb=20170602191154",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9e/MM_Card_Game.png/revision/latest/scale-to-width-down/600?cb=20130508233606",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/32/Arn_Medilla.jpg/revision/latest?cb=20090125035438",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b1/TMC_Hyrule_Town_3.png/revision/latest?cb=20070714073226",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/24/ST_Link_and_Alfonzo_Artwork.png/revision/latest/scale-to-width-down/600?cb=20100507094002",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/30/TAoL_Thunderbird_Attacking_Link_Artwork.png/revision/latest?cb=20180104053644",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/27/PH_Aroo_Model.png/revision/latest?cb=20151220230727",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/65/BotW_Wood_Model.png/revision/latest/scale-to-width-down/600?cb=20181008230949",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c7/TAoL_Princess_Zelda_and_Prince_of_Hyrule_Artwork.png/revision/latest/scale-to-width-down/600?cb=20240929141944",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/71/FPTRR_Moneybags_Balloon_Sprite.png/revision/latest?cb=20130319231556",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/62/OoT_Great_Fairy_Model.png/revision/latest?cb=20100906020812",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/39/BotW_Monk_Blessing_Model_8.png/revision/latest?cb=20170602191642",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/eb/LANS_Kirby_Model.png/revision/latest?cb=20210505182628",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a1/OoT_Dark_Link_Model.png/revision/latest?cb=20110731152519",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4a/Ganon_echo_ico.png/revision/latest/scale-to-width-down/600?cb=20241005160932",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/eb/BotW_Monk_Blessing_Model_2.png/revision/latest?cb=20170409165411",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bd/LANS_Sword_Model.png/revision/latest?cb=20200215044521",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/71/TWW_Basht_%26_Bisht_Figurine_Model.png/revision/latest/scale-to-width-down/600?cb=20110204071948",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/75/OoS_Blossom_and_Bipsom_Artwork.png/revision/latest/scale-to-width-down/220?cb=20240927144352",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b1/ST_Demon_Train_Artwork.png/revision/latest/scale-to-width-down/600?cb=20110129035246",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/06/TP_Misha_Model.png/revision/latest/scale-to-width-down/165?cb=20100826132959",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1f/MM_Deku_Pipes_Model.png/revision/latest/scale-to-width-down/531?cb=20110321200656",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/12/MM_Mikau_Artwork.png/revision/latest?cb=20150920041327",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/82/TPHD_Purple_Chu_Jelly_Model.png/revision/latest?cb=20230127225737",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b0/SSHD_Bird_Statuette_Model.png/revision/latest/scale-to-width-down/338?cb=20260718023515",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/91/HW_Apothecary.jpg/revision/latest/scale-to-width-down/600?cb=20150331045133",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/29/BotW_Rubber_Armor_Icon.png/revision/latest?cb=20210331210236",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8c/BotW_Gourmet_Spiced_Meat_Skewer_Icon.png/revision/latest?cb=20171228104015",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/da/BotW_Stealth_Chest_Guard_Icon.png/revision/latest?cb=20210209021917",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/46/BotW_Zora_Armor_Icon.png/revision/latest?cb=20210124010045",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3b/OoS_Moosh_Artwork.png/revision/latest/scale-to-width-down/440?cb=20210303193745",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7a/ST_Club_Card_Model.png/revision/latest?cb=20200317010912",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/79/TMC_Inside_the_Barrel_House_2.png/revision/latest?cb=20160426180301",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://cdn.wikimg.net/en/zeldawiki/images/6/64/Recipe.png",
+      "ok": false,
+      "status": 404,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/77/MM_Madame_Aroma_Model_2.png/revision/latest?cb=20110818004646",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/HWDE_Boss_Rush_Illustration.png/revision/latest/scale-to-width-down/600?cb=20180610130358",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0b/Amiibo_Logo.png/revision/latest/scale-to-width-down/600?cb=20141114031737",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/09/CoH_Bass_Guitarmos_Knights_Artwork.png/revision/latest?cb=20190616215653",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e3/No_Image.png/revision/latest?cb=20120103114006",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/82/Fairy_Flower_echo.png/revision/latest?cb=20241004135314",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f2/Zeu.png/revision/latest?cb=20241231234149",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3e/TP_Hawk_Grass_Model.png/revision/latest/scale-to-width-down/341?cb=20130816234600",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/44/LANS_Middleweight_Lure_Model.png/revision/latest/scale-to-width-down/600?cb=20200129002347",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b4/Darknut_Echo.png/revision/latest?cb=20240926144452",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9e/MM_Deku_Princess_Artwork.png/revision/latest/scale-to-width-down/559?cb=20150119032406",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/56/OoT_Darunia_Model.png/revision/latest/scale-to-width-down/421?cb=20090113020950",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/TFH_Lady_Maud_Model.png/revision/latest?cb=20190305175325",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/82/HW_Wizzro_Render.png/revision/latest/scale-to-width-down/600?cb=20140611173159",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/SS_Fi_Artwork.png/revision/latest/scale-to-width-down/600?cb=20111011033914",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a0/Fairy_The_Wind_Waker_HD.png/revision/latest/scale-to-width-down/600?cb=20130907013959",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4d/TWW_Tetra.png/revision/latest/scale-to-width-down/304?cb=20130831072904",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/BotW_Simmered_Fruit_Icon.png/revision/latest?cb=20171227175437",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/95/SS_The_Imprisoned_Render.png/revision/latest/scale-to-width-down/539?cb=20111104222249",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b9/ALBW_Witch_Model.png/revision/latest?cb=20190720225409",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/73/TWW_English_Logo.png/revision/latest/scale-to-width-down/600?cb=20110511023616",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/90/LADX_Well_Interior.png/revision/latest?cb=20190227084848",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0f/OoT3D_Weird_Egg_Model.png/revision/latest/scale-to-width-down/600?cb=20160923032932",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a1/TLoZ_White_Sword_Artwork.png/revision/latest?cb=20100814171122",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4d/BotW_Warm_Milk_Icon.png/revision/latest?cb=20171227181732",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4c/MM_Swordsman_Model.png/revision/latest/scale-to-width-down/519?cb=20110812035447",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b5/MM_Stray_Fairy_Pink_Model.png/revision/latest?cb=20150129034049",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b7/OoT3D_Sheik_Model.png/revision/latest/scale-to-width-down/186?cb=20220515043737",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/23/ALBW_Swimmer_Model.png/revision/latest?cb=20190210055846",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/00/TWoG_English_Logo.png/revision/latest/scale-to-width-down/600?cb=20111023210154",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b9/OoS_Maple_Artwork.png/revision/latest/scale-to-width-down/362?cb=20200507125500",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/HW_Volga_Render.png/revision/latest/scale-to-width-down/403?cb=20140611172330",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/02/Impa-Echo.png/revision/latest/scale-to-width-down/435?cb=20250226003748",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1f/ALBW_Lost_Maiamai_Artwork.png/revision/latest?cb=20131229031718",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/85/TLoZ_Manhandla_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170817004234",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cb/PH_Link_01.png/revision/latest/scale-to-width-down/600?cb=20100507103424",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/53/BotW_Veggie_Rice_Balls_Icon.png/revision/latest?cb=20171227173515",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/ae/BotW_Steamed_Mushrooms_Icon.png/revision/latest?cb=20171227173413",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/28/SS_Blessed_Butterfly_Model.png/revision/latest?cb=20200522004748",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c4/PH_Oshus_Model.png/revision/latest/scale-to-width-down/383?cb=20201102012025",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5b/BotW_Steamed_Meat_Icon.png/revision/latest?cb=20171227173454",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/79/LANS_CiaoCiao_Figure_Model.png/revision/latest?cb=20200129030747",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/06/MM_Seahorse_Model.png/revision/latest?cb=20111004230334",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/Peahat_Echo.png/revision/latest?cb=20240926204147",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/69/BotW_Seafood_Rice_Balls_Icon.png/revision/latest?cb=20171227173505",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d7/MM_Twinmold_Artwork.png/revision/latest/scale-to-width-down/600?cb=20150110082738",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/39/OoS_Ring_Box_Artwork.png/revision/latest?cb=20190120230936",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c8/TAoL_Hammer_Artwork.png/revision/latest?cb=20170822004420",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5e/TLoZ_Magical_Sword_Artwork.png/revision/latest?cb=20100814052319",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/56/HW_Icy_Big_Poe_Model.png/revision/latest?cb=20141005163802",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/35/MM_Odolwa.png/revision/latest?cb=20101021200015",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1c/HW_Twili_Midna.png/revision/latest/scale-to-width-down/232?cb=20160128145845",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1f/SS_Stalmaster_Render.png/revision/latest/scale-to-width-down/600?cb=20120102201914",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/97/TP_Ooccoo_Jr._Render.png/revision/latest/scale-to-width-down/600?cb=20220117225430",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/26/TP_Renado_Render.png/revision/latest/scale-to-width-down/304?cb=20160208051924",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fb/BotW_Farosh_Model.png/revision/latest?cb=20170325170757",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/31/BotW_Revali_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170220154509",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b2/ST_Stalfos_Skull_Model.png/revision/latest?cb=20200229181756",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/PH_Lapelli_Model.png/revision/latest/scale-to-width-down/341?cb=20151220225831",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/65/OoS_Ricky_Artwork.png/revision/latest/scale-to-width-down/526?cb=20210303194050",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/90/BotW_Honeyed_Fruits_Icon.png/revision/latest?cb=20171227180149",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2f/TWWHD_Joy_Pendant_Artwork.png/revision/latest/scale-to-width-down/569?cb=20130917212005",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/aa/OoT_English_Logo.png/revision/latest/scale-to-width-down/600?cb=20170127011532",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/TWW_Town_Flower_Model.png/revision/latest?cb=20130907153445",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/04/ST_Recruit_Model.png/revision/latest?cb=20151115231626",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b2/BotW_Pepper_Steak_Icon.png/revision/latest?cb=20171227181152",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e1/MM_Goht_Model.png/revision/latest?cb=20110202220911",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/BotW_Naydra_Model.png/revision/latest/scale-to-width-down/600?cb=20170402175504",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/TLoZ_Series_Link_Render.png/revision/latest/scale-to-width-down/392?cb=20210220213135",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/BotW_Hestu_Model.png/revision/latest/scale-to-width-down/445?cb=20211223034135",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/83/SSHD_Hylia_and_Surface_Races.png/revision/latest/scale-to-width-down/600?cb=20220905200913",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7b/BotW_Fruit_and_Mushroom_Mix_Icon.png/revision/latest?cb=20171227173555",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/de/GohmaBossIntroduction.png/revision/latest/scale-to-width-down/600?cb=20241115211319",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/78/BotW_Glazed_Seafood_Icon.png/revision/latest?cb=20171227173655",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6f/SSBU_Cucco_Model.png/revision/latest/scale-to-width-down/600?cb=20210325193446",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8a/BotW_Mushroom_Skewer_Icon.png/revision/latest?cb=20171228103831",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d5/OoT_Princess_Ruto_Model.png/revision/latest/scale-to-width-down/307?cb=20110703222604",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c3/TWW_Helmaroc_King_Artwork.png/revision/latest/scale-to-width-down/544?cb=20130831103854",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/05/HWL_Linkle_Artwork.png/revision/latest/scale-to-width-down/280?cb=20161222074601",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/ALBW_Ravio_Model.png/revision/latest?cb=20190323041636",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/56/PH_Linebeck_Model.png/revision/latest/scale-to-width-down/287?cb=20151223060012",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ea/BotW_Fried_Wild_Greens_Icon.png/revision/latest?cb=20171227181244",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/61/BotW_Glazed_Mushrooms_Icon.png/revision/latest?cb=20171227173635",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/79/EoW_soldier.png/revision/latest/scale-to-width-down/417?cb=20251009130854",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/33/PH_Crimsonine_Model.png/revision/latest?cb=20200401044843",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1c/BotW_Glazed_Veggies_Icon.png/revision/latest?cb=20171227173721",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/eb/SS_Golden_Carving_Model.png/revision/latest?cb=20111224081125",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/11/BotW_Rune_Distillation.png/revision/latest/scale-to-width-down/600?cb=20160809203955",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c9/TotK_Princess_Zelda_Artwork.png/revision/latest/scale-to-width-down/448?cb=20240929143055",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/79/PH_Postman_Reading_Letter.png/revision/latest?cb=20200406034138",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c5/TWWHD_Tingle_Artwork.png/revision/latest/scale-to-width-down/441?cb=20130901155508",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/04/TPHD_Giant_Model.png/revision/latest/scale-to-width-down/308?cb=20220331200327",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6c/Snowball_Echo.png/revision/latest?cb=20240926124507",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/18/HW_Lana_Render.png/revision/latest/scale-to-width-down/400?cb=20140628211215",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/91/TP_Zant_Render.png/revision/latest/scale-to-width-down/352?cb=20160206174304",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c3/OoTRG.png/revision/latest/scale-to-width-down/169?cb=20190321174953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/EoW_Spear_Moblin.png/revision/latest/scale-to-width-down/600?cb=20250324021159",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bb/Rope_Echo.png/revision/latest?cb=20240926150220",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/84/MM_Skull_Kid_Artwork.png/revision/latest/scale-to-width-down/353?cb=20141106151815",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e3/LA_Tail_Key_Artwork.png/revision/latest?cb=20190221021035",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6c/MM_Romani_Artwork.png/revision/latest/scale-to-width-down/355?cb=20230117035915",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cc/TWW_Tingle_Bomb_Artwork.png/revision/latest/scale-to-width-down/437?cb=20190424005517",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/74/TWW_Gyorg_Artwork.png/revision/latest/scale-to-width-down/600?cb=20130925215904",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/20/SSBU_Young_Link_Render.png/revision/latest/scale-to-width-down/573?cb=20180613154306",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9b/BotW_Guardian_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170423093246",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/61/Rock_Echo.png/revision/latest?cb=20240926123713",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3b/BotW_Clam_Chowder_Icon.png/revision/latest?cb=20171227180827",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b5/SSHD_Ghirahim_Model.png/revision/latest/scale-to-width-down/600?cb=20210802101453",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/11/MM3D_Skullfish_Model.png/revision/latest/scale-to-width-down/600?cb=20200728043700",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1d/MM3D_Frog_Choir_Model.png/revision/latest/scale-to-width-down/600?cb=20200610200959",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f0/BotW_Mipha_Artwork.png/revision/latest/scale-to-width-down/513?cb=20170204170637",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e8/HW_Cia_Render.png/revision/latest/scale-to-width-down/280?cb=20190721012007",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/38/MM_Garo_Model.png/revision/latest?cb=20110715163623",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cf/MM_Postman_Artwork.png/revision/latest/scale-to-width-down/307?cb=20141209143649",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b6/TPHD_Midna_Artwork.png/revision/latest/scale-to-width-down/324?cb=20160130084342",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/43/BotW_Knight_Statue.png/revision/latest/scale-to-width-down/440?cb=20230512181625",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/17/BotW_Champions_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170718093302",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cc/King_of_Hyrule_echo_ico.png/revision/latest/scale-to-width-down/532?cb=20241005152822",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/ff/The_Shadow_Prince.jpg/revision/latest/scale-to-width-down/374?cb=20100417232535",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/64/TWWHD_Treasure_Chart_Artwork.png/revision/latest/scale-to-width-down/600?cb=20130910071347",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/34/OoS_Dimitri_Artwork.png/revision/latest/scale-to-width-down/600?cb=20200507124953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/76/PH_Jolene_Model.png/revision/latest?cb=20151202203251",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9e/MM3D_Goron_Model.png/revision/latest/scale-to-width-down/443?cb=20200706034054",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/10/OoT_King_Dodongo_Artwork.png/revision/latest/scale-to-width-down/600?cb=20240303185227",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b0/EoW_Great_Fairy.png/revision/latest/scale-to-width-down/520?cb=20250801010747",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e7/BotW_Dinraal_Model.png/revision/latest/scale-to-width-down/600?cb=20170423124847",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/90/Phantomganonww.png/revision/latest/scale-to-width-down/600?cb=20130911000505",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cc/PH_English_Logo.png/revision/latest/scale-to-width-down/600?cb=20131004171705",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e6/BotW_Meat_and_Rice_Bowl_Icon.png/revision/latest?cb=20171227175802",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/27/MM3D_Kamaro_Model.png/revision/latest/scale-to-width-down/272?cb=20200221063507",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/10/TWW_Daphnes_Nohansen_Hyrule_Artwork.png/revision/latest/scale-to-width-down/418?cb=20130830211222",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/11/MM_Kafei_Artwork.png/revision/latest/scale-to-width-down/293?cb=20140621080001",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/BotW_Meaty_Rice_Balls_Icon.png/revision/latest?cb=20171227173539",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8a/BotW_Meat_and_Seafood_Fry_Icon.png/revision/latest?cb=20171227181102",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/87/BotW_Meat_and_Mushroom_Skewer_Icon.png/revision/latest?cb=20171228103852",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0a/SSHD_Cawlin_Model.png/revision/latest?cb=20210930141913",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c2/OoT_Bombchu_Render.png/revision/latest?cb=20210221191638",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a0/TP_Cannon_Model.png/revision/latest?cb=20210319000038",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f3/BotW_Daruk_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170213043818",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/22/ALBW_Captain_Model.png/revision/latest?cb=20190214014540",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c1/TFH_Bomb_Render.png/revision/latest/scale-to-width-down/477?cb=20150912032357",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/15/TFH_Boomeranger_Render.png/revision/latest/scale-to-width-down/390?cb=20150906165754",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/ac/OoT_Biggoron_Model.png/revision/latest/scale-to-width-down/600?cb=20120204053146",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/18/Bombfish_Echo.png/revision/latest?cb=20240926203310",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5c/OoT_Big_Poe_Model.png/revision/latest?cb=20110713211459",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/17/TP_Hylian_Hornet_Model.png/revision/latest/scale-to-width-down/561?cb=20131017125727",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b3/TP_Auru_Render.png/revision/latest/scale-to-width-down/236?cb=20160206153653",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ee/TP_Worm_Render.png/revision/latest/scale-to-width-down/351?cb=20160209075724",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2d/BotW_Fish_and_Mushroom_Skewer_Icon.png/revision/latest?cb=20171228103842",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9f/TP_Bombling_Render.png/revision/latest/scale-to-width-down/600?cb=20220116073551",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b4/LANS_Fisherman_Model.png/revision/latest?cb=20200218224255",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/59/BotW_Fish_Skewer_Icon.png/revision/latest?cb=20171228103911",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/25/Zirro_Echo.png/revision/latest?cb=20240926204407",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4d/TWW_Beedle_Artwork.png/revision/latest/scale-to-width-down/438?cb=20130830205953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/89/SSHD_Beetle_Icon.png/revision/latest?cb=20210729134439",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d4/FPTRR_Barkle_Artwork.png/revision/latest/scale-to-width-down/447?cb=20160117115522",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/17/TP_Ashei_Render.png/revision/latest/scale-to-width-down/229?cb=20160206152902",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6f/TP_Argorok_Render.png/revision/latest/scale-to-width-down/600?cb=20160207180748",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/31/BotW_Amber_Model.png/revision/latest/scale-to-width-down/600?cb=20200604055151",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d8/BotW_Ancient_Short_Sword_Model.png/revision/latest?cb=20201022132541",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/22/HWAoC_Akkala_Buns_Icon.png/revision/latest?cb=20210419151519",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/31/TP_Agitha_Render.png/revision/latest/scale-to-width-down/261?cb=20160206153244",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/66/TFH_Grim_Repoe_Model.png/revision/latest/scale-to-width-down/600?cb=20190305175202",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3e/MM3D_Dexihand_Model.png/revision/latest/scale-to-width-down/219?cb=20200606043823",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b6/MM_Dragonfly_Model.png/revision/latest/scale-to-width-down/560?cb=20101001051811",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cb/SSHD_Remlit_Model.png/revision/latest?cb=20211112135213",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/72/TLoZ_Blue_Goriya_Artwork.png/revision/latest?cb=20170820001557",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/8/85/OoTNS2_Stalfos_Render.png/600px-OoTNS2_Stalfos_Render.png",
+      "ok": false,
+      "status": 404,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0b/LA_BowWow_Artwork.png/revision/latest?cb=20200208203431",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ee/Twilightentrance.jpg/revision/latest/scale-to-width-down/600?cb=20091230015006",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bc/Fire_Wizzrobe_Echo.png/revision/latest?cb=20240926145702",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4b/HWDE_Dark_Goron_Captain_Icon.png/revision/latest?cb=20181124203539",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/15/HW_Unknown_Icon.png/revision/latest?cb=20200428001023",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ec/MM_Ice_Stalagmite_Model.png/revision/latest/scale-to-width-down/141?cb=20110201185252",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c6/TWW_Armos_Knight_Artwork.png/revision/latest/scale-to-width-down/398?cb=20130925210532",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/18/ST_Stagnox_Model.png/revision/latest/scale-to-width-down/600?cb=20151107062444",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/44/BotW_Golden_Lynel_Model.png/revision/latest/scale-to-width-down/449?cb=20180410175338",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/32/TLoZ_Gleeok_Three-Headed_Artwork.png/revision/latest/scale-to-width-down/600?cb=20171105135922",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f7/LANS_Ghost_Model.png/revision/latest?cb=20200129053521",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/12/Crow_Echo.png/revision/latest?cb=20240926201551",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/92/SS_Magma_Spume_Render.png/revision/latest/scale-to-width-down/565?cb=20111104172654",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6d/HW_Dark_Cucco_Icon.png/revision/latest?cb=20200427233838",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/08/ALBW_Shady_Guy_Model.png/revision/latest?cb=20190413233309",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c4/Electric_Wizzrobe_Echo.png/revision/latest?cb=20240926145742",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/79/TPHD_King_Bulblin_Model.png/revision/latest/scale-to-width-down/600?cb=20210828184436",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/59/TWW_Laruto.png/revision/latest/scale-to-width-down/413?cb=20130901094827",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/ab/BotW_Igneo_Talus_Titan_Model.png/revision/latest?cb=20171231034539",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1a/ALBW_Blue_Taros_Model.png/revision/latest?cb=20191106055239",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0b/TWW_Darknut_Artwork.png/revision/latest/scale-to-width-down/600?cb=20130925212549",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/df/ChiefSoldierManga.png/revision/latest/scale-to-width-down/600?cb=20121022220133",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/07/TAoL_Red_Fokka_Artwork.png/revision/latest/scale-to-width-down/495?cb=20210315034232",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3c/Ghini_Echo.png/revision/latest?cb=20240926210400",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3e/TWW_-_Bokoblin.png/revision/latest/scale-to-width-down/600?cb=20130925211725",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fd/PH_Brown_Yook_Model.png/revision/latest?cb=20151202204010",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8a/OoT_Dodongo_Model.png/revision/latest?cb=20090113014538",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4e/ALBW_Lorule_Spear_Soldier_Model.png/revision/latest?cb=20190420035407",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/87/LA_Link_Fighting_Hinox_Artwork.png/revision/latest/scale-to-width-down/600?cb=20100715204050",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/78/ALBW_Lorule_Ball_and_Chain_Soldier_Model.png/revision/latest/scale-to-width-down/600?cb=20191121010237",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/dd/BotW_Frost_Talus_Model.png/revision/latest?cb=20170501173724",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/73/BotW_Stone_Talus_Model.png/revision/latest?cb=20210615130435",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ee/SSHD_Wooden_Shield_Moblin_Model.png/revision/latest?cb=20210624140419",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ec/MM_Monkey_Artwork.png/revision/latest/scale-to-width-down/454?cb=20141216001408",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3d/OoT_Sharp_Model.png/revision/latest?cb=20100906021916",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/95/Armos_Echo.png/revision/latest?cb=20240926144717",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/14/OoT_Lizalfos_Artwork.png/revision/latest/scale-to-width-down/565?cb=20240303190040",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9f/TLoZ_Gibdo_Artwork.png/revision/latest?cb=20221018055141",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1c/TLoZ_Moldorm_Artwork.png/revision/latest/scale-to-width-down/600?cb=20210406225557",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/75/ALBW_Mole_Model.png/revision/latest?cb=20190921043032",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/51/LANS_Link_Fighting_Shadow_Link_Render.png/revision/latest?cb=20190903230128",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/MM3D_Eyegore_Model.png/revision/latest/scale-to-width-down/499?cb=20220122000704",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/73/OoT_Big_Octo_Model.png/revision/latest?cb=20090916003313",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b5/TAoL_Ironknuckle_Artwork.png/revision/latest/scale-to-width-down/379?cb=20211030225713",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7d/ST_Heatoise_Model.png/revision/latest/scale-to-width-down/600?cb=20151107232210",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/57/LANS_Lanmola_Model.png/revision/latest/scale-to-width-down/600?cb=20200829202836",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5f/MightyDarknut.png/revision/latest/scale-to-width-down/600?cb=20130903224016",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/36/TP_Twilit_Bloat_Render.png/revision/latest/scale-to-width-down/488?cb=20160207224930",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ec/TP_Beth_Render.png/revision/latest/scale-to-width-down/230?cb=20160206154653",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7b/OoT_Flat_Model.png/revision/latest?cb=20100906021555",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/48/ALBW_Blue_Zazak_Model.png/revision/latest?cb=20190716170808",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/dc/ALBW_Green_Rupee_Like_Model.png/revision/latest?cb=20190829044820",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7f/BotW_Guardian_Scout_I_Model.png/revision/latest?cb=20170408170340",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c2/TPHD_Aeralfos_Model.png/revision/latest/scale-to-width-down/600?cb=20190403022832",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/db/Deku-Echo.png/revision/latest/scale-to-width-down/600?cb=20250306024510",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/87/HWDE_Dark_Hylian_Captain_Icon.png/revision/latest?cb=20181124203550",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6f/TAoL_Stalfos_Blue_Artwork.png/revision/latest?cb=20210120043610",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/45/ALBW_Green_Kodongo_Model.png/revision/latest?cb=20191031042539",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/da/ALBW_Blue_Bow_Soldier_Model.png/revision/latest?cb=20191015043615",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c8/BotW_Igneo_Talus_Model.png/revision/latest?cb=20170501173828",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/95/LANS_Pols_Voice_Model.png/revision/latest?cb=20200727154430",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/ALBW_Big_Pengator_Model.png/revision/latest/scale-to-width-down/600?cb=20190922020218",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f5/OoT_Dead_Hand_Model.png/revision/latest?cb=20120110090959",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/31/TFH_Mr._Guard_Model.png/revision/latest?cb=20200614002716",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/15/ALBW_Blue_Bari_Model.png/revision/latest?cb=20190902025238",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d3/ALBW_Blacksmith_Model.png/revision/latest?cb=20160914211354",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a1/TP_Armogohma_Render.png/revision/latest/scale-to-width-down/600?cb=20160207180920",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a3/LANS_Hot_Head_Model.png/revision/latest?cb=20190920015131",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/80/LA_Moldorm_Artwork.png/revision/latest/scale-to-width-down/600?cb=20150822234529",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://cdn.wikimg.net/en/zeldawiki/images/d/dd/FPTRR_Captain_Stalfos_Sprite.gif",
+      "ok": false,
+      "status": 404,
+      "contentType": "text/html"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/24/ALttP_Agahnim_Artwork.png/revision/latest?cb=20181005232610",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c5/Mothula_Echo.png/revision/latest?cb=20240926201034",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2c/OoA_Veran_Artwork.png/revision/latest/scale-to-width-down/373?cb=20200503153724",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6d/ALBW_Yuga_Ganon_Model.png/revision/latest/scale-to-width-down/412?cb=20191124034811",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/08/ALBW_Yuga_Painting.png/revision/latest?cb=20190321011003",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/85/ALttP_Vitreous_Sprite.png/revision/latest?cb=20111109180603",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/87/OoT_Volvagia_Model.png/revision/latest?cb=20080703015234",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/65/Uncle_Rupee.png/revision/latest?cb=20121228231304",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5a/TMC_Vaati_Artwork.png/revision/latest/scale-to-width-down/418?cb=20210327225429",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fe/OoS_Twinrova_Artwork.png/revision/latest/scale-to-width-down/447?cb=20210303201359",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/50/ST_Malladus_Model.png/revision/latest?cb=20110708173847",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/09/TWoG_Omfak_Sprite.gif/revision/latest?cb=20141116001933",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7e/Majiyo_2.png/revision/latest?cb=20160208145843",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b3/OoS_Onox_Artwork.png/revision/latest/scale-to-width-down/482?cb=20200503162423",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3a/BotW_Monk_Maz_Koshia_Model.png/revision/latest/scale-to-width-down/600?cb=20171209201323",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c3/LADX_Genie_and_its_Bottle_Sprite.png/revision/latest?cb=20120728183459",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2d/TP_King_Bulblin_Render.png/revision/latest/scale-to-width-down/600?cb=20160207193039",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6b/BotW_Master_Kohga_Model.png/revision/latest?cb=20201107183614",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/75/LANS_Evil_Eagle_Model.png/revision/latest?cb=20201112021922",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cb/TP_Dangoro_Render.png/revision/latest/scale-to-width-down/600?cb=20160207184541",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/33/ALttP_Kholdstare_Sprite.png/revision/latest?cb=20111107211534",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a5/SSHD_Demise_Model.png/revision/latest?cb=20211107113054",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bd/Harlequin.jpg/revision/latest?cb=20090515122446",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a1/OoS_Great_Moblin_Artwork.png/revision/latest/scale-to-width-down/537?cb=20210303200953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/MM_Captain_Keeta_Model.png/revision/latest?cb=20190819020234",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4d/BotW_Calamity_Ganon_Artwork.png/revision/latest/scale-to-width-down/600?cb=20180429113812",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/29/TMC_Gyorg_Pair_Sprite.png/revision/latest?cb=20130312122949",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/21/SSHD_Levias_Model.png/revision/latest/scale-to-width-down/600?cb=20211108133458",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/aa/PH_Cubus_Sisters_Model.png/revision/latest/scale-to-width-down/600?cb=20200419055648",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f5/ST_Cole_Artwork.png/revision/latest/scale-to-width-down/407?cb=20221005054049",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f0/LANS_Angler_Fish_Model.png/revision/latest/scale-to-width-down/600?cb=20210705223245",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/LANS_Blaino_Model.png/revision/latest?cb=20201113012641",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ef/PH_Bellum_Model.png/revision/latest/scale-to-width-down/600?cb=20151219011847",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1a/BotW_Kah_Mael_Model.png/revision/latest?cb=20170409191639",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3d/BotW_Katosa_Aug_Model.png/revision/latest?cb=20170908224957",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e0/BotW_Mogg_Latan_Shrine_Interior.jpg/revision/latest/scale-to-width-down/600?cb=20230629053726",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6d/BotW_Floor_Spikes_Model.png/revision/latest?cb=20170627002403",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/BotW_Wahgo_Katta_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180819212815",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/17/BotW_Ze_Kasho_Model.png/revision/latest?cb=20170908225133",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/82/MM_Deep_Python_Model.png/revision/latest?cb=20101206064809",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/65/Desert_of_Doubt.png/revision/latest/scale-to-width-down/600?cb=20130323203739",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/BotW_Test_of_Strength_Shrine_Interior_Pillar.png/revision/latest/scale-to-width-down/600?cb=20170602205737",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/ba/BotW_Pumaag_Nitae_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210925030851",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/29/PH_Temple_of_Fire.png/revision/latest?cb=20121226145934",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fb/BotW_Blessing_Shrine_Interior_4.png/revision/latest/scale-to-width-down/600?cb=20170531195606",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e6/BotW_Blessing_Shrine_Interior_6.png/revision/latest/scale-to-width-down/600?cb=20170531203135",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3d/BotW_Blessing_Shrine_Interior_10.png/revision/latest/scale-to-width-down/600?cb=20170531211035",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/db/BotW_Blessing_Shrine_Interior_7.png/revision/latest/scale-to-width-down/600?cb=20170430141122",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5b/LADX_Turtle_Rock.png/revision/latest?cb=20090104134013",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8a/LANS_Mermaid_Model.png/revision/latest/scale-to-width-down/328?cb=20200211040934",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0d/BotW_Blessing_Shrine_Interior_5.png/revision/latest/scale-to-width-down/600?cb=20170409191845",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ed/BotW_Blessing_Shrine_Interior_9.png/revision/latest/scale-to-width-down/600?cb=20170601113238",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d7/MM3D_Mutoh_Model.png/revision/latest/scale-to-width-down/345?cb=20200428023154",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3b/BotW_A_Major_Test_of_Strength_Shrine_Interior_Water.png/revision/latest/scale-to-width-down/600?cb=20170602205626",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/BotW_A_Major_Test_of_Strength_Shrine_Interior_Block.png/revision/latest/scale-to-width-down/600?cb=20170602205537",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/06/TMC_Fortress_of_Winds.png/revision/latest?cb=20201111124709",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c2/MM_Oceanside_Spider_House.png/revision/latest?cb=20150124182528",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/88/BotW_Blessing_Shrine_Interior_2.png/revision/latest/scale-to-width-down/600?cb=20170306202325",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ca/LANS_Wind_Fish_Model.png/revision/latest/scale-to-width-down/600?cb=20200129042039",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b3/Underground_Tunnel.png/revision/latest?cb=20100418004012",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b4/LoruleCastleALBW.png/revision/latest/scale-to-width-down/600?cb=20190419053918",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/96/Embrose.png/revision/latest?cb=20091216021335",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/10/Misery_Mire_Weathervane.jpg/revision/latest?cb=20141212033955",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a9/Village_of_Blue_Maiden_FSA.png/revision/latest?cb=20100425174054",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/af/BotW_Blessing_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170409192155",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9b/BotW_Divine_Beast_Vah_Rudania_Model.png/revision/latest/scale-to-width-down/600?cb=20220615014556",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/24/OoA_Queen_Ambi_Artwork.png/revision/latest/scale-to-width-down/402?cb=20200503160614",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2b/BotW_Blessing_Shrine_Interior_3.png/revision/latest/scale-to-width-down/600?cb=20170409191300",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c9/BotW_Divine_Beast_Vah_Naboris_Model.png/revision/latest/scale-to-width-down/329?cb=20220615014805",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/20/OoT3D_Chamber_of_Sages.png/revision/latest/scale-to-width-down/600?cb=20210325215617",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3d/Sfmeadow.jpg/revision/latest/scale-to-width-down/600?cb=20100516201906",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/29/MM3D_Gorman_Track.png/revision/latest/scale-to-width-down/600?cb=20150407204027",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a7/MM_Ikana_Canyon.png/revision/latest/scale-to-width-down/600?cb=20200615041505",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/Woodfall_Temple.jpg/revision/latest/scale-to-width-down/600?cb=20090607143525",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1c/Jail.jpg/revision/latest/scale-to-width-down/600?cb=20110122024713",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/84/Sewers.jpg/revision/latest/scale-to-width-down/600?cb=20091221005315",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f2/GreatBridgeOfHyliaTP.png/revision/latest/scale-to-width-down/600?cb=20131004161558",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3d/Eldinprovince.jpg/revision/latest?cb=20080302142036",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8d/LanayruMine.jpg/revision/latest?cb=20111221014849",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c0/BotW_Horwell_Bridge.png/revision/latest/scale-to-width-down/600?cb=20170428065820",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f9/BotW_Flamebreaker_Helm_Icon.png/revision/latest?cb=20180513143710",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/83/BotW_Lanayru_Promenade.png/revision/latest/scale-to-width-down/600?cb=20170428070153",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3b/BotW_Owlan_Bridge.png/revision/latest/scale-to-width-down/600?cb=20170428070706",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f4/Link_To_The_Past_-_Dark_World_Shield_Shop_Interior.png/revision/latest?cb=20240304045400",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1a/Link_To_The_Past_-_Lake_Hylia_Shop_Interior.png/revision/latest?cb=20240304045852",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/LANS_Fishing_Pond.png/revision/latest/scale-to-width-down/600?cb=20190922011313",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/28/TP_Rapid_Ride.png/revision/latest/scale-to-width-down/600?cb=20181013193352",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/68/Ganon%27s_Lair_01.png/revision/latest?cb=20170212232019",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6d/TWoG_Ahitaru.png/revision/latest/scale-to-width-down/600?cb=20180108165757",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/64/PH_Pirate_Ship_Model.png/revision/latest?cb=20151130164029",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/59/FSA-ZunaVillage.jpg/revision/latest?cb=20090804101956",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3e/LA_Great_Hyrulean_Sea_Storm_Artwork.png/revision/latest/scale-to-width-down/600?cb=20190222083111",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/26/Subasha.png/revision/latest?cb=20140204144333",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e7/Five-Eye_Reef.jpg/revision/latest/scale-to-width-down/533?cb=20110107050433",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d3/BotW_Hyrule_Castle_Map.jpeg/revision/latest/scale-to-width-down/600?cb=20200921162052",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8b/TFH_Hytopia_Castle_and_Town_Artwork.png/revision/latest/scale-to-width-down/521?cb=20181004042701",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ea/SSBU_Jungle.png/revision/latest/scale-to-width-down/600?cb=20190212001201",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f6/Snowpeak_General.jpg/revision/latest/scale-to-width-down/600?cb=20100601043314",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/76/Page_10.png/revision/latest?cb=20091015221036",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/80/Page_11_map.jpg/revision/latest?cb=20091017023617",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6b/Page_5.png/revision/latest?cb=20091015224609",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/RTBToL_Page_4_Map.png/revision/latest?cb=20160125054658",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b8/BotW_Zora_River.png/revision/latest/scale-to-width-down/600?cb=20170729052843",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/11/Zunari.png/revision/latest/scale-to-width-down/367?cb=20130922195128",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/16/BotW_Daqo_Chisay_Shrine_Interior.jpg/revision/latest/scale-to-width-down/600?cb=20170306054931",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/24/BotW_Pondo_Model.png/revision/latest?cb=20170325162527",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a5/BotW_Dako_Tah_Shrine.jpg/revision/latest/scale-to-width-down/600?cb=20170316183143",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f7/BotW_Ree_Dahee_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20210401054924",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3a/BotW_Daqa_Koh_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171207030619",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/91/BotW_Sah_Dahaj_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416134222",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c5/TMC_Hyrule_Castle_Garden.png/revision/latest/scale-to-width-down/600?cb=20091204161755",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9a/Wind_Temple_Interior.jpg/revision/latest/scale-to-width-down/600?cb=20110624172928",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/05/TWW_Hollo_Artwork.png/revision/latest/scale-to-width-down/600?cb=20170204032730",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/98/OoS_Stockwell_Artwork.png/revision/latest/scale-to-width-down/278?cb=20210402065650",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ec/ALttP_Sahasrahla_Artwork.png/revision/latest?cb=20181006012159",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3a/Sacred_Grove.jpg/revision/latest/scale-to-width-down/600?cb=20100601200804",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/91/Hyrule_Castle_OOT3D.png/revision/latest/scale-to-width-down/600?cb=20170311180523",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/59/Spirit_Temple_Artwork.png/revision/latest/scale-to-width-down/353?cb=20240929141505",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1d/BotW_Ruvo_Korbah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171209134258",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7c/TP_Faron_Spring.png/revision/latest/scale-to-width-down/600?cb=20181013194048",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a4/OoT3D_Water_Temple.png/revision/latest/scale-to-width-down/600?cb=20210326023651",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/56/BotW_Lorn_Model.png/revision/latest?cb=20170418201426",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6b/Nfarie.jpg/revision/latest?cb=20110108053809",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c8/TMC_Royal_Crypt.png/revision/latest?cb=20091024145243",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bf/TFH_Forest_Temple.png/revision/latest/scale-to-width-down/600?cb=20150919000917",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8b/BotW_Ventest_Clothing_Boutique_Exterior.png/revision/latest/scale-to-width-down/600?cb=20170320075909",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0b/TLoZ_Series_Royal_Crest_Artwork.png/revision/latest/scale-to-width-down/600?cb=20160229220555",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f1/BotW_Rota_Ooh_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20180127080405",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7f/TP_Lantern_Cavern.jpg/revision/latest/scale-to-width-down/600?cb=20190210053318",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/41/OoT3D_Fire_Temple.png/revision/latest/scale-to-width-down/600?cb=20210325230218",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f3/BotW_Rona_Kachta_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20170409192055",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f8/SSHD_Skyloft.png/revision/latest/scale-to-width-down/600?cb=20210701205722",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b8/ALBW_Rosso_Model.png/revision/latest?cb=20190413060138",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8c/BotW_Hawa_Koth_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210925000419",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8e/BotW_Myahm_Agana_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170409131400",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f3/Firemountian.jpg/revision/latest/scale-to-width-down/600?cb=20110903195223",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4e/BotW_Rohta_Chigah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171209133920",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/23/BotW_Guy_Model.png/revision/latest?cb=20220108053257",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1c/BotW_Rinu_Honika_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213133742",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/61/BotW_CaC_Region_Map.png/revision/latest/scale-to-width-down/600?cb=20210225083755",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1a/BotW_Shoda_Sah_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210927021457",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/ab/BotW_Shira_Gomar_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213134900",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e2/BotW_Shee_Venath_Shrine_Puzzle_Solution.png/revision/latest/scale-to-width-down/600?cb=20220209005551",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/16/BotW_Shora_Hah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171207031633",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/40/BotW_Sho_Dantu_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170430143052",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/14/BotW_Sharo_Lun_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213134524",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/83/BotW_Ritaag_Zumo_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170531191418",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c1/BotW_Sheh_Rata_Shrine_Interior.jpg/revision/latest/scale-to-width-down/600?cb=20230123071419",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8b/TMC_Festari%27s_Abbey_2.png/revision/latest?cb=20091013222417",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/eb/BotW_Rin_Oyaa_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170409132427",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6f/BotW_Shee_Vaneer_Shrine_Puzzle_Solution.png/revision/latest/scale-to-width-down/600?cb=20220209010636",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/ba/BotW_Ventest_Clothing_Boutique_Interior.png/revision/latest/scale-to-width-down/600?cb=20170320080112",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f7/Shadow_Temple_Artwork.png/revision/latest?cb=20120505171441",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/74/BotW_Sheem_Dagoze_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180923164543",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6d/Tower_of_the_Gods.jpg/revision/latest/scale-to-width-down/530?cb=20110903195503",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/68/Lakebedtemplestair.jpg/revision/latest/scale-to-width-down/600?cb=20121110063420",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/da/BotW_Shae_Katha_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210925033439",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0e/TP_Madame_Fanadi_Model.png/revision/latest/scale-to-width-down/285?cb=20101216165317",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1a/ShaiUtohShrineInterior.jpg/revision/latest/scale-to-width-down/600?cb=20230629054815",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/aa/BotW_Toto_Sah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170430143619",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a6/TP_Sera_Model.png/revision/latest/scale-to-width-down/423?cb=20100105233515",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9a/Faron_Woods.png/revision/latest/scale-to-width-down/600?cb=20111006220548",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/16/TowerOfWinds.jpg/revision/latest?cb=20090929133239",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/23/LADX_Moblin_Cave.png/revision/latest?cb=20110119223354",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/51/BotW_Selmie_Model.png/revision/latest?cb=20170517190704",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/90/FSA_Realm_of_Memories_Map.png/revision/latest?cb=20220417213309",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/Moon.png/revision/latest?cb=20250518194002",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c1/BotW_Monya_Toma_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170409130336",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d9/BotW_Shada_Naw_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170312185443",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7a/Lake_Hylia_OoT3D.jpg/revision/latest?cb=20110727020703",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/15/BotW_Kuh_Takkar_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210921180921",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e7/OoT_Granny_Model.png/revision/latest?cb=20170111192104",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d0/LADX_Face_Shrine_Exterior.png/revision/latest?cb=20191029022226",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d9/TWW_Great_Deku_Tree.png/revision/latest/scale-to-width-down/434?cb=20130831033738",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d1/SS_Sandship_Exterior.png/revision/latest/scale-to-width-down/600?cb=20190413204356",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4d/BotW_Qua_Raym_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171207030833",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/82/Savage_Labyrinth_Safe_Room.jpg/revision/latest/scale-to-width-down/600?cb=20110122024837",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/06/BotW_Sato_Koda_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213134232",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5e/BotW_Toh_Yahsa_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20200727224510",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/55/FPTRR_Port_Town_Artwork.png/revision/latest?cb=20101029180234",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/75/BotW_Etsu_Korima_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171209133354",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a9/BotW_Qukah_Nata_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210927020836",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/18/ALBW_Ku_Model.png/revision/latest?cb=20190725024426",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/93/BotW_Mirro_Shaz_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416133820",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/02/BotW_Kema_Kosassa_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210920194807",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/be/OoT_King_Zora_Model.png/revision/latest/scale-to-width-down/358?cb=20110322125209",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/49/BotW_Keo_Ruug_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170327104824",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/54/BotW_Kiah_Toza_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213131533",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2b/BotW_Kihiro_Moh_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213131809",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/67/PH_Eddo_Model.png/revision/latest/scale-to-width-down/293?cb=20151221185519",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/13/SandTemple.png/revision/latest/scale-to-width-down/600?cb=20200426171547",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9c/BotW_Kema_Zoos_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210920181021",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/51/BotW_Keive_Tala_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213130558",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5b/BotW_Keh_Namut_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180127075239",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a3/TAoL_Eastern_Hyrule_Map.png/revision/latest/scale-to-width-down/600?cb=20131012121649",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5b/TMC_Percy%27s_House_Interior.png/revision/latest?cb=20110621125146",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d7/The_Field_Cannons.png/revision/latest/scale-to-width-down/600?cb=20130414213421",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/95/LANS_Sale_Model.png/revision/latest?cb=20200211040632",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0c/SS_Pirate_Stronghold.png/revision/latest/scale-to-width-down/600?cb=20111223221900",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6c/The_Coast2_FSA.png/revision/latest?cb=20100425134458",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/ac/TAoL_Midoro_Palace_Overworld.png/revision/latest?cb=20120718164639",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/TWW_-_TWW_Salvatore_Figurine_Model.png/revision/latest/scale-to-width-down/415?cb=20130922195405",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a7/Melari_Manga.jpg/revision/latest?cb=20091013004100",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ce/OoT_Man_Carrying_Sack_Model.png/revision/latest?cb=20111031044859",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f0/The_Swamp2_FSA.png/revision/latest?cb=20100430113922",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/02/MountainPathFSA4.png/revision/latest?cb=20100601105721",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/61/Dark_Cloud.png/revision/latest/scale-to-width-down/600?cb=20130324000649",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e1/BotW_Kayra_Mah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171207045811",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9c/BotW_Mezza_Lo_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416132809",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5c/Nellie_Talking.png/revision/latest?cb=20230212023413",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2e/ALBW_Girl_Model.png/revision/latest?cb=20190210055617",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/21/BotW_Katosa_Aug_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20170914192641",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/06/BotW_Kaya_Wan_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170409124953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e2/BotW_Kam_Urog_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170531192640",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/36/BotW_Kee_Dafunia_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213130439",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/67/TP_Graveyard.jpg/revision/latest/scale-to-width-down/600?cb=20100601031831",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/14/BotW_Keeha_Yoog_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210312201255",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f1/BotW_Kay_Noh_Shrine.jpg/revision/latest/scale-to-width-down/600?cb=20170307021538",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5a/BotW_Kamia_Omuna_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213125526",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b5/OoT_Chamber_of_Sages.png/revision/latest/scale-to-width-down/600?cb=20140914161113",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7f/Temple_of_Time_OoT3D.jpg/revision/latest/scale-to-width-down/600?cb=20170311175635",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4b/TMC_Temple_of_Droplets.png/revision/latest?cb=20110621044811",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/bc/BotW_Dunba_Taag_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416130902",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8f/TAoL_Palace_on_the_Sea_Entrance.png/revision/latest?cb=20150803192107",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/16/ST_Papuchia_Village.png/revision/latest/scale-to-width-down/600?cb=20201014211320",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/01/BotW_Kah_Mael_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20170729054242",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/60/TP_Telma_Render.png/revision/latest/scale-to-width-down/287?cb=20160206174633",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e1/OoT_Medigoron_Model.png/revision/latest/scale-to-width-down/600?cb=20110426043206",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c3/BotW_Joloo_Nah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170531194232",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a9/BotW_Jee_Noh_Shrine_Exterior.png/revision/latest/scale-to-width-down/600?cb=20210716015149",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/ee/BotW_Ore_and_More.png/revision/latest/scale-to-width-down/600?cb=20170913220526",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/38/LANS_Manbo_Model.png/revision/latest/scale-to-width-down/462?cb=20200211041007",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3c/BotW_Owa_Daim_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180127080303",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0b/BotW_Kah_Okeo_Shrine.png/revision/latest/scale-to-width-down/600?cb=20210312182415",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/08/SSHD_Jakamar_Model.png/revision/latest?cb=20211109144624",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/70/BotW_Kah_Yah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170531193509",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3e/BotW_Maka_Rah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170330185016",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4d/PH_Doylan_Model.png/revision/latest/scale-to-width-down/466?cb=20151222003531",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fa/BotW_Ishto_Soh_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416131215",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9b/BotW_Ja_Baij_Shrine.png/revision/latest/scale-to-width-down/600?cb=20160614211733",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7a/Ooa-dekuforest.png/revision/latest/scale-to-width-down/600?cb=20120627215205",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/80/TP_Jovani_Cursed_Model.png/revision/latest/scale-to-width-down/242?cb=20130728234551",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/94/BotW_Tah_Muhl_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416141210",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1d/BotW_Takama_Shiri_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213135147",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a0/TFH_Madame_Couture_Artwork.png/revision/latest/scale-to-width-down/600?cb=20150906145655",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0e/BotW_Mah_Eliya_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171213132406",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d6/LANS_Old_Man_Ulrira_Render.png/revision/latest/scale-to-width-down/440?cb=20210420103203",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/cb/TMC_Deepwood_Shrine.png/revision/latest?cb=20200907152210",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fe/Ice_Ring_Island.jpg/revision/latest?cb=20110112005520",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/23/Ocean_Temple.png/revision/latest/scale-to-width-down/445?cb=20151130171352",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0c/BotW_Lost_Woods.png/revision/latest/scale-to-width-down/600?cb=20200727223127",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d5/ST_Lost_at_Sea_Station_Entrance.png/revision/latest/scale-to-width-down/600?cb=20210812043808",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2b/TLoZ_Old_Man_Artwork.png/revision/latest/scale-to-width-down/600?cb=20100903131826",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b9/Ice_cavern_rupee_room.png/revision/latest?cb=20130615163411",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/72/Ice-Ruins.png/revision/latest?cb=20240305012512",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/4a/BotW_Oman_Au_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180127075809",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/de/Death_Mountain_OoT3D.jpg/revision/latest?cb=20110727020022",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d1/Death_Mountain_Foothills_FSA.png/revision/latest?cb=20100425203120",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/7e/BotW_Ya_Naga_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170416141855",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0d/PH_Zauz_Model.png/revision/latest/scale-to-width-down/329?cb=20151219194122",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/50/BotW_Yah_Rin_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170601113806",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/66/Darkworldalttp.png/revision/latest/scale-to-width-down/600?cb=20140430070509",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f3/TMC_Dark_Hyrule_Castle_Interior.png/revision/latest?cb=20110621044739",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/9e/LANS_Color_Dungeon_Interior.png/revision/latest/scale-to-width-down/600?cb=20191007200408",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/d7/BotW_Daag_Chokah_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170430135953",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/41/BotW_Zalta_Wa_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180923172323",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/9/98/LANS_Tracy_Model.png/revision/latest/scale-to-width-down/311?cb=20200211040431",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a8/BotW_Yowaka_Ita_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20171209134421",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/47/ST_Kenzo_Model.png/revision/latest/scale-to-width-down/532?cb=20210807021103",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e5/City_in_the_Sky.jpg/revision/latest/scale-to-width-down/600?cb=20101007145220",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/48/TP_Chudley_Render.png/revision/latest/scale-to-width-down/224?cb=20160207035055",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/81/TPHD_Cave_of_Shadows.jpg/revision/latest/scale-to-width-down/600?cb=20160306215815",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5a/OoT_Bonooru_Model.png/revision/latest?cb=20110413041712",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3d/TotK_Hyrule_Compendium_Bubbulfrog.png/revision/latest?cb=20230630231316",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c3/TP_Coro_Render.png/revision/latest/scale-to-width-down/399?cb=20160206175608",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1f/OoA_Cheval_Artwork.png/revision/latest/scale-to-width-down/251?cb=20210421042632",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/25/Bridge_of_Eldin_2.jpg/revision/latest/scale-to-width-down/600?cb=20100530201840",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/45/OoT_Bottom_of_the_Well.png/revision/latest?cb=20200619224719",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/aa/Chambers_of_Insight.png/revision/latest?cb=20110207184008",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/ba/ALttP%26FS_Sewer_Passageway_Artwork.png/revision/latest/scale-to-width-down/600?cb=20200211075413",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/dd/MM_Beneath_the_Well.png/revision/latest/scale-to-width-down/600?cb=20121120072104",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/4/44/FSA_Kaepora_Gaebora_Sprite.png/revision/latest?cb=20120207043725",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/7/77/TMC_Cave_of_Flames_Sprite.png/revision/latest?cb=20200908192430",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/fa/MM_Ancient_Castle_of_Ikana.png/revision/latest/scale-to-width-down/600?cb=20200616020911",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5a/BotW_Bosh_Kala_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20180819213119",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/15/BotW_Bareeda_Naag_Shrine_Interior.png/revision/latest/scale-to-width-down/600?cb=20170409191000",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e5/SS_Ancient_Cistern.png/revision/latest/scale-to-width-down/600?cb=20200702164441",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5f/Takahiro_Okuda.png/revision/latest?cb=20210423153355",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/a/a4/Akane_Fujita.jpeg/revision/latest/scale-to-width-down/423?cb=20211130021929",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/3a/Eri_Morimoto.png/revision/latest/scale-to-width-down/600?cb=20211007184327",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/1e/Arisa_Sakuraba.jpeg/revision/latest?cb=20211130151349",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e8/Aya_Saito.jpeg/revision/latest/scale-to-width-down/499?cb=20220322223923",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f0/Sanae_Matsuo.png/revision/latest?cb=20211008225731",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/0/0d/BotW_Oman_Au_Model.png/revision/latest/scale-to-width-down/539?cb=20170128123332",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f4/ST_Credits_1.png/revision/latest?cb=20110417143357",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/2f/TP_Midna_Render_2.png/revision/latest/scale-to-width-down/255?cb=20160212033018",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/3/33/Hiromu_Takemura.jpeg/revision/latest?cb=20211124001736",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/e/e8/Hiroshi_Ando.png/revision/latest?cb=20200215213621",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/ca/Taichi_Takeda.jpeg/revision/latest/scale-to-width-down/423?cb=20211207185558",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/6f/Mitsuhiro_Kida.jpg/revision/latest?cb=20210626150517",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/c/c0/BotW_Branli_Model.png/revision/latest?cb=20170409170918",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/f/f5/Koji_Hayashi.png/revision/latest/scale-to-width-down/600?cb=20211203191115",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/14/PhantomHourglassscene05.png/revision/latest?cb=20130329145611",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/b/b9/Kenji_Takahashi.jpeg/revision/latest/scale-to-width-down/423?cb=20211207190422",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/53/Shinichi_Ikematsu.jpeg/revision/latest?cb=20220327174648",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/1/18/Shinji_Yato.png/revision/latest/scale-to-width-down/600?cb=20220218003159",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/2/28/Tatsuo_Oshima.png/revision/latest/scale-to-width-down/600?cb=20211122160106",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/6/60/Takafumi_Shimotamari.png/revision/latest/scale-to-width-down/600?cb=20211109005204",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/8/8f/Masafumi_Kawamura.jpg/revision/latest?cb=20210729131700",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/5/5c/Yuichiro_Tsumita.png/revision/latest?cb=20200215213949",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://static.wikia.nocookie.net/zelda_gamepedia_en/images/d/dd/Takahiro_watanabe.png/revision/latest?cb=20220226042410",
+      "ok": false,
+      "status": 403,
+      "contentType": "text/html; charset=UTF-8"
+    }
+  ]
+}
