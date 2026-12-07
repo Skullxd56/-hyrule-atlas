@@ -4,7 +4,7 @@ import RecordMedia from './RecordMedia.astro';
 interface Props { record: ZeldaRecord; category: Category; index: number }
 const { record, category, index } = Astro.props;
 const semanticLabels: Record<string, string> = { protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', deku_royalty: 'REALEZA / DEKU', deku_advisor: 'CONSEJERO / DEKU', clock_town_resident: 'HABITANTE / CIUDAD RELOJ', fauna_castor: 'FAUNA / CASTOR', companion: 'COMPAÑERO / HADA', sage: 'SABIO', sage_guardian: 'SABIO / GUARDIANA', sage_kokiri: 'SABIO / KOKIRI', sage_patriarch: 'SABIO / PATRIARCA', sage_princess: 'SABIO / PRINCESA', sage_warrior: 'SABIO / GUERRERA', sage_ancestor: 'SABIO / ANCESTRO', sage_rito: 'SABIO / ORNI', sage_korok: 'SABIO / KOLOG', leader: 'LÍDER / MONARCA', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO', fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO', ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE' };
-const categoryLabel = category === 'characters' ? (record.entity_type === 'inhabitant' ? String(record.entity_label || semanticLabels.inhabitant) : semanticLabels[String(record.entity_type || '')]) || semanticLabels.inhabitant : categories[category];
+const categoryLabel = category === 'characters' ? String(record.entity_label || semanticLabels[String(record.entity_type || '')] || semanticLabels.inhabitant) : categories[category];
 ---
 <a class="record-card group" href={`/${category}/${encodeURIComponent(record.id)}`} data-record-category={category} data-record-id={record.id}>
   <div class="card-image"><RecordMedia record={record} category={category} /><span class="image-index">ARCHIVO / {String(index + 1).padStart(2, '0')}</span></div>

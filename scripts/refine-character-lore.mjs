@@ -6,6 +6,13 @@ const dataPath = resolve(root, 'backend/src/data/zelda.json');
 const cachePath = resolve(root, 'backend/src/data/fanapisCache.json');
 const data = JSON.parse(await readFile(dataPath, 'utf8'));
 const cache = JSON.parse(await readFile(cachePath, 'utf8'));
+const isMinimalDescription = (value) => {
+  const description = String(value || '').trim();
+  return /^.+ aparece en [^.]+[.!]?$/.test(description) || /, de (?:raza|g[eé]nero) [^,]+,? aparece en/i.test(description);
+};
+const minimalBefore = Object.entries(data).flatMap(([category, list]) => Array.isArray(list) ? list.filter((record) => isMinimalDescription(record.description)).map((record) => `${category}:${record.id}`) : []);
+const recordCountBefore = Object.values(data).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+const visibleCountBefore = Object.values(data).reduce((sum, list) => sum + (Array.isArray(list) ? list.filter((record) => /^https?:\/\//i.test(String(record.image || ''))).length : 0), 0);
 const normalize = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('en');
 const records = data.characters;
 const englishName = (record) => normalize(record.original_name || record.name);
@@ -17,6 +24,10 @@ const sets = {
   dekuAdvisors: new Set(['deku butler','mayordomo deku']),
   clockTownResidents: new Set(['bombers secret society of justice','banker']),
   beaverFauna: new Set(['beaver bros.','beaver bros','big brother beaver','little brother beaver']),
+  spiritComposers: new Set(['sharp','sustenido','sustenido (sharp)']),
+  poeCollectors: new Set(['poe collector','coleccionista de poes','coleccionista de poemas']),
+  shiroSoldiers: new Set(['shiro']),
+  galleryAttendants: new Set(['shooting gallery owner','propietario de la galería de tiro']),
   companions: new Set(['navi','tatl','tael','midna','fi','ezlo','ciela','linebeck','fairy companion']),
   sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk']),
   sageRoles: new Map([
@@ -37,6 +48,8 @@ const roleLabels = {
   protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA',
   deku_royalty: 'REALEZA / DEKU', deku_advisor: 'CONSEJERO / DEKU',
   clock_town_resident: 'HABITANTE / CIUDAD RELOJ', fauna_castor: 'FAUNA / CASTOR',
+  spirit_composer: 'ESPÍRITU / COMPOSITOR', merchant_special: 'MERCADER / ESPECIAL',
+  soldier_hylian: 'SOLDADO / HYLIANO', merchant_attendant: 'MERCADER / ENCARGADO',
   sage: 'SABIO', sage_guardian: 'SABIO / GUARDIANA', sage_kokiri: 'SABIO / KOKIRI',
   sage_patriarch: 'SABIO / PATRIARCA', sage_princess: 'SABIO / PRINCESA',
   sage_warrior: 'SABIO / GUERRERA', sage_ancestor: 'SABIO / ANCESTRO',
@@ -130,6 +143,10 @@ function classify(record) {
   if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|ganon|majora|vaati|zant|ghirahim|demise|twinrova|malladus|bellum|agahnim|yuga)\b/i.test(both)) return 'antagonist';
   if (sets.clockTownResidents.has(n) || sets.clockTownResidents.has(shown)) return 'clock_town_resident';
   if (sets.beaverFauna.has(n) || sets.beaverFauna.has(shown)) return 'fauna_castor';
+  if (sets.spiritComposers.has(n) || sets.spiritComposers.has(shown)) return 'spirit_composer';
+  if (sets.poeCollectors.has(n) || sets.poeCollectors.has(shown)) return 'merchant_special';
+  if (sets.shiroSoldiers.has(n) || sets.shiroSoldiers.has(shown)) return 'soldier_hylian';
+  if (sets.galleryAttendants.has(n) || sets.galleryAttendants.has(shown)) return 'merchant_attendant';
   if (sets.dekuRoyalty.has(n) || sets.dekuRoyalty.has(shown)) return 'deku_royalty';
   if (sets.dekuAdvisors.has(n) || sets.dekuAdvisors.has(shown)) return 'deku_advisor';
   const specificSage = sets.sageRoles.get(n) || sets.sageRoles.get(shown);
@@ -147,6 +164,14 @@ function classify(record) {
   return 'inhabitant';
 }
 const editorialOverrides = new Map([
+  ['sharp', 'Espíritu compositor de la Familia Real de Hyrule y hermano mayor de Bemol (Flat), cuya melodía maldita en el Cañón Ikana solo puede purificarse con la Canción de las Tormentas.'],
+  ['poe collector', 'Misterioso encapuchado que compra las almas de Poes y Grandes Poes capturadas en botellas por Link en la antigua caseta de guardia de la Ciudadela de Hyrule.'],
+  ['shiro', "Soldado hyliano invisible para los demás en el Cañón Ikana de Majora's Mask, quien recompensa a Link con la Careta de Piedra tras recibir una poción."],
+  ['shooting gallery owner', 'Encargado de las galerías de tiro con arco y tirachinas en Ocarina of Time, donde premia la puntería de Link con mejoras de carcaj y bolsa de semillas.'],
+  ['sharp', 'Espíritu compositor de la Familia Real de Hyrule y hermano mayor de Bemol (Flat), cuya melodía maldita en el Cañón Ikana solo puede purificarse con la Canción de las Tormentas.'],
+  ['poe collector', 'Misterioso encapuchado que compra las almas de Poes y Grandes Poes capturadas en botellas por Link en la antigua caseta de guardia de la Ciudadela de Hyrule.'],
+  ['shiro', "Soldado hyliano invisible para los demás en el Cañón Ikana de Majora's Mask, quien recompensa a Link con la Careta de Piedra tras recibir una poción."],
+  ['shooting gallery owner', 'Encargado de las galerías de tiro con arco y tirachinas en Ocarina of Time, donde premia la puntería de Link con mejoras de carcaj y bolsa de semillas.'],
   ['bombers secret society of justice', "Pandilla infantil de Ciudad Reloj liderada por Jim en Majora's Mask, dedicada a realizar buenas acciones y a ayudar a los vecinos con su cuaderno de notas."],
   ['banker', "Encargado del banco de Ciudad Reloj en Majora's Mask, donde custodia las rupias depositadas por Link y conserva el saldo incluso tras retroceder en el tiempo."],
   ['beaver bros.', "Pareja de castores que habita en los Rápidos de la Cascada de Termina en Majora's Mask y reta a Link a superar sus circuitos de nado a contrarreloj."],
@@ -167,10 +192,15 @@ const editorialOverrides = new Map([
   ['the great deku tree', 'El Gran Árbol Deku es el guardián ancestral de los bosques de Hyrule. En Ocarina of Time protege a los Kokiri y confía a Link la primera misión de su aventura; en The Wind Waker vela por los Koroks del Bosque Prohibido.'],
 ]);
 const englishSentencePattern = /^(.+?) es un personaje en (.+?)(?=\.|$)/i;
+let enrichedMinimums = 0;
 for (const [category, list] of Object.entries(data)) {
   if (!Array.isArray(list)) continue;
   for (const record of list) {
     const original = englishName(record);
+    if (original.includes('poe')) {
+      record.name = String(record.name || '').replace(/\bGran Poema\b/gi, 'Gran Poe').replace(/\bAlma de poemas?\b/gi, 'Alma de Poe').replace(/\bpoemas?\b/gi, 'Poe');
+      record.description = String(record.description || '').replace(/\bGran Poema\b/gi, 'Gran Poe').replace(/\bAlma de poemas?\b/gi, 'Alma de Poe').replace(/\bpoemas?\b/gi, 'Poe');
+    }
     if (category === 'characters') {
       record.name = String(record.name || '').trim().replace(/\.+$/, '');
       if (original === 'beaver bros.' || original === 'beaver bros') record.name = 'Hermanos Castor';
@@ -178,6 +208,12 @@ for (const [category, list] of Object.entries(data)) {
       if (original === 'little brother beaver') record.name = 'Hermano Pequeño Castor';
       if (original === 'bombers secret society of justice') record.name = 'Pandilla de los Bombers';
       if (original === 'banker') record.name = 'Banquero';
+      if (original === 'sharp') record.name = 'Sustenido (Sharp)';
+      if (original === 'poe collector') record.name = 'Coleccionista de Poes';
+      if (original === 'shooting gallery owner') record.name = 'Propietario de la galería de tiro';
+      if (original === 'sharp') record.name = 'Sustenido (Sharp)';
+      if (original === 'poe collector') record.name = 'Coleccionista de Poes';
+      if (original === 'shooting gallery owner') record.name = 'Propietario de la galería de tiro';
       if (original === 'deku princess') record.name = 'Princesa Deku';
       if (original === 'deku king') record.name = 'Rey Deku';
       if (original === 'deku royal family') record.name = 'Familia Real Deku';
@@ -236,6 +272,8 @@ for (const record of records) {
     const tribe = inhabitantRaces.get(race) || inhabitantContext.find(([pattern]) => pattern.test(context))?.[1];
     if (tribe) record.entity_label = `HABITANTE / ${tribe}`;
     else delete record.entity_label;
+  } else if (['spirit_composer', 'merchant_special', 'soldier_hylian', 'merchant_attendant'].includes(role)) {
+    record.entity_label = roleLabels[role];
   } else delete record.entity_label;
   const label = role === 'inhabitant' ? record.entity_label || roleLabels.inhabitant : roleLabels[role];
   counts[label] = (counts[label] || 0) + 1;
@@ -262,6 +300,99 @@ for (const [category, list] of Object.entries(data)) {
     record.description = description;
   }
 }
+const characterAliases = new Map();
+for (const character of data.characters || []) {
+  for (const alias of [character.name, character.original_name].filter(Boolean)) characterAliases.set(normalize(alias), character);
+}
+const raceNames = new Map([
+  ['hylian', 'hyliana'], ['hyliano', 'hyliana'], ['hyliana', 'hyliana'], ['goron', 'Goron'],
+  ['zora', 'Zora'], ['gerudo', 'Gerudo'], ['kokiri', 'Kokiri'], ['korok', 'Kolog'],
+  ['kolog', 'Kolog'], ['sheikah', 'Sheikah'], ['rito', 'Orni'], ['orni', 'Orni'],
+  ['deku scrub', 'Deku'], ['deku', 'Deku'], ['twili', 'Twili'], ['minish', 'Minish'],
+  ['picori', 'Minish'], ['mogma', 'Mogma'], ['subrosian', 'Subrosio'], ['anouki', 'Anouki'],
+  ['lokomo', 'Lokomo'], ['zonai', 'Zonai'], ['fairy', 'hada'], ['great fairy', 'Gran Hada'],
+  ['castor', 'castor'], ['humano', 'humana'], ['human', 'humana'],
+]);
+function narrativeFor(record, category) {
+  const sourceName = `${record.original_name || ''} ${record.name || ''}`;
+  const name = String(record.name || 'Este registro').trim();
+  const gameList = gameTitles(record).slice(0, 5);
+  const games = gameList.length ? gameList.join(', ') : (String(record.primary_game || '').trim() !== 'Saga General' ? String(record.primary_game).trim() : 'la saga');
+  const raceKey = normalize(record.race);
+  const race = raceNames.get(raceKey) || String(record.race || '').trim();
+  const community = race ? `la comunidad ${race}` : 'las comunidades de Hyrule';
+  const place = String(record.location || record.region || record.location_or_console || '').trim();
+  const setting = place ? `en ${place}` : `durante ${games}`;
+  const key = englishName(record);
+  const related = category !== 'characters' && (characterAliases.get(key) || characterAliases.get(displayName(record)));
+  if (related && related !== record && related.description && !isMinimalDescription(related.description)) return related.description;
+
+  if (category === 'characters') {
+    if (key === 'epona') return `Yegua fiel de Link, reconocible por su velocidad y el vínculo que ambos forjan en sus viajes. En ${games}, permite al héroe recorrer Hyrule y acudir con rapidez a sus aliados.`;
+    const jobs = [
+      [/juggler|malabarista/i, `Artista callejero que anima las plazas de Hyrule con sus malabares. Sus actuaciones forman parte del ambiente de ${games}.`],
+      [/cucco|cuco/i, `Cuidador de los cucos, aves emblemáticas de las aldeas de Hyrule. Su oficio está ligado a la vida cotidiana de ${games}.`],
+      [/banker|banquero/i, `Encargado de las finanzas y los depósitos de los viajeros. Su servicio resulta útil para Link durante ${games}.`],
+      [/buyer|comprador/i, `Comprador que participa en los intercambios y actividades comerciales de Hyrule. Sus tratos forman parte de la vida cotidiana de ${games}.`],
+      [/gallery|galería de tiro/i, `Encargado de una galería de tiro donde los visitantes ponen a prueba su puntería. En ${games}, sus desafíos premian la destreza de Link.`],
+      [/professor|cient[ií]fico|scientist/i, `Investigador dedicado al estudio de Hyrule y sus fenómenos. Su trabajo aporta conocimiento a los acontecimientos de ${games}.`],
+      [/musician|m[uú]sico|singer|cantor/i, `Músico que comparte sus melodías con los habitantes de Hyrule. Su arte acompaña los encuentros de Link durante ${games}.`],
+      [/ranch|granjero|farmer|stable|herder/i, `Trabajador de los ranchos y establos de Hyrule, vinculado al cuidado de sus animales. Su labor da vida a las comunidades de ${games}.`],
+      [/carpenter|carpintero|builder|constructor|blacksmith|herrero/i, `Artesano que contribuye a las construcciones y reparaciones de Hyrule. Su oficio sostiene la vida de la región durante ${games}.`],
+      [/guard|soldier|soldado|knight|caballero/i, `Guardián encargado de proteger a los habitantes y vigilar su región. Su servicio se desarrolla en el contexto de ${games}.`],
+      [/merchant|seller|salesman|vendor|comerciante|vendedor|tienda|shop|owner|propietario/i, `Comerciante o encargado que ofrece bienes y servicios a quienes recorren Hyrule. Su actividad acompaña las aventuras de Link en ${games}.`],
+    ];
+    const job = jobs.find(([pattern]) => pattern.test(sourceName));
+    if (job) return job[1];
+    const role = String(record.entity_type || 'inhabitant');
+    if (role.startsWith('sage')) return `Sabio vinculado a ${community}, cuya labor protege el equilibrio de Hyrule. Su historia se entrelaza con los acontecimientos de ${games}.`;
+    if (role === 'protagonist') return `Héroe que emprende una travesía para proteger Hyrule y a sus habitantes. En ${games}, su valor lo enfrenta a las fuerzas que amenazan el reino.`;
+    if (role === 'royalty' || role === 'deku_royalty' || role === 'leader') return `Figura de autoridad dentro de ${community}, responsable de guiar y proteger a su pueblo. Su liderazgo influye en los sucesos de ${games}.`;
+    if (role === 'antagonist') return `Fuerza antagonista que pone en peligro a Hyrule y desafía a Link. Su influencia impulsa el conflicto central de ${games}.`;
+    if (role === 'enemy' || role === 'fauna_castor') return `Criatura de Hyrule que plantea un desafío a quienes recorren la región. En ${games}, sus encuentros ponen a prueba la atención y destreza de Link.`;
+    if (role === 'fauna') return `Criatura del entorno natural de Hyrule, ligada a ${community}. Su presencia da vida a los paisajes y actividades de ${games}.`;
+    if (role === 'companion' || role === 'ally' || role === 'deku_advisor') return `Aliado que orienta o auxilia a Link en su recorrido. Su vínculo con ${community} aporta una perspectiva propia a los acontecimientos de ${games}.`;
+    if (role === 'merchant') return `Comerciante que atiende a los viajeros de Hyrule y ofrece recursos para sus aventuras. Su actividad se desarrolla durante ${games}.`;
+    if (role === 'artisan') return `Artesano de ${community} cuyo oficio contribuye a la vida del reino. Su trabajo se vincula con los sucesos de ${games}.`;
+    const style = [...name].reduce((sum, char) => sum + char.codePointAt(0), 0) % 3;
+    if (style === 0) return `Habitante de ${community} cuya vida transcurre ${setting}. Sus encuentros retratan las comunidades que Link conoce en su viaje.`;
+    if (style === 1) return `Integrante de ${community}, con vínculos en ${games}. Su presencia aporta contexto a las costumbres y relaciones de Hyrule.`;
+    return `Vecino de Hyrule ligado a ${games}${race ? ` y a ${community}` : ''}. Su historia acompaña la vida cotidiana que rodea la misión de Link.`;
+  }
+  if (category === 'items') {
+    if (/sword|espada|scimitar|cimitarra|blade|hoja/i.test(sourceName)) return `Arma de filo que amplía las opciones de combate de Link. En ${games}, su uso resulta clave para enfrentar a los enemigos y proteger a sus aliados.`;
+    if (/shield|escudo/i.test(sourceName)) return `Equipo defensivo que ayuda a Link a resistir ataques durante sus viajes. Su utilidad se pone a prueba en los desafíos de ${games}.`;
+    if (/bottle|vasija|jar|container/i.test(sourceName)) return `Recipiente de aventura que permite guardar objetos o sustancias útiles para el camino. Link puede aprovecharlo para resolver situaciones y prepararse en ${games}.`;
+    if (/bow|arco|arrow|flecha|slingshot|tirachinas/i.test(sourceName)) return `Arma de proyectiles que recompensa la puntería y permite alcanzar objetivos a distancia. Forma parte de las herramientas de Link en ${games}.`;
+    if (/compass|br[uú]jula|map/i.test(sourceName)) return `Instrumento de exploración que ayuda a orientarse y descubrir secretos. Facilita los recorridos de Link por las zonas de ${games}.`;
+    if (/juice|jugo|potion|poci[oó]n|food|soup|sopa/i.test(sourceName)) return `Provisión consumible que ofrece apoyo durante la aventura. Link puede recurrir a ella para continuar su recorrido por ${games}.`;
+    if (/mask|m[aá]scara/i.test(sourceName)) return `Objeto mágico que altera la forma de interactuar con el mundo y sus habitantes. Su poder abre nuevas posibilidades para Link en ${games}.`;
+    if (/emblem|emblema|trophy|trofeo|medal|medalla/i.test(sourceName)) return `Símbolo que representa un vínculo, logro o pertenencia dentro de Hyrule. En ${games}, su valor conecta a Link con los desafíos de la aventura.`;
+    return `Objeto de aventura que amplía las posibilidades de exploración o combate de Link. Su utilidad se descubre a través de los desafíos de ${games}.`;
+  }
+  if (category === 'monsters' || category === 'bosses') {
+    const kind = category === 'bosses' ? 'jefe' : 'criatura hostil';
+    const weakness = String(record.weakness || '').trim();
+    return `${name} es ${kind} que amenaza a quienes recorren ${place || 'Hyrule'} durante ${games}. ${weakness ? `Su punto débil es ${weakness}.` : 'Para vencerlo, Link debe observar sus movimientos y elegir el momento adecuado para atacar.'}`;
+  }
+  if (category === 'dungeons') {
+    const kind = /temple|templo|palace|palacio/i.test(sourceName) ? 'templo' : 'mazmorra';
+    return `${name} es un ${kind} de ${place || 'Hyrule'} que pone a prueba la orientación y el ingenio de Link. Sus salas y obstáculos conducen a los secretos de ${games}.`;
+  }
+  if (category === 'places') {
+    const kind = /village|pueblo|town|ciudad|city/i.test(sourceName) ? 'asentamiento' : /forest|bosque|wood/i.test(sourceName) ? 'bosque' : /mountain|montaña|mount/i.test(sourceName) ? 'región montañosa' : /temple|templo|palace|palacio|castle|castillo/i.test(sourceName) ? 'recinto histórico' : 'lugar';
+    return `${name} es ${kind} de ${place || 'Hyrule'}, ligado a ${games}. Sus rasgos y habitantes dan forma a los recorridos y acontecimientos de la aventura.`;
+  }
+  return `${name} forma parte de los registros de ${games}. Su ficha reúne su vínculo con el mundo y los acontecimientos de Hyrule.`;
+}
+for (const [category, list] of Object.entries(data)) {
+  if (!Array.isArray(list)) continue;
+  for (const record of list) {
+    if (!isMinimalDescription(record.description)) continue;
+    record.description = narrativeFor(record, category);
+    enrichedMinimums++;
+  }
+}
 for (const [category, localRecords] of Object.entries(data)) {
   if (!Array.isArray(localRecords) || !Array.isArray(cache.collections[category])) continue;
   const byId = new Map(localRecords.map((record) => [record.id, record]));
@@ -276,10 +407,19 @@ for (const [category, localRecords] of Object.entries(data)) {
     else delete record.entity_label;
   }
 }
+const remainingMinimums = Object.entries(data).flatMap(([category, list]) => Array.isArray(list) ? list.filter((record) => isMinimalDescription(record.description)).map((record) => `${category}:${record.id}`) : []);
+const recordCountAfter = Object.values(data).reduce((sum, list) => sum + (Array.isArray(list) ? list.length : 0), 0);
+const visibleCountAfter = Object.values(data).reduce((sum, list) => sum + (Array.isArray(list) ? list.filter((record) => /^https?:\/\//i.test(String(record.image || ''))).length : 0), 0);
+if (recordCountAfter !== recordCountBefore || visibleCountAfter !== visibleCountBefore) throw new Error('La edición alteró el conteo de registros o imágenes visibles; se canceló el guardado.');
+if (remainingMinimums.length) throw new Error(`Quedan ${remainingMinimums.length} fichas mínimas; se canceló el guardado.`);
 await writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
 await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
 console.log('Etiquetas:', JSON.stringify(counts));
-console.log('Plantillas reescritas:', rewritten);
-console.log('Plantillas restantes:', records.filter((r) => templatePattern.test(String(r.description || ''))).length);
+console.log('Fichas mínimas encontradas al inicio:', minimalBefore.length);
+console.log('Fichas mínimas enriquecidas:', enrichedMinimums);
+console.log('Fichas mínimas restantes en las 8 categorías:', remainingMinimums.length);
+console.log(`Total de registros: ${recordCountAfter} (antes: ${recordCountBefore}); visibles con imagen: ${visibleCountAfter} (antes: ${visibleCountBefore})`);
+console.log('Descripciones editoriales corregidas:', rewritten);
+console.log('Plantillas editoriales restantes:', Object.values(data).flat().filter((r) => r && typeof r.description === 'string' && templatePattern.test(r.description)).length);
 console.log('Patrones de raza/género/plantilla/nombre sin nombre restantes:', records.filter((r) => /, de raza |y de g[eé]nero (?:masculino|femenino|male|female)|como parte de la vida de Hyrule\. Sus encuentros y v[ií]nculos|no tiene nombre en/i.test(String(r.description || ''))).length);
 console.log('Nombres con punto final restantes:', records.filter((r) => /\.$/.test(String(r.name || ''))).length);
