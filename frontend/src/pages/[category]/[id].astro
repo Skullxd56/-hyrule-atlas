@@ -22,7 +22,7 @@ else try {
   }
 } catch { unavailable = true; Astro.response.status = 503; }
 const label = isCategory(category) ? categories[category] : 'Catálogo';
-const semanticLabel = category === 'characters' ? ({ protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA', sage: 'SABIO / LÍDER', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO', fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO', ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE' } as Record<string, string>)[String(record?.entity_type || '')] : undefined;
+const semanticLabel = category === 'characters' ? ({ protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA', sage: 'SABIO', leader: 'LÍDER / MONARCA', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO', fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO', ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE' } as Record<string, string>)[String(record?.entity_type || '')] : undefined;
 const recordCategory = isCategory(category) ? category : 'games';
 const excluded = new Set(['game_names', 'primary_game', 'id', 'image', 'description', 'name', 'category', 'games', 'appearances', 'original_name', 'entity_type']);
 const extraFields = record ? Object.entries(record).filter(([key]) => !excluded.has(key)) : [];

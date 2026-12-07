@@ -1005,7 +1005,7 @@
         "id": "5f6d186f246bd9a0809d61f1",
         "original_name": "Queen Ambi",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/2/24/OoA_Queen_Ambi_Artwork.png/600px-OoA_Queen_Ambi_Artwork.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -2023,7 +2023,7 @@
         "id": "5f6d186f246bd9a0809d61f0",
         "original_name": "Queen Seline",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/a/a7/Queen_Seline.jpg",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -3432,7 +3432,7 @@
         "id": "5f6d186f246bd9a0809d633b",
         "original_name": "King Tuft",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/d/dd/TFH_King_and_Cursed_Princess_Artwork.png/600px-TFH_King_and_Cursed_Princess_Artwork.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -3654,7 +3654,7 @@
         "id": "5f6d186f246bd9a0809d6195",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/3/3f/TotK_Riju_Model.png/600px-TotK_Riju_Model.png",
         "original_name": "Riju",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -3746,7 +3746,7 @@
         "id": "5f6d186f246bd9a0809d6359",
         "original_name": "King Zora",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/3/3b/OoT3D_King_Zora_Render.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -5182,7 +5182,7 @@
         "id": "5f6d186f246bd9a0809d63ea",
         "original_name": "King Dorephan",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/5/5d/TotK_Dorephan_Model.png/600px-TotK_Dorephan_Model.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -5332,7 +5332,7 @@
         "id": "5f6d186f246bd9a0809d633a",
         "original_name": "King of Red Lions",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/3/34/TWWHD_Link_Sailing_Artwork.png/600px-TWWHD_Link_Sailing_Artwork.png",
-        "entity_type": "royalty"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -5384,7 +5384,7 @@
         "id": "5f6d186f246bd9a0809d633f",
         "original_name": "King Mutoh",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/2/24/King_Mutoh.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -6678,7 +6678,7 @@
         "id": "5f6d186f246bd9a0809d62c1",
         "original_name": "Island Chief",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/3/36/AnoukiIslandChief2_Large.png",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -7020,7 +7020,7 @@
         "id": "5f6d186f246bd9a0809d648a",
         "original_name": "Deku Tree Sprout",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/8/81/OoT3D_Deku_Tree_Sprout_Model.png",
-        "entity_type": "sage"
+        "entity_type": "ally"
       },
       {
         "appearances": [
@@ -7306,7 +7306,7 @@
         "id": "5f6d186f246bd9a0809d6402",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/9/9d/TotK_Yunobo_Model.png/600px-TotK_Yunobo_Model.png",
         "original_name": "Yunobo",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -7845,7 +7845,7 @@
         "id": "5f6d186f246bd9a0809d6338",
         "original_name": "King of Hyrule",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/6/69/EoW_King_of_Hyrule_Render.png/600px-EoW_King_of_Hyrule_Render.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -7871,7 +7871,7 @@
         "id": "5f6d186f246bd9a0809d6339",
         "original_name": "King Rhoam",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/0/09/BotW_King_Rhoam_Alive_Model.png/600px-BotW_King_Rhoam_Alive_Model.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -7921,7 +7921,7 @@
         "id": "5f6d186f246bd9a0809d6342",
         "original_name": "King Harkinian",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/d/d1/TWoG_King_Harkinian_Cutscene_Sprite.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [],
@@ -7932,7 +7932,7 @@
         "id": "5f6d186f246bd9a0809d633e",
         "original_name": "King Oberon",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/0/00/King_Oberon_%28Fairies_in_the_Spring%29.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -8524,7 +8524,7 @@
         "id": "5f6d186f246bd9a0809d6525",
         "original_name": "Deku Butler",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/4/4a/MM3D_Deku_Butler_Model.png/600px-MM3D_Deku_Butler_Model.png",
-        "entity_type": "sage"
+        "entity_type": "ally"
       },
       {
         "appearances": [
@@ -8747,7 +8747,7 @@
           "https://zelda.fanapis.com/api/games/5f6ce9d805615a85623ec2ba"
         ],
         "name": "Nabooru",
-        "description": "Guerrera Gerudo que desafía el dominio de Ganondorf en Ocarina of Time. Tras ser liberada de su control, despierta como Sabia del Espíritu y se une a la defensa de Hyrule.",
+        "description": "Guerrera Gerudo segunda al mando de su tribu que se opone al dominio de Ganondorf y despierta como Sabia del Espíritu tras superar el Templo del Espíritu en Ocarina of Time.",
         "gender": "Femenino",
         "race": "Gerudo",
         "id": "5f6d186f246bd9a0809d6393",
@@ -8924,7 +8924,7 @@
         "id": "5f6d186f246bd9a0809d63ab",
         "original_name": "Goron Elder",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/8/81/MM3D_Goron_Elder_Model.png",
-        "entity_type": "sage"
+        "entity_type": "inhabitant"
       },
       {
         "appearances": [
@@ -9630,7 +9630,7 @@
         "id": "5f6d186f246bd9a0809d6506",
         "original_name": "Deku King",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/b/b7/MM3D_Deku_King_Model.png/600px-MM3D_Deku_King_Model.png",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -10385,7 +10385,7 @@
         "id": "5f6d186f246bd9a0809d6473",
         "original_name": "Golden Chief Cylos",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/8/80/PH_Golden_Chief_Cylos_Model.png",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [],
@@ -13594,7 +13594,7 @@
         "id": "5f6d186f246bd9a0809d66c8",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/8/8f/TotK_Teba_Model.png/600px-TotK_Teba_Model.png",
         "original_name": "Teba",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -14324,7 +14324,7 @@
         "id": "5f6d186f246bd9a0809d61de",
         "original_name": "Leader",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/0/0c/FSA_Leader_Sprite.png",
-        "entity_type": "sage"
+        "entity_type": "inhabitant"
       },
       {
         "appearances": [
@@ -14868,7 +14868,7 @@
         "id": "5f6d186f246bd9a0809d63ed",
         "original_name": "King Daltus",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/2/23/TMC_King_Daltus_Sprite.png",
-        "entity_type": "inhabitant"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -15010,7 +15010,7 @@
         "id": "5f6d186f246bd9a0809d6630",
         "original_name": "Fairy Queen",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/1/11/LANS_Fairy_Queen_Model.png",
-        "entity_type": "companion"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -17556,7 +17556,7 @@
         "id": "5f6d186f246bd9a0809d6328",
         "original_name": "Sidon",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/7/73/TotK_Sidon_Model.png/600px-TotK_Sidon_Model.png",
-        "entity_type": "sage"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -18262,7 +18262,7 @@
         "id": "5f6d186f246bd9a0809d639b",
         "original_name": "Mutoh",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/d/d7/MM3D_Mutoh_Model.png",
-        "entity_type": "artisan"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -18637,7 +18637,7 @@
         "id": "5f6d186f246bd9a0809d63eb",
         "original_name": "King Dodongo",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/thumb/d/d1/OoTNS2_King_Dodongo_Model.png/600px-OoTNS2_King_Dodongo_Model.png",
-        "entity_type": "enemy"
+        "entity_type": "leader"
       },
       {
         "appearances": [
@@ -18717,7 +18717,7 @@
         "id": "5f6d186f246bd9a0809d6604",
         "original_name": "Masked Elder",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/1/1b/ALBW_Masked_Elder_Model.png",
-        "entity_type": "sage"
+        "entity_type": "inhabitant"
       },
       {
         "appearances": [],

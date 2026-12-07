@@ -14,18 +14,19 @@ const protagonistPattern = /^(?:(?:young|toon|wolf|bunny|deku|goron|zora|fierce 
 const sets = {
   royalty: new Set(['princess zelda','zelda','sheik','king daphnes','king of red lions','red lion','princess hilda','hilda','princess midna','goddess hylia','hylia','din','nayru','farore','deku tree','great deku tree','venerable deku tree','lord jabu-jabu','jabu-jabu','valoo','levias']),
   companions: new Set(['navi','tatl','tael','midna','fi','ezlo','ciela','linebeck','fairy companion']),
-  sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk','sidon','riju','teba','yunobo','deku tree sprout','deku sprout','deku king','deku butler']),
+  sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk']),
+  leaders: new Set(['sidon','riju','teba','yunobo','mutoh','buzu','king zora','king daphnes','king of red lions','red lion','deku king','king rhoam']),
   antagonists: new Set(['ganondorf','ganon','skull kid','majora','vaati','zant','ghirahim','demise','herald of demise','yuga','twinrova','koume','kotake','bellum','malladus','agahnim','cia','king bulblin','zant','yuga ganon','dark link','shadow link','phantom ganon','calamity ganon','demon king ganondorf']),
   fauna: new Set(['cow','dog','cucco','chicken','horse','pig','cat','owl','frog','fish','goat','fox','squirrel','deer','sheep','bee','butterfly','bird','rabbit','crab','turtle','seal','monkey','eagle','parrot','rooster','duck','donkey','seahorse','animal companion','foolish monkey','frog choir','fabulous five froggish tenors','giant turtle','flying rooster','flying cucco','cucco chick','storytelling bird','wind fish','cheval','cloud','puini','storm','mama turtle','magic bee']),
   artisans: new Set(['carpenter','carpenters','mutoh','gabora','zubora','blacksmith','craftsman']),
-  allies: new Set(['bonooru','pierre','kaepora gaebora','tingle','guru-guru','dampe','dampe the gravedigger']),
+  allies: new Set(['bonooru','pierre','kaepora gaebora','tingle','guru-guru','dampe','dampe the gravedigger','deku butler','deku tree sprout','deku sprout']),
   merchants: new Set(['carpet merchant','beedle','terry','bean seller','mask salesman','happy mask salesman','bazaar owner','bombchu shop owner']),
 };
 const enemyNames = new Set([...(data.monsters || []), ...(data.bosses || [])].flatMap((record) => [record.original_name, record.name].filter(Boolean).map(normalize)));
 const hostility = /\b(enemy|enemies|monster|monsters|hostile|boss|miniboss|attacks?|villain|antagonist|enemigo|monstruo|hostil|jefe|villano|ataca)\b/i;
 const roleLabels = {
   protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA',
-  sage: 'SABIO / LÍDER', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO',
+  sage: 'SABIO', leader: 'LÍDER / MONARCA', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO',
   fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO',
   ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE',
 };
@@ -50,7 +51,7 @@ const lore = new Map(Object.entries({
   'linebeck': 'Capitán del barco que acompaña a Link en Phantom Hourglass. Aunque al principio lo mueve la búsqueda de tesoros, termina demostrando lealtad y valor en el viaje por el Gran Mar.',
   'impa': 'Leal protectora de la familia real y miembro del pueblo Sheikah. A lo largo de la saga, Impa guía a Zelda y a Link, y en Ocarina of Time despierta como Sabia de las Sombras.',
   'rauru': 'Sabio de la Luz y guardián de la Cámara de los Sabios en Ocarina of Time. Rauru revela a Link la historia del reino y lo orienta en su misión para despertar a los demás sabios.',
-  'nabooru': 'Guerrera Gerudo que desafía el dominio de Ganondorf en Ocarina of Time. Tras ser liberada de su control, despierta como Sabia del Espíritu y se une a la defensa de Hyrule.',
+  'nabooru': 'Guerrera Gerudo segunda al mando de su tribu que se opone al dominio de Ganondorf y despierta como Sabia del Espíritu tras superar el Templo del Espíritu en Ocarina of Time.',
   'kaepora gaebora': 'Búho sabio que aparece ante Link para ofrecerle orientación durante Ocarina of Time. Sus consejos explican los caminos y desafíos que esperan al héroe.',
   'king of red lions': 'Embarcación parlante que guía a Link por el Gran Mar en The Wind Waker. Bajo su figura se oculta el rey Daphnes Nohansen Hyrule, quien busca restaurar el futuro de su reino.',
   'king daphnes': 'Daphnes Nohansen Hyrule, último rey del antiguo reino, guía a Link como el Mascarón Rojo en The Wind Waker. Su decisión final permite que Hyrule deje atrás su pasado y abra paso a una nueva era.',
@@ -90,7 +91,8 @@ function classify(record) {
   const n = englishName(record), shown = displayName(record), both = `${record.original_name || ''} ${record.name || ''}`;
   if (protagonistPattern.test(n) || protagonistPattern.test(shown)) return 'protagonist';
   if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|ganon|majora|vaati|zant|ghirahim|demise|twinrova|malladus|bellum|agahnim|yuga)\b/i.test(both)) return 'antagonist';
-  if (sets.sages.has(n) || sets.sages.has(shown) || /\b(sage|elder|chief|leader)\b/i.test(both)) return 'sage';
+  if (sets.sages.has(n) || sets.sages.has(shown) || /\bsage\b/i.test(both)) return 'sage';
+  if (sets.leaders.has(n) || sets.leaders.has(shown) || /\b(king|queen|monarch|patriarch|chief|tribal leader|tribe leader)\b/i.test(both)) return 'leader';
   if (sets.royalty.has(n) || sets.royalty.has(shown) || /^(?:princess|king|queen|goddess)\s+(?:zelda|hilda|midna|daphnes|hylia)$/i.test(record.original_name || '')) return 'royalty';
   if (sets.companions.has(n) || sets.companions.has(shown) || /\b(?:great fairy|fairy|sprite)\b/i.test(both)) return 'companion';
   if (sets.fauna.has(n) || sets.fauna.has(shown) || record.entity_type === 'fauna') return 'fauna';

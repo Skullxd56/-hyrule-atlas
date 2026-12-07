@@ -658,7 +658,7 @@
         "https://zelda.fanapis.com/api/games/5f6ce9d805615a85623ec2ba"
       ],
       "name": "Nabooru",
-      "description": "Guerrera Gerudo que desafía el dominio de Ganondorf en Ocarina of Time. Tras ser liberada de su control, despierta como Sabia del Espíritu y se une a la defensa de Hyrule.",
+      "description": "Guerrera Gerudo segunda al mando de su tribu que se opone al dominio de Ganondorf y despierta como Sabia del Espíritu tras superar el Templo del Espíritu en Ocarina of Time.",
       "gender": "Femenino",
       "race": "Gerudo",
       "id": "5f6d186f246bd9a0809d6393",
@@ -974,7 +974,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Deku Tree Sprout",
-      "entity_type": "sage"
+      "entity_type": "ally"
     },
     {
       "appearances": [
@@ -1498,7 +1498,7 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "King Dodongo",
-      "entity_type": "enemy"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -2341,7 +2341,7 @@
       ],
       "primary_game": "Majora's Mask",
       "original_name": "Deku Butler",
-      "entity_type": "sage"
+      "entity_type": "ally"
     },
     {
       "appearances": [
@@ -2358,7 +2358,7 @@
       ],
       "primary_game": "Majora's Mask",
       "original_name": "Deku King",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -2621,7 +2621,7 @@
       ],
       "primary_game": "Majora's Mask",
       "original_name": "Goron Elder",
-      "entity_type": "sage"
+      "entity_type": "inhabitant"
     },
     {
       "appearances": [
@@ -2950,7 +2950,7 @@
       ],
       "primary_game": "Majora's Mask",
       "original_name": "Mutoh",
-      "entity_type": "artisan"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -3494,7 +3494,7 @@
       ],
       "primary_game": "The Wind Waker",
       "original_name": "King of Red Lions",
-      "entity_type": "royalty"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -7190,7 +7190,7 @@
       ],
       "primary_game": "Breath of the Wild",
       "original_name": "King Rhoam",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -10658,7 +10658,7 @@
       ],
       "primary_game": "Breath of the Wild",
       "original_name": "King Dorephan",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -13123,7 +13123,7 @@
       ],
       "primary_game": "Breath of the Wild",
       "original_name": "Riju",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -13939,7 +13939,7 @@
       ],
       "primary_game": "Breath of the Wild",
       "original_name": "Sidon",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -14347,7 +14347,7 @@
       ],
       "primary_game": "Breath of the Wild",
       "original_name": "Teba",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -14959,7 +14959,7 @@
       ],
       "primary_game": "Breath of the Wild",
       "original_name": "Yunobo",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -15651,7 +15651,7 @@
       ],
       "primary_game": "Zelda II: The Adventure of Link",
       "original_name": "King of Hyrule",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -16049,7 +16049,7 @@
       ],
       "primary_game": "A Link to the Past",
       "original_name": "Fairy Queen",
-      "entity_type": "companion"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -16264,7 +16264,7 @@
       ],
       "primary_game": "A Link to the Past",
       "original_name": "King Zora",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -18322,7 +18322,7 @@
       ],
       "primary_game": "Oracle of Seasons",
       "original_name": "Queen Ambi",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -19096,7 +19096,7 @@
       ],
       "primary_game": "Four Swords Adventures",
       "original_name": "Leader",
-      "entity_type": "sage"
+      "entity_type": "inhabitant"
     },
     {
       "appearances": [
@@ -20092,7 +20092,7 @@
       ],
       "primary_game": "The Minish Cap",
       "original_name": "King Daltus",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -21877,7 +21877,7 @@
       ],
       "primary_game": "Phantom Hourglass",
       "original_name": "Golden Chief Cylos",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -21928,7 +21928,7 @@
       ],
       "primary_game": "Phantom Hourglass",
       "original_name": "Island Chief",
-      "entity_type": "sage"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -21996,7 +21996,7 @@
       ],
       "primary_game": "Phantom Hourglass",
       "original_name": "King Mutoh",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -23684,7 +23684,7 @@
       ],
       "primary_game": "A Link Between Worlds",
       "original_name": "Masked Elder",
-      "entity_type": "sage"
+      "entity_type": "inhabitant"
     },
     {
       "appearances": [
@@ -25674,7 +25674,7 @@
       "game_names": [],
       "primary_game": "Saga General",
       "original_name": "King Harkinian",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [],
@@ -25687,7 +25687,7 @@
       "game_names": [],
       "primary_game": "Saga General",
       "original_name": "King Oberon",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [
@@ -25702,7 +25702,7 @@
       "game_names": [],
       "primary_game": "Saga General",
       "original_name": "King Tuft",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [],
@@ -26258,7 +26258,7 @@
       "game_names": [],
       "primary_game": "Saga General",
       "original_name": "Queen Seline",
-      "entity_type": "inhabitant"
+      "entity_type": "leader"
     },
     {
       "appearances": [],

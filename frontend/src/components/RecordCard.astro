@@ -3,7 +3,7 @@ import { categories, type ZeldaRecord, type Category } from '../lib/zelda';
 import RecordMedia from './RecordMedia.astro';
 interface Props { record: ZeldaRecord; category: Category; index: number }
 const { record, category, index } = Astro.props;
-const semanticLabels: Record<string, string> = { protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA', sage: 'SABIO / LÍDER', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO', fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO', ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE' };
+const semanticLabels: Record<string, string> = { protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA', sage: 'SABIO', leader: 'LÍDER / MONARCA', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO', fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO', ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE' };
 const categoryLabel = category === 'characters' && record.entity_type ? semanticLabels[record.entity_type] || categories[category] : categories[category];
 ---
 <a class="record-card group" href={`/${category}/${encodeURIComponent(record.id)}`} data-record-category={category} data-record-id={record.id}>
