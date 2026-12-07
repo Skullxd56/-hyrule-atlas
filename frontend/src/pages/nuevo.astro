@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { apiUrl, categories } from '../lib/zelda';
+---
+<Layout title="Agregar registro">
+  <section class="shell form-page"><a href="/" class="back-link">&larr; Volver al catálogo</a><p class="eyebrow">UNA NUEVA HISTORIA</p><h1 class="page-title">Amplía el archivo.</h1><p class="form-intro">Crea un registro local en cualquiera de las ocho colecciones.</p>
+    <form id="new-record" data-api={apiUrl} class="record-form">
+      <div class="form-grid"><label>Nombre<input name="name" required maxlength="500" placeholder="Nombre del recurso" /></label><label>Colección<select name="category" id="category">{Object.entries(categories).map(([key, label]) => <option value={key}>{label}</option>)}</select></label></div>
+      <label>Descripción<textarea name="description" rows="5" maxlength="20000" placeholder="Descripción del recurso"></textarea></label>
+      <label>Imagen HTTPS (opcional)<input name="image" type="url" pattern="https://.*" placeholder="https://…" /></label>
+      <label>Campos adicionales en JSON (opcional)<textarea id="extra" rows="8" spellcheck="false" placeholder={'{ "games": ["https://zelda.fanapis.com/api/games/ID"], "race": "Hylian" }'}></textarea><small>Puedes incluir listas, objetos y cualquier propiedad del recurso: games, appearances, developer, publisher, gender, inhabitants… El ID se genera en el backend.</small></label>
+      <p id="form-status" role="status" aria-live="polite"></p><div class="form-actions"><p>Se conserva localmente al reiniciar y sincronizar.</p><button type="submit" class="button">Guardar registro ↗</button></div>
+    </form>
+  </section>
+</Layout>
+<script>
+  import { isCategory } from '../lib/zelda';
+  const form = document.querySelector<HTMLFormElement>('#new-record')!;
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('[type="submit"]')!; const status = document.querySelector<HTMLElement>('#form-status')!;
+    try {
+      const input = new FormData(form); const category = String(input.get('category'));
+      if (!isCategory(category)) throw new Error('Selecciona una colección válida.');
+      const extra = document.querySelector<HTMLTextAreaElement>('#extra')!.value.trim();
+      let additional: Record<string, unknown> = {};
+      if (extra) { try { additional = JSON.parse(extra); } catch { throw new Error('Los campos adicionales deben ser JSON válido.'); } }
+      if (!additional || typeof additional !== 'object' || Array.isArray(additional)) throw new Error('Los campos adicionales deben ser un objeto JSON.');
+      const body: Record<string, unknown> = { ...additional, name: String(input.get('name')).trim(), description: String(input.get('description') || '') };
+      const image = String(input.get('image') || '').trim(); if (image) body.image = image;
+      button.disabled = true; status.classList.remove('error'); status.textContent = 'Guardando registro…';
+      const response = await fetch(`${form.dataset.api}/api/${category}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) });
+      const result = await response.json(); if (!response.ok || !result.success) throw new Error(result.error || 'No se pudo guardar el registro.');
+      location.assign(`/${category}/${encodeURIComponent(result.data.id)}`);
+    } catch (error) { status.textContent = error instanceof TypeError ? 'No se pudo conectar con el backend. Comprueba que esté activo.' : (error as Error).message; status.classList.add('error'); button.disabled = false; }
+  });
+</script>

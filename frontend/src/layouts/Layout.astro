@@ -1,0 +1,84 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Triforce from '../components/Triforce.astro';
+import HyruleLoader from '../components/HyruleLoader.astro';
+import '../styles/global.css';
+import '../styles/responsive.css';
+interface Props { title?: string }
+const { title = 'Explora las leyendas de Hyrule' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Un compendio de los juegos, personajes, reliquias y criaturas de The Legend of Zelda. Explora sus historias y agrega tus propios registros." />
+    <meta name="theme-color" content="#0B131E" /><title>{title} · Hyrule Compendium</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+  <div class="hyrule-rune-backdrop fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
+    <svg class="h-full w-full opacity-[0.07]" viewBox="0 0 720 640" preserveAspectRatio="xMidYMid slice" fill="none">
+      <defs><pattern id="hyrule-sacred-runes" width="720" height="640" patternUnits="userSpaceOnUse">
+        <g stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 104h74l24 24h62m-50-24 22-22h54m-112 22v60l26 26v50m-26-26h60l18 18h58"/>
+          <path d="M720 425h-76l-22-22h-62m44 22-20 20h-50m166-20v-62l-24-24v-45m24 24h-58l-20-20h-57"/>
+          <path d="M365 0v60l24 24v32m-24-24h-54l-18 18v44m427 170h-54l-24 24v42"/>
+          <path d="M0 510h84l22-22h45m-45 22v56l22 22h52M540 0v70l-20 20v42m20-20h65l22 22v44"/>
+          <path d="M90 310h52l20 20h38m300-188h-40l-20 20h-40m150 245h-62l-20-20h-45"/>
+        </g>
+        <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(112 91)"><path d="M0 30Q38-3 76 30 38 63 0 30Z"/><circle cx="38" cy="30" r="12"/><path d="M38 42v20m-8-8 8 8 8-8M18 11 13 2m21 5-2-10m23 14 6-8"/></g>
+          <g transform="translate(470 86)"><path d="M40 0 18 39h44L40 0Zm0 41-22 39h44L40 41Z"/></g>
+          <g transform="translate(500 310)"><circle cx="22" cy="22" r="11"/><circle cx="54" cy="22" r="11"/><circle cx="38" cy="50" r="11"/></g>
+          <g transform="translate(104 430)"><path d="M40 2C21 2 9 14 9 29c0 22 31 47 31 47s31-25 31-47C71 14 59 2 40 2Z"/><circle cx="40" cy="28" r="8"/><circle cx="24" cy="20" r="3"/><circle cx="56" cy="20" r="3"/></g>
+          <g transform="translate(350 460)"><path d="m28 0 7 7-7 7-7-7 7-7Zm35 42 7 7-7 7-7-7 7-7ZM5 57l7 7-7 7-7-7 7-7Z"/></g>
+          <path d="m602 182 11 11-11 11-11-11 11-11ZM257 515l10 10-10 10-10-10 10-10Z"/>
+          <path d="m276 118 9 16h-18zM638 473l9 16h-18zM78 276l9 16H69z"/>
+        </g>
+      </pattern></defs>
+      <rect width="100%" height="100%" fill="url(#hyrule-sacred-runes)"/>
+    </svg>
+  </div>
+  <div class="relative z-10"><div id="global-loader" class="fixed inset-0 z-50 flex items-center justify-center bg-[#0B131E]/95 backdrop-blur-sm opacity-100 transition-opacity duration-300" aria-hidden="false"><HyruleLoader /></div><a class="skip-link" href="#contenido">Saltar al contenido</a><Navbar /><main id="contenido" class="w-full max-w-[1680px] mx-auto"><slot /></main>
+    <footer class="shell footer w-full max-w-[1680px] mx-auto px-6 lg:px-12"><div><Triforce class="footer-mark" /><span>El conocimiento perdura. La leyenda continúa.</span></div><p>Proyecto de fans · The Legend of Zelda pertenece a Nintendo.</p></footer>
+    <script>
+      const loader = document.querySelector<HTMLElement>('#global-loader');
+      let navigationTimer: ReturnType<typeof setTimeout>;
+      let hideTimer: ReturnType<typeof setTimeout>;
+      function showGlobalLoader() {
+        if (!loader) return;
+        clearTimeout(navigationTimer);
+        clearTimeout(hideTimer);
+        loader.classList.remove('hidden');
+        loader.classList.remove('opacity-0', 'pointer-events-none');
+        loader.setAttribute('aria-hidden', 'false');
+      }
+      function hideGlobalLoader() {
+        if (!loader) return;
+        clearTimeout(hideTimer);
+        loader.classList.add('opacity-0', 'pointer-events-none');
+        loader.setAttribute('aria-hidden', 'true');
+        hideTimer = setTimeout(() => loader.classList.add('hidden'), 300);
+      }
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const link = target.closest<HTMLAnchorElement>('a[href]');
+        if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target === '_blank' || link.hasAttribute('download')) return;
+        const destination = new URL(link.href, location.href);
+        if (destination.origin !== location.origin || destination.pathname === location.pathname && destination.search === location.search && destination.hash) return;
+        showGlobalLoader();
+        navigationTimer = setTimeout(() => hideGlobalLoader(), 1500);
+      });
+      document.addEventListener('astro:before-preparation', showGlobalLoader);
+      document.addEventListener('astro:after-swap', () => { navigationTimer = setTimeout(() => hideGlobalLoader(), 600); });
+      document.addEventListener('astro:page-load', hideGlobalLoader);
+      document.addEventListener('DOMContentLoaded', hideGlobalLoader, { once: true });
+      window.addEventListener('load', hideGlobalLoader, { once: true });
+      window.addEventListener('pageshow', hideGlobalLoader);
+      if (document.readyState !== 'loading') hideGlobalLoader();
+      setTimeout(() => hideGlobalLoader(), 600);
+    </script>
+  </div>
+  </body>
+</html>

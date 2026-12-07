@@ -1,0 +1,18 @@
+---
+import { fallbackEmblem, imageSource, imageClasses, mediaFrameClasses } from '../lib/media';
+import type { ZeldaRecord, Category } from '../lib/zelda';
+import { categoryRuneSvg } from '../lib/runes';
+interface Props { record: ZeldaRecord; detail?: boolean; category?: Category }
+const { record, detail = false, category = 'games' } = Astro.props;
+const image = imageSource(record);
+---
+<div class={mediaFrameClasses(detail)} data-record-media data-rune-category={category} role="img" aria-label={record.name}>
+  <div class="record-rune-mark" aria-hidden="true" set:html={categoryRuneSvg(category)}></div>
+  <span class="record-rune-corner record-rune-corner--tl" aria-hidden="true">◆</span><span class="record-rune-corner record-rune-corner--tr" aria-hidden="true">△</span><span class="record-rune-corner record-rune-corner--bl" aria-hidden="true">△</span><span class="record-rune-corner record-rune-corner--br" aria-hidden="true">◆</span>
+  <div class="media-fallback" aria-hidden="true"><Fragment set:html={fallbackEmblem} /><span>{record.name}</span></div>
+  {image && <img class={imageClasses} data-record-image src={image} alt="" width="600" height="400" loading={detail ? 'eager' : 'lazy'} decoding="async" onerror="this.closest('.record-card')?.remove()" />}
+</div>
+<script>
+  import { initializeMedia } from '../lib/media';
+  initializeMedia();
+</script>

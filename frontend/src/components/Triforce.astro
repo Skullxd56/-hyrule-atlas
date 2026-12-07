@@ -1,0 +1,36 @@
+---
+interface Props { class?: string; centered?: boolean; interactive?: boolean }
+const { class: className = '', centered = false, interactive = false } = Astro.props;
+// El grupo centrado conserva el desplazamiento que alinea el centroide del vacío
+// central con el centro del viewBox y de los anillos del emblema.
+const shiftY = 14;
+const halfSide = 85;
+const halfHeight = Math.sqrt(3) * halfSide / 2;
+const middleY = 100 - shiftY - halfHeight / 3;
+const topY = middleY - halfHeight;
+const bottomY = middleY + halfHeight;
+const topPoints = `M100 ${topY} L${100 - halfSide / 2} ${middleY} H${100 + halfSide / 2} Z`;
+const leftPoints = `M${100 - halfSide / 2} ${middleY} L${100 - halfSide} ${bottomY} H100 Z`;
+const rightPoints = `M${100 + halfSide / 2} ${middleY} L100 ${bottomY} H${100 + halfSide} Z`;
+---
+
+<svg
+  class={className}
+  viewBox={centered ? '0 0 200 200' : '0 0 100 90'}
+  fill="currentColor"
+  aria-hidden={interactive ? undefined : 'true'}
+  role={interactive ? 'group' : undefined}
+  aria-label={interactive ? 'Elige un fragmento de la Trifuerza' : undefined}
+>
+  {centered ? (
+    <g transform={`translate(0, ${shiftY})`}>
+      <path d={topPoints} class="triforce-fragment cursor-pointer transition-transform select-none outline-none focus:outline-none focus-visible:outline-none" style="outline: none;" data-fragment="power" role="button" tabindex="0" aria-label="Trifuerza del Poder, Diosa Din" />
+      <path d={leftPoints} class="triforce-fragment cursor-pointer transition-transform select-none outline-none focus:outline-none focus-visible:outline-none" style="outline: none;" data-fragment="wisdom" role="button" tabindex="0" aria-label="Trifuerza de la Sabiduría, Diosa Nayru" />
+      <path d={rightPoints} class="triforce-fragment cursor-pointer transition-transform select-none outline-none focus:outline-none focus-visible:outline-none" style="outline: none;" data-fragment="courage" role="button" tabindex="0" aria-label="Trifuerza del Valor, Diosa Farore" />
+    </g>
+  ) : (
+    <g>
+      <path d="M50 3 73 43H27zM26 45l23 40H3zm48 0 23 40H51z" />
+    </g>
+  )}
+</svg>

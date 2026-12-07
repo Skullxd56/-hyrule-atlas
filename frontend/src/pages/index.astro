@@ -1,0 +1,112 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+import HeroEmblem from '../components/HeroEmblem.astro';
+import RecordCard from '../components/RecordCard.astro';
+import HyruleLoader from '../components/HyruleLoader.astro';
+import { fetchApi } from '../lib/api';
+import { apiUrl, categories, isCategory, type Category, type ZeldaRecord, type ResourceSummary } from '../lib/zelda';
+import { promoteCategoryHighlights, type CatalogRecord } from '../lib/relevance';
+const requested = Astro.url.searchParams.get('category') || 'games';
+const category: Category = isCategory(requested) ? requested : 'games';
+const allCategories = requested === 'all';
+const search = Astro.url.searchParams.get('search') || '';
+const selectedGame = Astro.url.searchParams.get('game') || 'all';
+const hasValidCatalogImage = (record: ZeldaRecord) => typeof record.image === 'string' && /^https:\/\//i.test(record.image) && !/placehold\.co/i.test(record.image);
+let records: CatalogRecord[] = []; let summaries: ResourceSummary[] = []; let failed = false;
+let syncedAt: string | null = null;
+let gameOptions: string[] = [];
+try {
+  const [indexResponse, gamesResponse] = await Promise.all([fetchApi(), fetchApi('/games')]);
+  if (!indexResponse.ok || !gamesResponse.ok) throw new Error('API no disponible');
+  const index = await indexResponse.json();
+  const gamesList = await gamesResponse.json();
+  summaries = index.data.resources; syncedAt = index.data.synced_at;
+  gameOptions = [...new Set((gamesList.data as ZeldaRecord[]).map((game) => game.name.trim().replace(/^the legend of zelda:\s*/i, '')))];
+  if (allCategories) {
+    const lists = await Promise.all(Object.keys(categories).map(async (key) => {
+      const response = await fetchApi(`/${key}?search=${encodeURIComponent(search)}`);
+      if (!response.ok) throw new Error('API no disponible');
+      const list = await response.json();
+      return (list.data as ZeldaRecord[]).map((record) => ({ record, category: key as Category }));
+    }));
+    records = promoteCategoryHighlights(lists.flat());
+  } else {
+    const listResponse = await fetchApi(`/${category}?search=${encodeURIComponent(search)}`);
+    if (!listResponse.ok) throw new Error('API no disponible');
+    const list = await listResponse.json();
+    records = (list.data as ZeldaRecord[]).map((record) => ({ record, category }));
+  }
+  if (selectedGame !== 'all') records = records.filter(({ record }) => record.game_names?.includes(selectedGame) || (selectedGame === 'Saga General' && record.primary_game === 'Saga General'));
+  records = records.filter(({ record }) => hasValidCatalogImage(record));
+} catch { failed = true; Astro.response.status = 503; }
+const counts = Object.fromEntries(summaries.map((resource) => [resource.category, resource.count]));
+const total = summaries.reduce((sum, resource) => sum + resource.count, 0);
+---
+<Layout>
+  <section class="hero shell py-8 lg:py-10 grid grid-cols-1 items-center gap-6 lg:grid-cols-2"><div class="hero-copy"><p class="eyebrow"><span></span> OCHO PUERTAS A LA LEYENDA</p><h1>El mundo de Hyrule,<br /><em>un archivo vivo.</em></h1><p class="hero-description">Juegos, personajes, objetos y lugares. Explora los registros reales de Fan APIs desde nuestro archivo local.</p></div><div class="hero-emblem-column flex flex-col items-center justify-center" role="group" aria-label="Emblema interactivo de la Trifuerza"><HeroEmblem /></div></section>
+  <section id="compendio" class="shell compendium" data-catalog data-api={apiUrl} data-category={allCategories ? 'all' : category}>
+    <div class="section-heading"><div><p class="eyebrow">FRAGMENTOS DE HYRULE</p><h2>El compendio</h2></div><span class="archive-count">{total} registros · 8 categorías</span></div>
+    <form method="get" action="/" class="tools" id="catalog-form"><div class="filters" role="group" aria-label="Elegir colección"><button type="submit" name="category" value="all" class:list={['filter', { active: allCategories }]} data-filter="all" aria-pressed={allCategories}>Todos <span class="category-count">{total}</span></button>{Object.entries(categories).map(([value, label]) => <button type="submit" name="category" value={value} class:list={['filter', { active: value === category && !allCategories }]} data-filter={value} aria-pressed={value === category && !allCategories}>{label} <span class="category-count">{counts[value] ?? '—'}</span></button>)}</div><div class="catalog-search-tools"><label class="game-filter"><span class="sr-only">Filtrar por videojuego</span><select id="game-filter" name="game" aria-label="Filtrar por videojuego"><option value="all" selected={selectedGame === 'all'}>Todos los juegos</option>{gameOptions.map((game) => <option value={game} selected={selectedGame === game}>{game}</option>)}<option value="Saga General" selected={selectedGame === 'Saga General'}>Saga General</option></select></label><label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Buscar por nombre</span><input id="search" name="search" type="search" value={search} placeholder="Buscar en esta colección…" autocomplete="off" /></label></div></form>
+    <p id="results-count" class="results-count" role="status" aria-live="polite">{failed ? 'No se pudo consultar la API. Comprueba el backend y su caché.' : `${records.length} registros en ${allCategories ? 'Todos' : categories[category]}`}</p>
+    <div id="section-loader" class="section-loader" hidden><HyruleLoader label="Filtrando registros..." /></div>
+    <div class="record-grid grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 transition-opacity duration-300" id="record-grid">{records.map(({ record, category: recordCategory }, index) => <RecordCard record={record} category={recordCategory} index={index} />)}</div>
+    <div class="empty-state" id="empty" hidden={!failed && records.length > 0}><h3>{failed ? 'El archivo no está disponible' : 'No encontramos esa leyenda'}</h3><p>Prueba otra búsqueda o vuelve a cargar el catálogo.</p><a href="/" class="button">Recargar catálogo</a></div>
+    {syncedAt && <p class="cache-note">Caché de Fan APIs · Actualizado: {new Date(syncedAt).toLocaleString('es-CL', { timeZone: 'America/Santiago' })}</p>}
+  </section>
+</Layout>
+<script>
+  import { categories, isCategory, type Category, type ListResponse, type ZeldaRecord } from '../lib/zelda';
+  import { promoteCategoryHighlights, type CatalogRecord } from '../lib/relevance';
+  import { createRecordMedia } from '../lib/media';
+  const catalog = document.querySelector<HTMLElement>('[data-catalog]')!;
+  const form = document.querySelector<HTMLFormElement>('#catalog-form')!;
+  const search = document.querySelector<HTMLInputElement>('#search')!;
+  const gameFilter = document.querySelector<HTMLSelectElement>('#game-filter')!;
+  const grid = document.querySelector<HTMLElement>('#record-grid')!;
+  const sectionLoader = document.querySelector<HTMLElement>('#section-loader')!;
+  const status = document.querySelector<HTMLElement>('#results-count')!;
+  const empty = document.querySelector<HTMLElement>('#empty')!;
+  let category = catalog.dataset.category as Category | 'all';
+  let controller: AbortController | undefined;
+  let timer: ReturnType<typeof setTimeout>;
+  function element(tag: string, className: string, text = '') { const node = document.createElement(tag); node.className = className; node.textContent = text; return node; }
+  function card(record: ZeldaRecord, recordCategory: Category, index: number) {
+    const anchor = document.createElement('a'); anchor.className = 'record-card group'; anchor.href = `/${recordCategory}/${encodeURIComponent(record.id)}`;
+    const visual = element('div', 'card-image'); visual.append(createRecordMedia(record, recordCategory), element('span', 'image-index', `ARCHIVO / ${String(index + 1).padStart(2, '0')}`));
+    const body = element('div', 'card-body'); const meta = element('div', 'card-meta', `${(record.primary_game || 'Saga General').toLocaleUpperCase('es')} · ${categories[recordCategory].toLocaleUpperCase('es')}`); body.append(meta, element('h3', '', record.name), element('p', '', record.description || 'Explora todos los datos disponibles de este registro.'), element('div', 'card-link', 'Explorar registro ↗')); anchor.append(visual, body); return anchor;
+  }
+  async function load() {
+    controller?.abort(); controller = new AbortController(); const active = controller;
+    sectionLoader.hidden = false; grid.classList.add('opacity-0'); grid.setAttribute('aria-hidden', 'true');
+    const minimumDisplay = new Promise<void>((resolve) => setTimeout(resolve, 220));
+    status.textContent = 'Consultando el archivo…'; grid.setAttribute('aria-busy', 'true');
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => { const selected = button.dataset.filter === category; button.classList.toggle('active', selected); button.setAttribute('aria-pressed', String(selected)); });
+    try {
+      const params = new URLSearchParams({ search: search.value.trim() });
+      let entries: CatalogRecord[];
+      if (category === 'all') {
+        const responses = await Promise.all((Object.keys(categories) as Category[]).map((key) => fetch(`${catalog.dataset.api}/api/${key}?${params}`, { signal: active.signal })));
+        const results: ListResponse[] = await Promise.all(responses.map((response) => response.json()));
+        if (responses.some((response, index) => !response.ok || !results[index].success)) throw new Error('Error al consultar la API.');
+        entries = promoteCategoryHighlights(results.flatMap((result, index) => result.data.map((record) => ({ record, category: (Object.keys(categories) as Category[])[index]! }))));
+      } else {
+        const response = await fetch(`${catalog.dataset.api}/api/${category}?${params}`, { signal: active.signal });
+        const result: ListResponse = await response.json(); if (!response.ok || !result.success) throw new Error(result.error || 'Error al consultar la API.');
+        entries = result.data.map((record) => ({ record, category: category as Category }));
+      }
+      await minimumDisplay;
+      if (gameFilter.value !== 'all') entries = entries.filter(({ record }) => record.game_names?.includes(gameFilter.value) || (gameFilter.value === 'Saga General' && record.primary_game === 'Saga General'));
+      entries = entries.filter(({ record }) => typeof record.image === 'string' && /^https:\/\//i.test(record.image) && !/placehold\.co/i.test(record.image));
+      if (active !== controller) return;
+      grid.replaceChildren(...entries.map(({ record, category: recordCategory }, index) => card(record, recordCategory, index))); empty.hidden = entries.length > 0;
+      requestAnimationFrame(() => { if (active === controller) { grid.classList.remove('opacity-0'); grid.setAttribute('aria-hidden', 'false'); } });
+      status.textContent = `${entries.length} registros en ${category === 'all' ? 'Todos' : categories[category]}`;
+      const url = new URL(location.href); url.searchParams.set('category', category); if (search.value.trim()) url.searchParams.set('search', search.value.trim()); else url.searchParams.delete('search'); if (gameFilter.value !== 'all') url.searchParams.set('game', gameFilter.value); else url.searchParams.delete('game'); history.replaceState(null, '', url);
+    } catch (error) { if (!active.signal.aborted) { await minimumDisplay; status.textContent = 'No se pudo consultar el backend. Revisa que esté activo e inténtalo de nuevo.'; grid.replaceChildren(); empty.hidden = false; requestAnimationFrame(() => { grid.classList.remove('opacity-0'); grid.setAttribute('aria-hidden', 'false'); }); } }
+    finally { if (active === controller && !active.signal.aborted) { await minimumDisplay; sectionLoader.hidden = true; grid.removeAttribute('aria-busy'); } }
+  }
+  form.addEventListener('submit', (event) => { event.preventDefault(); clearTimeout(timer); const button = (event as SubmitEvent).submitter as HTMLButtonElement | null; if (document.activeElement !== search && button?.value && (button.value === 'all' || isCategory(button.value))) category = button.value; void load(); });
+  search.addEventListener('input', () => { clearTimeout(timer); controller?.abort(); timer = setTimeout(() => void load(), 250); });
+  gameFilter.addEventListener('change', () => { void load(); });
+</script>

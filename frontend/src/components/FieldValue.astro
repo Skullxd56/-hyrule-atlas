@@ -1,0 +1,40 @@
+---
+import { localRelation, fieldLabel } from '../lib/zelda';
+import { isRecordId, type Relations } from '../lib/relations';
+interface Props { value: unknown; field?: string; relations?: Relations }
+const { value, field = '', relations = new Map() } = Astro.props;
+interface Entry { label: string; text: string; href?: string; chip: boolean }
+const valueTranslations: Record<string, Record<string, string>> = {
+  gender: { male: 'Masculino', masculino: 'Masculino', female: 'Femenino', femenino: 'Femenino', unknown: 'No especificado', 'not specified': 'No especificado' },
+  race: {
+    hylian: 'Hyliano', hyliano: 'Hyliano', hyliana: 'Hyliana', gerudo: 'Gerudo', goron: 'Goron', zora: 'Zora', rito: 'Rito', sheikah: 'Sheikah',
+    kokiri: 'Kokiri', korok: 'Korok', twili: 'Twili', zonai: 'Zonai', deku: 'Deku', fairy: 'Hada', human: 'Humano',
+  },
+};
+function translateValue(text: string, key: string) {
+  const translations = valueTranslations[key];
+  if (!translations) return text;
+  return text.split(/([\/,;]\s*)/).map((part) => translations[part.trim().toLocaleLowerCase('en')] || part).join('');
+}
+function flatten(entry: unknown, path: string[] = [], key = field): Entry[] {
+  if (Array.isArray(entry)) return entry.filter((part) => part !== null && part !== undefined && !(typeof part === 'string' && !part.trim())).flatMap((part) => flatten(part, path, key));
+  if (entry && typeof entry === 'object') return Object.entries(entry).filter(([, part]) => part !== null && part !== undefined && !(typeof part === 'string' && !part.trim())).flatMap(([child, part]) => flatten(part, [...path, fieldLabel(child)], child));
+  const label = path.join(' · ');
+  if (entry === null || entry === undefined || entry === '') return [{ label, text: 'No especificado', chip: false }];
+  const text = String(entry).trim();
+  const local = localRelation(text);
+  const normalized = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('en');
+  const known = relations.get(text) || relations.get(normalized) || (local ? relations.get(local) : undefined);
+  if (known) return [{ label, text: known.name, href: known.href, chip: true }];
+  if (local || isRecordId(text) || text.toLowerCase().startsWith('http')) return [];
+  return [{ label, text: typeof entry === 'boolean' ? (entry ? 'Sí' : 'No') : translateValue(text, key), chip: Array.isArray(value) }];
+}
+const entries = flatten(value);
+const visibleEntries = entries.filter((entry) => entry && typeof entry.text === 'string' && entry.text.trim() !== '');
+---
+<div class:list={['field-values', { 'chip-list': Array.isArray(value), 'detail-list-scroll': Array.isArray(value) }]}>
+  {visibleEntries.length ? visibleEntries.map((entry) => <div class="field-entry">{entry.label && <span class="nested-label">{entry.label}</span>}{entry.href ? <a class="relation-chip" href={entry.href}>{entry.text}<span aria-hidden="true">↗</span></a> : <span class:list={['field-text', { 'relation-chip': entry.chip }]}>{entry.text}</span>}</div>) : <span class="field-text muted">No especificado</span>}
+</div>
+<style>
+  .field-values{display:grid;gap:16px;min-width:0}.chip-list{display:flex;flex-wrap:wrap;gap:9px;max-height:11rem;overflow-y:auto;padding-right:.25rem}.detail-list-scroll{scrollbar-width:thin;scrollbar-color:#d4af3766 transparent}.detail-list-scroll::-webkit-scrollbar{width:6px}.detail-list-scroll::-webkit-scrollbar-thumb{background:#d4af3766;border-radius:999px}.detail-list-scroll::-webkit-scrollbar-track{background:transparent}.field-entry{min-width:0}.nested-label{display:block;color:#aebcb3;font-size:11px;margin-bottom:7px;line-height:1.6}.field-text{display:block;white-space:pre-line;overflow-wrap:anywhere}.relation-chip{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #d4af374d;border-radius:5px;background:#d4af370a;color:#e2d29d;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:400;line-height:1.6;text-decoration:none;overflow-wrap:anywhere;max-width:100%;transition:background .2s,border-color .2s}.relation-chip span{flex-shrink:0;color:#d4af37}.relation-chip:hover{background:#d4af3718;border-color:#d4af37a0}.muted{font-size:13px;color:var(--muted)}
+</style>

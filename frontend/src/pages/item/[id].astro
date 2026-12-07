@@ -1,0 +1,5 @@
+---
+// Compatibilidad con enlaces antiguos que ya utilizan un ID real de items.
+export const prerender = false;
+return Astro.redirect(`/items/${encodeURIComponent(Astro.params.id || '')}`, 308);
+---

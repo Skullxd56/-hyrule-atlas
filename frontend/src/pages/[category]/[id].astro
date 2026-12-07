@@ -1,0 +1,84 @@
+---
+export const prerender = false;
+import Layout from '../../layouts/Layout.astro';
+import FieldValue from '../../components/FieldValue.astro';
+import RecordMedia from '../../components/RecordMedia.astro';
+import { fetchApi } from '../../lib/api';
+import { categories, isCategory, fieldLabel, localRelation, type ZeldaRecord } from '../../lib/zelda';
+import { resolveRelations } from '../../lib/relations';
+
+const { category = '', id = '' } = Astro.params;
+let record: ZeldaRecord | null = null;
+let unavailable = false;
+if (!isCategory(category) || !id) Astro.response.status = 404;
+else try {
+  const response = await fetchApi(`/${category}/${encodeURIComponent(id)}`);
+  if (response.status === 404) Astro.response.status = 404;
+  else if (!response.ok) throw new Error(`API HTTP ${response.status}`);
+  else {
+    const result = await response.json();
+    if (!result.success || !result.data?.id || typeof result.data.name !== 'string') throw new Error('Ficha inválida');
+    record = result.data;
+  }
+} catch { unavailable = true; Astro.response.status = 503; }
+const label = isCategory(category) ? categories[category] : 'Catálogo';
+const recordCategory = isCategory(category) ? category : 'games';
+const excluded = new Set(['game_names', 'primary_game', 'id', 'image', 'description', 'name', 'category', 'games', 'appearances', 'original_name']);
+const extraFields = record ? Object.entries(record).filter(([key]) => !excluded.has(key)) : [];
+const priority = category === 'games' ? ['released_date', 'developer', 'publisher'] : category === 'characters' ? ['race', 'gender', 'appearances'] : [];
+const fields = [...extraFields].sort(([a], [b]) => (priority.includes(a) ? priority.indexOf(a) : priority.length) - (priority.includes(b) ? priority.indexOf(b) : priority.length));
+const relations = record ? await resolveRelations(record) : new Map();
+interface GameAppearance { label: string; href?: string }
+const gameAppearances: GameAppearance[] = [];
+function addGameAppearance(value: unknown) {
+  if (Array.isArray(value)) { value.forEach(addGameAppearance); return; }
+  if (value && typeof value === 'object') {
+    const item = value as Record<string, unknown>;
+    const id = typeof item.id === 'string' ? item.id : typeof item._id === 'string' ? item._id : '';
+    const linkedValue = Object.values(item).find((part): part is string => typeof part === 'string' && Boolean(localRelation(part)));
+    const relation = (id && relations.get(id)) || (linkedValue && (relations.get(linkedValue) || relations.get(localRelation(linkedValue) || '')));
+    const label = relation?.name || (typeof item.name === 'string' ? item.name.trim() : typeof item.original_name === 'string' ? item.original_name.trim() : '');
+    if (label) gameAppearances.push({ label, href: relation?.href });
+    return;
+  }
+  if (typeof value !== 'string' || !value.trim()) return;
+  const path = localRelation(value);
+  const key = value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLocaleLowerCase('en');
+  const relation = relations.get(value) || (path ? relations.get(path) : undefined) || relations.get(key);
+  if (relation) { gameAppearances.push(relation); return; }
+  if (path || value.toLowerCase().startsWith('http') || /^[a-f\d]{24}$/i.test(value)) return;
+  gameAppearances.push({ label: value.trim() });
+}
+if (record) { addGameAppearance(record.appearances); addGameAppearance(record.games); addGameAppearance(record.game_names); }
+const uniqueGameAppearances = [...new Map(gameAppearances.map((game) => [game.href || game.label.toLocaleLowerCase('es'), game])).values()];
+const visibleGameAppearances = uniqueGameAppearances.filter((item) => item && typeof item.label === 'string' && item.label.trim() !== '');
+const paragraphs = record?.description?.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) || [];
+---
+<Layout title={record?.name || (unavailable ? 'Archivo no disponible' : 'Registro no encontrado')}>
+  <section class="shell detail-page encyclopedia-page">
+    {record ? <article aria-labelledby="record-title">
+      <div class="entry-intro"><div><header class="entry-header">
+        <p class="eyebrow entry-category">{label.toLocaleUpperCase('es')}</p>
+        <h1 id="record-title" class="text-4xl font-bold record-title">{record.name}</h1>
+        <span class="entry-divider" aria-hidden="true"></span>
+      </header>
+      <section class="entry-story" aria-label="Descripción completa">
+        {paragraphs.length ? paragraphs.map((paragraph) => <p>{paragraph}</p>) : <p class="description-empty">Este registro todavía no incluye una descripción.</p>}
+      </section>
+      </div><RecordMedia record={record} category={recordCategory} detail /></div>
+      {(fields.length > 0 || visibleGameAppearances.length > 0) && <section class="entry-facts" aria-labelledby="facts-title">
+        <div class="facts-heading"><p class="eyebrow">CONOCIMIENTO DEL REINO</p><h2 id="facts-title">Ficha enciclopédica</h2></div>
+        <dl class="grid grid-cols-1 md:grid-cols-3 gap-4 items-start metadata-grid">
+          {fields.map(([key, value]) => <div class="metadata-card bg-[#132226]/70 border border-[#D4AF37]/25 rounded-lg p-5 items-start" data-field={key}><dt class="text-xs uppercase tracking-widest text-[#D4AF37] mb-3">{fieldLabel(key)}</dt><dd class="text-base text-slate-200 leading-relaxed"><FieldValue value={value} field={key} relations={relations} /></dd></div>)}
+          {visibleGameAppearances.length > 0 && <div class="metadata-card bg-[#132226]/70 border border-[#D4AF37]/25 rounded-lg p-5 items-start" data-field="game-appearances"><dt class="text-xs uppercase tracking-widest text-[#D4AF37] mb-3">Apariciones en juegos</dt><dd class="text-base text-slate-200 leading-relaxed"><div class="flex flex-wrap gap-2 max-h-44 overflow-y-auto pr-1 detail-list-scroll">{visibleGameAppearances.map((game) => game.href ? <a href={game.href} class="bg-[#132226] border border-[#D4AF37]/40 hover:border-[#D4AF37] text-[#F4F1EA] text-sm px-3 py-1.5 rounded-md inline-flex items-center gap-1.5">{game.label}</a> : <span class="bg-[#132226] border border-[#D4AF37]/40 text-[#F4F1EA] text-sm px-3 py-1.5 rounded-md inline-flex items-center gap-1.5">{game.label}</span>)}</div></dd></div>}
+        </dl>
+      </section>}
+      <footer class="entry-footer"><a href={`/?category=${category}`} class="button">&larr; Volver a {label}</a><small>ID: {record.id}</small></footer>
+    </article> : <div class="empty-state"><p class="eyebrow">{unavailable ? 'ARCHIVO NO DISPONIBLE' : 'ERROR 404'}</p><h1>{unavailable ? 'No pudimos abrir esta ficha' : 'No encontramos este registro'}</h1><p>{unavailable ? 'Comprueba que el backend esté activo y vuelve a intentarlo.' : 'Este elemento no está disponible en el compendio.'}</p><a class="button" href="/">&larr; Volver al catálogo</a></div>}
+  </section>
+</Layout>
+<style>
+  .entry-intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:44px;align-items:start;margin-bottom:40px}.entry-intro .entry-story{margin-bottom:0}@media(max-width:850px){.entry-intro{grid-template-columns:1fr;gap:28px}}
+  .encyclopedia-page{padding-top:64px}.entry-header{max-width:980px}.entry-category{font-size:11px;letter-spacing:3px;margin-bottom:22px}.record-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.25rem,4.5vw,4rem);font-weight:700;line-height:1.14;letter-spacing:-.035em;overflow-wrap:anywhere;margin:0}.entry-divider{display:block;width:68px;height:2px;background:#d4af37;margin:30px 0}.entry-story{max-width:78ch;margin-bottom:48px}.entry-story p{font-size:16px;line-height:2;color:#b7c5bf;margin:0 0 22px;white-space:pre-line}.entry-story .description-empty{color:var(--muted);font-style:italic}.entry-facts{padding-top:30px;border-top:1px solid var(--line)}.facts-heading{margin-bottom:26px}.facts-heading .eyebrow{font-size:9px;letter-spacing:2px;margin-bottom:12px}.facts-heading h2{font-size:30px}.metadata-grid{margin:0;align-items:start}.metadata-card{min-width:0;align-self:start}.detail-list-scroll{scrollbar-width:thin;scrollbar-color:#d4af3766 transparent}.detail-list-scroll::-webkit-scrollbar{width:6px}.detail-list-scroll::-webkit-scrollbar-thumb{background:#d4af3766;border-radius:999px}.detail-list-scroll::-webkit-scrollbar-track{background:transparent}.metadata-card>dt{font-family:Arial,Helvetica,sans-serif;font-weight:600;line-height:1.5}.metadata-card>dd{margin:0;min-width:0;overflow-wrap:anywhere}.entry-footer{display:flex;justify-content:space-between;align-items:center;gap:24px;border-top:1px solid var(--line);margin-top:48px;padding-top:30px}.entry-footer small{font-size:10px;color:#7e9390;overflow-wrap:anywhere;letter-spacing:.3px}@media(max-width:767px){.encyclopedia-page{padding-top:40px}.entry-story p{font-size:15px;line-height:1.95}.metadata-card{padding:1.25rem}.entry-footer{align-items:stretch;flex-direction:column}.entry-footer .button{align-self:flex-start}.entry-footer small{font-size:9px}.facts-heading h2{font-size:27px}}
+</style>
+

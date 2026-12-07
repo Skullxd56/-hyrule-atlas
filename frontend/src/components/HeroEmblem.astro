@@ -1,0 +1,132 @@
+<div class="hero-art" data-triforce-interactive>
+  <div class="hero-stage">
+    <svg class="hero-rune-ring absolute inset-0 m-auto w-80 h-80 max-w-full max-h-full sm:w-96 sm:h-96" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+  <circle cx="200" cy="200" r="176" stroke="#D4AF37" stroke-width="1" />
+  <circle cx="200" cy="200" r="164" stroke="#D4AF37" stroke-width="0.8" />
+  <circle cx="200" cy="200" r="136" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="2 6" />
+  <g fill="#D4AF37" aria-hidden="true">
+    <polygon points="200,18 206,24 200,30 194,24" />
+    <polygon points="376,194 382,200 376,206 370,200" />
+    <polygon points="200,370 206,376 200,382 194,376" />
+    <polygon points="18,200 24,194 30,200 24,206" />
+  </g>
+</svg>
+    <svg class="hero-triforce absolute inset-0 m-auto w-full h-full" viewBox="0 0 400 400" fill="none" role="group" aria-label="Fragmentos de la Trifuerza">
+  <polygon data-triforce-piece="power" title="Trifuerza del Poder" points="200,84 149.77,171 250.23,171" fill="#D4AF37" class="idle-pulse cursor-pointer outline-none focus:outline-none transition-transform duration-200 hover:scale-[1.05] hover:brightness-110" style="transform-box: fill-box; transform-origin: center; outline: none;" role="button" tabindex="0" aria-label="Trifuerza del Poder, Diosa Din" />
+  <polygon data-triforce-piece="wisdom" title="Trifuerza de la Sabiduría" points="149.77,171 99.54,258 200,258" fill="#D4AF37" class="idle-pulse cursor-pointer outline-none focus:outline-none transition-transform duration-200 hover:scale-[1.05] hover:brightness-110" style="transform-box: fill-box; transform-origin: center; outline: none;" role="button" tabindex="0" aria-label="Trifuerza de la Sabiduría, Diosa Nayru" />
+  <polygon data-triforce-piece="courage" title="Trifuerza del Valor" points="250.23,171 200,258 300.46,258" fill="#D4AF37" class="idle-pulse cursor-pointer outline-none focus:outline-none transition-transform duration-200 hover:scale-[1.05] hover:brightness-110" style="transform-box: fill-box; transform-origin: center; outline: none;" role="button" tabindex="0" aria-label="Trifuerza del Valor, Diosa Farore" />
+</svg>
+  </div>
+  <div class="hero-caption" aria-hidden="true">PODER <span>·</span> SABIDURÍA <span>·</span> VALOR</div>
+  <p class="hero-guide text-xs tracking-widest uppercase text-[#D4AF37]/80 animate-pulse" data-relic-guide>✦ Toca un fragmento para revelar su poder</p>
+
+  <article class="relic-card border border-[#D4AF37]/40 bg-[#132226]/85 backdrop-blur-md scale-95 opacity-0" data-relic-card data-accent="power" aria-live="polite" aria-atomic="true" aria-hidden="true" hidden>
+    <button type="button" class="relic-close" data-relic-close aria-label="Cerrar información del fragmento">×</button>
+    <p class="relic-kicker" data-relic-kicker>FRAGMENTO SAGRADO · DIOSA DIN</p>
+    <h2 data-relic-title>Trifuerza del Poder</h2>
+    <p class="relic-description" data-relic-description>Otorga fuerza divina inagotable y dominio sobre el fuego y la tierra. Buscada por quienes desean someter Hyrule bajo su voluntad.</p>
+    <a class="relic-holder" data-relic-link href="/characters/curated-ganondorf-ocarina-of-time">Conocer a Ganondorf ↗</a>
+  </article>
+</div>
+
+<script>
+  const fragments = {
+    power: {
+      kicker: 'FRAGMENTO SAGRADO · DIOSA DIN', title: 'Trifuerza del Poder',
+      description: 'Otorga fuerza divina inagotable y dominio sobre el fuego y la tierra. Buscada por quienes desean someter Hyrule bajo su voluntad.',
+      holder: 'Ganondorf', href: '/characters/curated-ganondorf-ocarina-of-time',
+    },
+    wisdom: {
+      kicker: 'FRAGMENTO SAGRADO · DIOSA NAYRU', title: 'Trifuerza de la Sabiduría',
+      description: 'Concede clarividencia, dominio de la magia sagrada y equilibrio espiritual para proteger el reino y sellar la oscuridad.',
+      holder: 'Princesa Zelda', href: '/characters/5f6d186f246bd9a0809d63f9',
+    },
+    courage: {
+      kicker: 'FRAGMENTO SAGRADO · DIOSA FARORE', title: 'Trifuerza del Valor',
+      description: 'Despierta un coraje inquebrantable ante cualquier peligro, permitiendo al Héroe Elegido empuñar la Espada Maestra.',
+      holder: 'Link', href: '/characters/5f6d186f246bd9a0809d61c7',
+    },
+  } as const;
+
+  document.querySelectorAll<HTMLElement>('[data-triforce-interactive]').forEach((root) => {
+    if (root.dataset.initialized) return;
+    root.dataset.initialized = 'true';
+    const card = root.querySelector<HTMLElement>('[data-relic-card]')!;
+    const close = root.querySelector<HTMLButtonElement>('[data-relic-close]')!;
+    const guide = root.querySelector<HTMLElement>('[data-relic-guide]')!;
+    const kicker = root.querySelector<HTMLElement>('[data-relic-kicker]')!;
+    const title = root.querySelector<HTMLElement>('[data-relic-title]')!;
+    const description = root.querySelector<HTMLElement>('[data-relic-description]')!;
+    const holderLink = root.querySelector<HTMLAnchorElement>('[data-relic-link]')!;
+    const pieces = [...root.querySelectorAll<SVGPolygonElement>('[data-triforce-piece]')];
+    let closeTimer: ReturnType<typeof setTimeout>;
+
+    const hideCard = () => {
+      card.classList.remove('is-open');
+      card.setAttribute('aria-hidden', 'true');
+      guide.hidden = false;
+      pieces.forEach((piece) => piece.classList.add('idle-pulse'));
+      closeTimer = setTimeout(() => { if (!card.classList.contains('is-open')) card.hidden = true; }, 300);
+    };
+    const selectFragment = (fragment: SVGPolygonElement) => {
+      const key = fragment.dataset.triforcePiece as keyof typeof fragments | undefined;
+      if (!key || !fragments[key]) return;
+      const entry = fragments[key];
+      clearTimeout(closeTimer);
+      card.hidden = false;
+      requestAnimationFrame(() => card.classList.add('is-open'));
+      card.setAttribute('aria-hidden', 'false');
+      guide.hidden = true;
+      pieces.forEach((piece) => piece.classList.remove('idle-pulse'));
+      kicker.textContent = entry.kicker;
+      title.textContent = entry.title;
+      description.textContent = entry.description;
+      holderLink.href = entry.href;
+      holderLink.textContent = `Conocer a ${entry.holder} ↗`;
+      fragment.classList.remove('is-pulsing');
+      void fragment.getBoundingClientRect();
+      fragment.classList.add('is-pulsing');
+      setTimeout(() => fragment.classList.remove('is-pulsing'), 300);
+    };
+
+    close.addEventListener('click', hideCard);
+    pieces.forEach((fragment) => {
+      fragment.addEventListener('click', () => selectFragment(fragment));
+      fragment.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        selectFragment(fragment);
+      });
+    });
+  });
+</script>
+
+<style>
+  .hero-art{position:relative;z-index:1;display:flex;width:100%;min-width:0;height:auto;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding-block:4px;background:radial-gradient(ellipse at 50% 43%,rgba(212,175,55,.1),transparent 62%)}
+  .hero-stage{position:relative;display:grid;width:min(100%,384px);aspect-ratio:1/1;place-items:center}
+  .hero-rune-ring{display:block;}
+  .hero-triforce{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:visible;}
+  .hero-triforce polygon{cursor:pointer;pointer-events:all;user-select:none;outline:none;stroke:none;transform-box:fill-box;transform-origin:center;transition:transform 200ms ease,filter 200ms ease;}
+  .hero-triforce polygon:hover{transform:scale(1.05);filter:brightness(1.1);}
+  .hero-triforce polygon:focus,.hero-triforce polygon:focus-visible{outline:none;stroke:none;}
+  .hero-triforce polygon.is-pulsing{animation:fragment-pulse 300ms ease-out;}
+  .hero-triforce polygon.idle-pulse{animation:idle-glow 2.8s ease-in-out infinite;}
+  .hero-caption{position:static;text-align:center;white-space:nowrap;pointer-events:none;color:#ad9d70;font-size:8px;letter-spacing:3px}
+  .hero-caption span{padding-inline:8px;color:#d4af37}
+  .hero-guide{margin:7px 0 2px;text-align:center;line-height:1.6;color:rgba(212,175,55,.8);}
+  .hero-guide[hidden]{display:none;}
+  .relic-card{position:relative;width:min(100%,420px);min-width:0;padding:16px 42px 16px 18px;border-radius:4px;box-shadow:0 12px 42px #0003;transform-origin:top center;transition:transform 300ms ease,opacity 300ms ease;}
+  .relic-card.is-open{transform:scale(1);opacity:1;}
+  .relic-card[data-accent="power"],.relic-card[data-accent="wisdom"],.relic-card[data-accent="courage"]{--relic-accent:#d4af37}
+  .relic-close{position:absolute;top:8px;right:10px;width:28px;height:28px;border:1px solid #D4AF3744;border-radius:50%;background:#0B131E66;color:#D4AF37;font-size:20px;line-height:1;transition:background 180ms ease,transform 180ms ease}
+  .relic-close:hover{transform:rotate(90deg);background:#D4AF3718}
+  .relic-kicker{margin:0 0 7px;color:var(--relic-accent,#D4AF37);font-size:8px;font-weight:700;letter-spacing:.2em}
+  .relic-card h2{margin:0;color:#f0e5bb;font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.2}
+  .relic-description{margin:8px 0 10px;color:#b4c0b8;font-size:11px;line-height:1.6}
+  .relic-holder{display:inline-flex;max-width:100%;align-items:center;border-bottom:1px solid #D4AF3770;padding-bottom:3px;color:#e5d9b7;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:color 200ms ease}
+  .relic-holder:hover{color:#D4AF37}
+  @keyframes idle-glow{0%,100%{opacity:.88;filter:drop-shadow(0 0 1px #D4AF3740)}50%{opacity:1;filter:drop-shadow(0 0 4px #D4AF3760)}}
+  @keyframes fragment-pulse{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @media(max-width:639px){.hero-art{gap:7px;padding-block:0}.hero-stage{width:min(100%,320px)}.hero-caption{font-size:6px;letter-spacing:2.5px}.hero-caption span{padding-inline:5px}.hero-guide{font-size:10px;letter-spacing:.14em}.relic-card{padding:14px 40px 14px 15px}.relic-card h2{font-size:19px}.relic-description{font-size:11px}}
+  @media(prefers-reduced-motion:reduce){.hero-triforce polygon.idle-pulse,.hero-triforce polygon.is-pulsing{animation:none}.relic-card,.relic-close,.relic-holder{transition:none}}
+</style>

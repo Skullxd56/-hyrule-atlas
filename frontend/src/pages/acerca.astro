@@ -1,0 +1,52 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Acerca del proyecto | Hyrule Compendium">
+  <section class="shell py-12 sm:py-16">
+    <header class="mb-10 max-w-3xl sm:mb-14">
+      <p class="eyebrow">ACERCA DEL ARCHIVO</p>
+      <h1 class="text-4xl font-bold leading-tight text-[#F0E5BB] sm:text-5xl">Api-Zelda</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-[#99AAA8] sm:text-base">Un compendio web para explorar juegos, personajes, objetos y lugares de The Legend of Zelda, con fichas conectadas a una API REST local y un catálogo responsivo.</p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <article class="min-w-0 rounded border border-[#D4AF37]/25 bg-[#132226] p-5 sm:p-7">
+        <p class="eyebrow">01 · ARQUITECTURA</p>
+        <h2 class="mb-4 font-serif text-2xl font-bold text-[#F0E5BB]">Astro con renderizado SSR</h2>
+        <p class="text-sm leading-7 text-[#99AAA8]">Astro sirve las páginas desde el servidor. El backend Node.js y Express mantiene los recursos REST en el puerto 3001; el frontend consulta esas rutas para el catálogo y las fichas. La salida está configurada en modo <code class="text-[#D4AF37]">server</code>.</p>
+      </article>
+      <article class="min-w-0 rounded border border-[#D4AF37]/25 bg-[#132226] p-5 sm:p-7">
+        <p class="eyebrow">02 · DATASET</p>
+        <h2 class="mb-4 font-serif text-2xl font-bold text-[#F0E5BB]">Un catálogo compartido</h2>
+        <p class="text-sm leading-7 text-[#99AAA8]">El archivo <code class="break-all text-[#D4AF37]">backend/src/data/zelda.json</code> guarda las ocho colecciones y las imágenes asociadas. Las páginas de cronología y estadísticas leen ese archivo; la API mantiene el caché para responder rápidamente.</p>
+      </article>
+      <article class="min-w-0 rounded border border-[#D4AF37]/25 bg-[#132226] p-5 sm:p-7">
+        <p class="eyebrow">03 · RUTAS</p>
+        <h2 class="mb-4 font-serif text-2xl font-bold text-[#F0E5BB]">Páginas navegables</h2>
+        <ul class="space-y-3 text-sm leading-6 text-[#99AAA8]">
+          <li><a class="text-[#E5D9B7] underline decoration-[#D4AF37]/50 underline-offset-4 hover:text-[#D4AF37]" href="/">/</a> — catálogo con búsqueda y filtros.</li>
+          <li><span class="text-[#D4AF37]">/:category/:id</span> — ficha dinámica de cada recurso.</li>
+          <li><a class="text-[#E5D9B7] underline decoration-[#D4AF37]/50 underline-offset-4 hover:text-[#D4AF37]" href="/cronologia">/cronologia</a> — juegos ordenados por lanzamiento.</li>
+          <li><a class="text-[#E5D9B7] underline decoration-[#D4AF37]/50 underline-offset-4 hover:text-[#D4AF37]" href="/estadisticas">/estadisticas</a> — métricas de las colecciones.</li>
+          <li><a class="text-[#E5D9B7] underline decoration-[#D4AF37]/50 underline-offset-4 hover:text-[#D4AF37]" href="/nuevo">/nuevo</a> — formulario para registros locales.</li>
+        </ul>
+      </article>
+      <article class="min-w-0 rounded border border-[#D4AF37]/25 bg-[#132226] p-5 sm:p-7">
+        <p class="eyebrow">04 · TECNOLOGÍA</p>
+        <h2 class="mb-4 font-serif text-2xl font-bold text-[#F0E5BB]">Stack del proyecto</h2>
+        <ul class="space-y-2 text-sm leading-7 text-[#99AAA8]">
+          <li><strong class="text-[#E5D9B7]">Astro</strong> para páginas SSR y rutas dinámicas.</li>
+          <li><strong class="text-[#E5D9B7]">Tailwind CSS v4.3</strong> para utilidades y tokens de tema.</li>
+          <li><strong class="text-[#E5D9B7]">Node.js + Express</strong> para la API REST local.</li>
+          <li><strong class="text-[#E5D9B7]">Vite</strong> integra Tailwind con Astro.</li>
+        </ul>
+      </article>
+    </div>
+
+    <aside class="mt-8 rounded border border-[#D4AF37]/20 bg-[#0B131E] p-5 text-xs leading-6 text-[#99AAA8] sm:p-6">
+      Proyecto de fans con fines educativos. The Legend of Zelda y sus personajes pertenecen a Nintendo; las imágenes conservan sus fuentes y derechos correspondientes.
+    </aside>
+  </section>
+</Layout>

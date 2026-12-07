@@ -1,0 +1,21 @@
+---
+const { label = 'CARGANDO ARCHIVOS...' } = Astro.props;
+---
+<div class="loader-content" role="status" aria-live="polite">
+  <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="outer-ring" cx="50" cy="50" r="45" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round" />
+    <circle class="inner-ring" cx="50" cy="50" r="35" fill="none" stroke="#D4AF37" stroke-width=".8" stroke-dasharray="3 4" />
+    <g class="triforce" fill="#D4AF37" stroke="none">
+      <polygon points="50,27 41,43 59,43" fill="#D4AF37" />
+      <polygon points="40,45 31,61 49,61" fill="#D4AF37" />
+      <polygon points="60,45 51,61 69,61" fill="#D4AF37" />
+    </g>
+  </svg>
+  <span>{label}</span>
+</div>
+<style>
+  .loader-content{display:flex;flex-direction:column;align-items:center;gap:14px;color:#D4AF37;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+  .seal{width:56px;height:56px;overflow:visible}.outer-ring{transform-origin:center;animation:spin 9s linear infinite}.inner-ring{transform-origin:center;animation:spin 12s linear infinite reverse}.triforce{transform-origin:center;animation:breathe 2.4s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}@keyframes breathe{50%{opacity:.65;filter:drop-shadow(0 0 5px #D4AF37)}}
+  @media(prefers-reduced-motion:reduce){.outer-ring,.inner-ring,.triforce{animation:none}}
+</style>

@@ -1,0 +1,115 @@
+---
+export const prerender = false;
+import Layout from '../layouts/Layout.astro';
+import { categories, type Category, type ZeldaRecord } from '../lib/zelda';
+import { fetchApi } from '../lib/api';
+import { readCatalogData } from '../lib/catalog-data';
+
+const data = await readCatalogData();
+const categoryKeys = Object.keys(categories) as Category[];
+const rawTotal = categoryKeys.reduce((sum, key) => sum + data[key].length, 0);
+const rawWithImage = categoryKeys.reduce((sum, key) => sum + data[key].filter((record) => typeof record.image === 'string' && record.image.startsWith('https://')).length, 0);
+let catalogData = Object.fromEntries(categoryKeys.map((category) => [category, []])) as Record<Category, ZeldaRecord[]>;
+let catalogAvailable = true;
+try {
+  const lists = await Promise.all(categoryKeys.map(async (category) => {
+    const response = await fetchApi('/' + category);
+    if (!response.ok) throw new Error('No se pudo consultar el catálogo visible.');
+    const result = await response.json();
+    if (!result.success || !Array.isArray(result.data)) throw new Error('Respuesta de catálogo inválida.');
+    return [category, result.data as ZeldaRecord[]] as const;
+  }));
+  catalogData = Object.fromEntries(lists) as Record<Category, ZeldaRecord[]>;
+} catch {
+  catalogAvailable = false;
+  catalogData = Object.fromEntries(categoryKeys.map((category) => [category, data[category].filter((record) => typeof record.image === 'string' && record.image.startsWith('https://'))])) as Record<Category, ZeldaRecord[]>;
+}
+const counts = Object.fromEntries(categoryKeys.map((category) => [category, catalogData[category].length])) as Record<Category, number>;
+const totalRecords = categoryKeys.reduce((sum, category) => sum + counts[category], 0);
+const visibleWithImage = categoryKeys.reduce((sum, category) => sum + catalogData[category].filter((record) => typeof record.image === 'string' && record.image.startsWith('https://')).length, 0);
+const imageCoverage = totalRecords ? (visibleWithImage / totalRecords) * 100 : 0;
+const maxCategoryCount = Math.max(...categoryKeys.map((key) => counts[key]), 1);
+const cleanGameName = (name: string) => name.trim().replace(/^the legend of zelda:\s*/i, '');
+const gameNames = new Map(data.games.map((game) => [cleanGameName(game.name).toLocaleLowerCase('en'), cleanGameName(game.name)]));
+const appearances = new Map<string, number>();
+for (const category of categoryKeys.filter((key) => key !== 'games')) {
+  for (const record of catalogData[category]) {
+    const names = Array.isArray(record.game_names) ? record.game_names : [];
+    const related = new Set(names.filter((name): name is string => typeof name === 'string').map(cleanGameName));
+    if (typeof record.primary_game === 'string' && record.primary_game !== 'Saga General') related.add(cleanGameName(record.primary_game));
+    for (const name of related) {
+      const canonical = gameNames.get(name.toLocaleLowerCase('en'));
+      if (canonical) appearances.set(canonical, (appearances.get(canonical) || 0) + 1);
+    }
+  }
+}
+const topGames = [...appearances.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es')).slice(0, 5);
+---
+
+<Layout title="Estadísticas | Hyrule Compendium">
+  <section class="shell py-12 sm:py-16">
+    <header class="mb-10 max-w-3xl sm:mb-14">
+      <p class="eyebrow">EL ARCHIVO EN CIFRAS</p>
+      <h1 class="text-4xl font-bold leading-tight text-[#F0E5BB] sm:text-5xl">Estadísticas del compendio</h1>
+      <p class="mt-5 max-w-2xl text-sm leading-7 text-[#99AAA8] sm:text-base">Métricas calculadas con las mismas listas visibles que consulta el catálogo y contrastadas con <code class="text-[#D4AF37]">zelda.json</code>.</p>
+    </header>
+
+    <div class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="rounded border border-[#D4AF37]/30 bg-[#132226] p-5 sm:p-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#99AAA8]">Registros visibles en el catálogo</p>
+        <p class="mt-3 font-serif text-4xl font-bold text-[#D4AF37]">{totalRecords.toLocaleString('es-CL')}</p>
+      </article>
+      <article class="rounded border border-[#D4AF37]/30 bg-[#132226] p-5 sm:p-6">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#99AAA8]">Cobertura de imágenes visibles</p>
+        <p class="mt-3 font-serif text-4xl font-bold text-[#D4AF37]">{imageCoverage.toFixed(1)}%</p>
+        <p class="mt-2 text-xs text-[#99AAA8]">{visibleWithImage.toLocaleString('es-CL')} de {totalRecords.toLocaleString('es-CL')} fichas visibles con URL HTTPS<br />Dataset bruto: {rawTotal.toLocaleString('es-CL')} registros; {rawWithImage.toLocaleString('es-CL')} con URL y {(rawTotal - rawWithImage).toLocaleString('es-CL')} sin imagen{catalogAvailable && rawWithImage > totalRecords ? `; ${rawWithImage - totalRecords} excluidos por filtros de clasificación` : ''}{!catalogAvailable ? '; API no disponible: conteo estimado por URL del dataset' : ''}</p>
+      </article>
+      <article class="rounded border border-[#D4AF37]/30 bg-[#132226] p-5 sm:p-6 sm:col-span-2 lg:col-span-1">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#99AAA8]">Colecciones</p>
+        <p class="mt-3 font-serif text-4xl font-bold text-[#D4AF37]">{categoryKeys.length}</p>
+        <p class="mt-2 text-xs text-[#99AAA8]">Juegos, personajes, objetos, criaturas y lugares</p>
+      </article>
+    </div>
+
+    <section aria-labelledby="category-heading" class="mb-12 rounded border border-[#D4AF37]/25 bg-[#132226] p-5 sm:p-8">
+      <div class="mb-7">
+        <p class="eyebrow">CONTENIDO</p>
+        <h2 id="category-heading" class="font-serif text-2xl font-bold text-[#F0E5BB] sm:text-3xl">Registros por categoría</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+        {categoryKeys.map((category) => {
+          const count = counts[category];
+          const progress = Math.round((count / maxCategoryCount) * 100);
+          return (
+            <a href={`/?category=${category}#compendio`} class="group block min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4AF37]">
+              <div class="mb-2 flex min-w-0 items-baseline justify-between gap-3">
+                <span class="truncate text-sm font-semibold text-[#E5D9B7] transition-colors group-hover:text-[#D4AF37]">{categories[category]}</span>
+                <span class="shrink-0 text-xs tabular-nums text-[#99AAA8]">{count.toLocaleString('es-CL')}</span>
+              </div>
+              <div class="h-2 overflow-hidden rounded-full bg-[#0B131E]" role="progressbar" aria-label={`${categories[category]}: ${count} registros`} aria-valuemin="0" aria-valuemax={maxCategoryCount} aria-valuenow={count}>
+                <div class="h-full rounded-full bg-[#D4AF37] transition-[width] duration-500" style={`width:${progress}%`}></div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+      <p class="mt-5 text-[11px] leading-5 text-[#99AAA8]">Las barras comparan el tamaño de cada colección con la categoría que más registros tiene.</p>
+    </section>
+
+    <section aria-labelledby="top-games-heading" class="rounded border border-[#D4AF37]/25 bg-[#132226] p-5 sm:p-8">
+      <p class="eyebrow">APARICIONES</p>
+      <h2 id="top-games-heading" class="mb-6 font-serif text-2xl font-bold text-[#F0E5BB] sm:text-3xl">Juegos con más registros asociados</h2>
+      <ol class="space-y-3">
+        {topGames.map(([name, count], index) => (
+          <li class="flex min-w-0 items-center gap-4 border-t border-[#D4AF37]/15 py-4 first:border-0 first:pt-0">
+            <span class="w-8 shrink-0 font-serif text-2xl text-[#D4AF37]">{String(index + 1).padStart(2, '0')}</span>
+            <span class="min-w-0 flex-1 break-words text-sm text-[#E5D9B7]">{name}</span>
+            <span class="shrink-0 text-xs tabular-nums text-[#99AAA8]">{count.toLocaleString('es-CL')} registros</span>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-4 text-[11px] leading-5 text-[#99AAA8]">Conteo calculado sobre las fichas que aparecen en el catálogo visible.</p>
+    </section>
+  </section>
+</Layout>
+

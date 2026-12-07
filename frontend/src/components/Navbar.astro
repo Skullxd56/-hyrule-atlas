@@ -1,0 +1,16 @@
+---
+import Triforce from './Triforce.astro';
+const current = Astro.url.pathname;
+---
+<header class="site-header">
+  <nav class="shell nav w-full max-w-[1680px] mx-auto px-6 lg:px-12" aria-label="Navegación principal">
+    <a href="/" class="brand"><Triforce class="brand-mark" /><span>HYRULE <span class="brand-light">COMPENDIUM</span></span></a>
+    <div class="nav-links">
+      <a href="/" aria-current={current === '/' ? 'page' : undefined}>Inicio</a>
+      <a href="/cronologia" aria-current={current === '/cronologia' ? 'page' : undefined}>Cronología</a>
+      <a href="/estadisticas" aria-current={current === '/estadisticas' ? 'page' : undefined}>Estadísticas</a>
+      <a href="/acerca" aria-current={current === '/acerca' ? 'page' : undefined}>Acerca</a>
+      <a class="nav-add" href="/nuevo" aria-current={current === '/nuevo' ? 'page' : undefined}><span aria-hidden="true">+</span> Agregar</a>
+    </div>
+  </nav>
+</header>
