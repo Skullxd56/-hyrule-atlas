@@ -4328,7 +4328,8 @@
         "id": "5f6d186f246bd9a0809d62c7",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/2/24/OoT3D_Ingo_Model.png",
         "original_name": "Ingo",
-        "entity_type": "merchant"
+        "entity_type": "merchant",
+        "entity_label": "HABITANTE / RANCHO LON LON"
       },
       {
         "appearances": [
@@ -12605,7 +12606,8 @@
         "id": "5f6d186f246bd9a0809d6139",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/4/48/OoTNS2_Malon_Model.png",
         "original_name": "Malon",
-        "entity_type": "inhabitant"
+        "entity_type": "inhabitant",
+        "entity_label": "HABITANTE / RANCHO LON LON"
       },
       {
         "appearances": [
@@ -12753,7 +12755,7 @@
         "original_name": "Romani",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/1/15/MM3D_Romani_Model.png",
         "entity_type": "inhabitant",
-        "entity_label": "HABITANTE / HYLIANO"
+        "entity_label": "HABITANTE / RANCHO ROMANI"
       },
       {
         "appearances": [
@@ -21233,7 +21235,7 @@
         "original_name": "Cremia",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/3/3f/MM3D_Cremia_Model.png",
         "entity_type": "inhabitant",
-        "entity_label": "HABITANTE / HYLIANO"
+        "entity_label": "HABITANTE / RANCHO ROMANI"
       },
       {
         "appearances": [
@@ -21577,7 +21579,8 @@
         "id": "5f6d186f246bd9a0809d66d4",
         "image": "https://cdn.wikimg.net/en/zeldawiki/images/3/3c/OoT3D_Talon_Model.png",
         "original_name": "Talon",
-        "entity_type": "inhabitant"
+        "entity_type": "inhabitant",
+        "entity_label": "HABITANTE / RANCHO LON LON"
       },
       {
         "appearances": [

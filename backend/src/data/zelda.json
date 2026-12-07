@@ -1435,7 +1435,8 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Ingo",
-      "entity_type": "merchant"
+      "entity_type": "merchant",
+      "entity_label": "HABITANTE / RANCHO LON LON"
     },
     {
       "appearances": [
@@ -1573,7 +1574,8 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Malon",
-      "entity_type": "inhabitant"
+      "entity_type": "inhabitant",
+      "entity_label": "HABITANTE / RANCHO LON LON"
     },
     {
       "appearances": [
@@ -1940,7 +1942,8 @@
       ],
       "primary_game": "Ocarina of Time",
       "original_name": "Talon",
-      "entity_type": "inhabitant"
+      "entity_type": "inhabitant",
+      "entity_label": "HABITANTE / RANCHO LON LON"
     },
     {
       "appearances": [
@@ -2340,7 +2343,7 @@
       "primary_game": "Majora's Mask",
       "original_name": "Cremia",
       "entity_type": "inhabitant",
-      "entity_label": "HABITANTE / HYLIANO"
+      "entity_label": "HABITANTE / RANCHO ROMANI"
     },
     {
       "appearances": [
@@ -3157,7 +3160,7 @@
       "primary_game": "Majora's Mask",
       "original_name": "Romani",
       "entity_type": "inhabitant",
-      "entity_label": "HABITANTE / HYLIANO"
+      "entity_label": "HABITANTE / RANCHO ROMANI"
     },
     {
       "appearances": [
