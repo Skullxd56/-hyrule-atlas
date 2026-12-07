@@ -1,0 +1,10 @@
+import fs from 'node:fs/promises';
+const root='C:/Users/marti/OneDrive/Documentos/Api-Zelda/frontend/src/';
+const rp=root+'lib/relations.ts',dp=root+'pages/[category]/[id].astro';
+let r=await fs.readFile(rp,'utf8');
+r=r.replace("games:'games', appearances:'games', worked_on:'games'", "games:'games', game_names:'games', appearances:'games', worked_on:'games'");
+await fs.writeFile(rp,r,'utf8');
+let d=await fs.readFile(dp,'utf8');
+d=d.replace("if (record) { addGameAppearance(record.appearances); addGameAppearance(record.games); }", "if (record) { addGameAppearance(record.appearances); addGameAppearance(record.games); addGameAppearance(record.game_names); }");
+await fs.writeFile(dp,d,'utf8');
+console.log('game_names integrado al resolvedor y a la lista unificada de apariciones.');

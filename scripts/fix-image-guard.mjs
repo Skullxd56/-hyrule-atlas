@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+const base='C:/Users/marti/OneDrive/Documentos/Api-Zelda/frontend/src/';
+const ip=base+'pages/index.astro', mp=base+'lib/media.ts';
+let i=await fs.readFile(ip,'utf8');
+const helper="const hasValidCatalogImage = (record: ZeldaRecord) => typeof record.image === 'string' && /^https:\\/\\//i.test(record.image) && !/placehold\\.co/i.test(record.image);";
+i=i.replace(helper+'\n','').replace('let records: CatalogRecord[] = [];',helper+'\nlet records: CatalogRecord[] = [];');
+await fs.writeFile(ip,i,'utf8');
+let m=await fs.readFile(mp,'utf8');
+m=m.replace("function failed(image: HTMLImageElement) {\n  const root = image.closest<HTMLElement>('[data-record-media]');\n  if (root) { delete root.dataset.imageReady; image.remove(); }\n  const card = image.closest<HTMLElement>('.record-card');", "function failed(image: HTMLImageElement) {\n  const card = image.closest<HTMLElement>('.record-card');\n  const root = image.closest<HTMLElement>('[data-record-media]');\n  if (root) { delete root.dataset.imageReady; image.remove(); }");
+await fs.writeFile(mp,m,'utf8');
+console.log('Corregido orden del filtro SSR y captura de tarjeta en el evento error.');

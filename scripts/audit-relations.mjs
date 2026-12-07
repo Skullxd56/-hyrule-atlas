@@ -1,0 +1,15 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const cats=['games','characters','items','monsters','bosses','dungeons','places','staff'];
+const files=[path.join(root,'backend/src/data/zelda.json'),path.join(root,'backend/src/data/fanapisCache.json')];
+const read=async p=>JSON.parse(await fs.readFile(p,'utf8')),write=async(p,x)=>fs.writeFile(p,JSON.stringify(x,null,2)+'\n','utf8');
+const data=await read(files[0]),cache=await read(files[1]),alias=cache.aliases||{};
+const ids=new Map(cats.map(c=>[c,new Set([...(data[c]||[]),...(cache.collections?.[c]||[])].map(r=>r.id))]));
+const canonical=(c,id)=>{let n=id,seen=new Set();while(alias[c]?.[n]&&!seen.has(n)){seen.add(n);n=alias[c][n];}return n;};
+const categoryById=new Map();for(const c of cats)for(const id of ids.get(c))categoryById.set(id,c);
+const fieldCats={games:'games',appearances:'games',worked_on:'games',dungeons:'dungeons',boss:'bosses',bosses:'bosses',inhabitants:'characters',characters:'characters',items:'items',monsters:'monsters',places:'places',staff:'staff',weapons:'items',residents:'characters'};
+const relFields=new Set(Object.keys(fieldCats));let rewrites=0,orphans=[];
+function fix(v,field,where){if(Array.isArray(v))return v.map(x=>fix(x,field,where)).filter(x=>x!==undefined);if(v&&typeof v==='object'){const out={};for(const [k,x]of Object.entries(v)){const y=fix(x,k,where);if(y!==undefined)out[k]=y;}const id=out.id||out._id,title=out.name||out.title;if(id&&/^[a-f\d]{24}$/i.test(String(id))){const c=fieldCats[field]||categoryById.get(String(id));if(c){const target=canonical(c,String(id));if(ids.get(c).has(target)){if(out.id)out.id=target;if(out._id)out._id=target;if(target!==id)rewrites++;}else if(!title){orphans.push(where+': '+id);return undefined;}}}return out;}if(typeof v!=='string')return v;const u=v.match(/^https?:\/\/zelda\.fanapis\.com\/api\/([a-z]+)\/([^/?#]+)/i);if(u){const c=u[1].toLowerCase(),id=decodeURIComponent(u[2]);if(!ids.has(c))return v;const target=canonical(c,id);if(ids.get(c).has(target)){if(id!==target)rewrites++;return 'https://zelda.fanapis.com/api/'+c+'/'+target;}orphans.push(where+': '+v);return undefined;}if(/^[a-f\d]{24}$/i.test(v)){const candidates=fieldCats[field]?[fieldCats[field]]:cats;for(const c of candidates){const target=canonical(c,v);if(ids.get(c).has(target)){if(target!==v)rewrites++;return target;}}orphans.push(where+': '+v);return undefined;}return v;}
+for(const file of files){const json=file.endsWith('fanapisCache.json')?cache:data,collections=json.collections||json;for(const c of cats)for(const r of collections[c]||[])for(const [k,v]of Object.entries(r))if(relFields.has(k)){const next=fix(v,k,c+':'+r.name);if(next===undefined)delete r[k];else r[k]=next;}}
+await write(files[0],data);await write(files[1],cache);
+console.log('IDs de alias canonizados: '+rewrites);console.log('Referencias huérfanas eliminadas: '+orphans.length);if(orphans.length)console.log(orphans.slice(0,10).join('\n'));

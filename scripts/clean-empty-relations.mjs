@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),cats=['games','characters','items','monsters','bosses','dungeons','places','staff'];
+const files=[path.join(root,'backend/src/data/zelda.json'),path.join(root,'backend/src/data/fanapisCache.json')];
+const read=async p=>JSON.parse(await fs.readFile(p,'utf8')),write=async(p,v)=>fs.writeFile(p,JSON.stringify(v,null,2)+'\n','utf8');
+const blank=v=>v===null||v===undefined||(typeof v==='string'&&!v.trim())||(Array.isArray(v)&&v.length===0)||(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===0);
+for(const file of files){const json=await read(file),collections=json.collections||json,counts={};for(const c of cats){let removed=0;function clean(v){if(Array.isArray(v)){const next=[];for(let x of v){x=clean(x);if(blank(x)){removed++;continue;}next.push(x);}return next;}if(v&&typeof v==='object'){for(const [k,x]of Object.entries(v))v[k]=clean(x);return v;}return v;}for(const record of collections[c]||[])for(const [key,value]of Object.entries(record))if(Array.isArray(value))record[key]=clean(value);counts[c]=removed;}await write(file,json);console.log(path.basename(file)+' eliminados '+Object.values(counts).reduce((a,b)=>a+b,0)+' valores vacíos de arrays:',JSON.stringify(counts));}
+const detailPath=path.join(root,'frontend/src/pages/[category]/[id].astro');let d=await fs.readFile(detailPath,'utf8');
+d=d.replace("const uniqueGameAppearances = [...new Map(gameAppearances.map((game) => [game.href || game.label.toLocaleLowerCase('es'), game])).values()];", "const uniqueGameAppearances = [...new Map(gameAppearances.map((game) => [game.href || game.label.toLocaleLowerCase('es'), game])).values()];\nconst visibleGameAppearances = uniqueGameAppearances.filter((item) => item && typeof item.label === 'string' && item.label.trim() !== '');");
+d=d.replace('uniqueGameAppearances.length > 0','visibleGameAppearances.length > 0').replace('uniqueGameAppearances.map((game)', 'visibleGameAppearances.map((game)');
+await fs.writeFile(detailPath,d,'utf8');
+const fieldPath=path.join(root,'frontend/src/components/FieldValue.astro');let f=await fs.readFile(fieldPath,'utf8');
+f=f.replace('if (Array.isArray(entry)) return entry.flatMap((part) => flatten(part, path, key));',"if (Array.isArray(entry)) return entry.filter((part) => part !== null && part !== undefined && !(typeof part === 'string' && !part.trim())).flatMap((part) => flatten(part, path, key));");
+f=f.replace('if (entry && typeof entry === \'object\') return Object.entries(entry).flatMap(([child, part]) => flatten(part, [...path, fieldLabel(child)], child));',"if (entry && typeof entry === 'object') return Object.entries(entry).filter(([, part]) => part !== null && part !== undefined && !(typeof part === 'string' && !part.trim())).flatMap(([child, part]) => flatten(part, [...path, fieldLabel(child)], child));");
+f=f.replace('const entries = flatten(value);','const entries = flatten(value);\nconst visibleEntries = entries.filter((entry) => entry && typeof entry.text === \'string\' && entry.text.trim() !== \'\');');
+f=f.replace('{entries.length ? entries.map((entry)', '{visibleEntries.length ? visibleEntries.map((entry)');
+await fs.writeFile(fieldPath,f,'utf8');
+console.log('Render: filtros aplicados antes de mapear las píldoras.');
