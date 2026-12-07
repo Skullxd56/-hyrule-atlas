@@ -15,6 +15,8 @@ const sets = {
   royalty: new Set(['princess zelda','zelda','sheik','king daphnes','king of red lions','red lion','princess hilda','hilda','princess midna','goddess hylia','hylia','din','nayru','farore','deku tree','great deku tree','venerable deku tree','lord jabu-jabu','jabu-jabu','valoo','levias']),
   dekuRoyalty: new Set(['deku princess','princess deku','deku king','king deku','deku royal family']),
   dekuAdvisors: new Set(['deku butler','mayordomo deku']),
+  clockTownResidents: new Set(['bombers secret society of justice','banker']),
+  beaverFauna: new Set(['beaver bros.','beaver bros','big brother beaver','little brother beaver']),
   companions: new Set(['navi','tatl','tael','midna','fi','ezlo','ciela','linebeck','fairy companion']),
   sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk']),
   sageRoles: new Map([
@@ -34,6 +36,7 @@ const hostility = /\b(enemy|enemies|monster|monsters|hostile|boss|miniboss|attac
 const roleLabels = {
   protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA',
   deku_royalty: 'REALEZA / DEKU', deku_advisor: 'CONSEJERO / DEKU',
+  clock_town_resident: 'HABITANTE / CIUDAD RELOJ', fauna_castor: 'FAUNA / CASTOR',
   sage: 'SABIO', sage_guardian: 'SABIO / GUARDIANA', sage_kokiri: 'SABIO / KOKIRI',
   sage_patriarch: 'SABIO / PATRIARCA', sage_princess: 'SABIO / PRINCESA',
   sage_warrior: 'SABIO / GUERRERA', sage_ancestor: 'SABIO / ANCESTRO',
@@ -125,6 +128,8 @@ function classify(record) {
   const n = englishName(record), shown = displayName(record), both = `${record.original_name || ''} ${record.name || ''}`;
   if (protagonistPattern.test(n) || protagonistPattern.test(shown)) return 'protagonist';
   if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|ganon|majora|vaati|zant|ghirahim|demise|twinrova|malladus|bellum|agahnim|yuga)\b/i.test(both)) return 'antagonist';
+  if (sets.clockTownResidents.has(n) || sets.clockTownResidents.has(shown)) return 'clock_town_resident';
+  if (sets.beaverFauna.has(n) || sets.beaverFauna.has(shown)) return 'fauna_castor';
   if (sets.dekuRoyalty.has(n) || sets.dekuRoyalty.has(shown)) return 'deku_royalty';
   if (sets.dekuAdvisors.has(n) || sets.dekuAdvisors.has(shown)) return 'deku_advisor';
   const specificSage = sets.sageRoles.get(n) || sets.sageRoles.get(shown);
@@ -142,6 +147,12 @@ function classify(record) {
   return 'inhabitant';
 }
 const editorialOverrides = new Map([
+  ['bombers secret society of justice', "Pandilla infantil de Ciudad Reloj liderada por Jim en Majora's Mask, dedicada a realizar buenas acciones y a ayudar a los vecinos con su cuaderno de notas."],
+  ['banker', "Encargado del banco de Ciudad Reloj en Majora's Mask, donde custodia las rupias depositadas por Link y conserva el saldo incluso tras retroceder en el tiempo."],
+  ['beaver bros.', "Pareja de castores que habita en los Rápidos de la Cascada de Termina en Majora's Mask y reta a Link a superar sus circuitos de nado a contrarreloj."],
+  ['beaver bros', "Pareja de castores que habita en los Rápidos de la Cascada de Termina en Majora's Mask y reta a Link a superar sus circuitos de nado a contrarreloj."],
+  ['big brother beaver', "El mayor de los Hermanos Castor en los Rápidos de la Cascada de Termina en Majora's Mask, quien pone a prueba la destreza acuática de Link tras vencer a su hermano menor."],
+  ['little brother beaver', "El menor de los Hermanos Castor en los Rápidos de la Cascada de Termina en Majora's Mask, quien reta a Link a competir en sus circuitos de nado."],
   ['barnes', 'Barnes es el dueño de la tienda de bombas de Kakariko en Twilight Princess y abastece a Link durante su viaje.'],
   ['rutela', 'Rutela fue reina de los Zora y gobernó el Dominio de Zora en Twilight Princess. Su espíritu guía a Link y confía a su hijo la defensa de su pueblo.'],
   ['amira', 'Amira vive en Hateno junto a su familia durante los acontecimientos de Breath of the Wild.'],
@@ -160,10 +171,18 @@ for (const [category, list] of Object.entries(data)) {
   if (!Array.isArray(list)) continue;
   for (const record of list) {
     const original = englishName(record);
-    if (original === 'deku princess') record.name = 'Princesa Deku';
-    if (original === 'deku king') record.name = 'Rey Deku';
-    if (original === 'deku royal family') record.name = 'Familia Real Deku';
-    if (original === 'deku butler') record.name = 'Mayordomo Deku';
+    if (category === 'characters') {
+      record.name = String(record.name || '').trim().replace(/\.+$/, '');
+      if (original === 'beaver bros.' || original === 'beaver bros') record.name = 'Hermanos Castor';
+      if (original === 'big brother beaver') record.name = 'Gran Hermano Castor';
+      if (original === 'little brother beaver') record.name = 'Hermano Pequeño Castor';
+      if (original === 'bombers secret society of justice') record.name = 'Pandilla de los Bombers';
+      if (original === 'banker') record.name = 'Banquero';
+      if (original === 'deku princess') record.name = 'Princesa Deku';
+      if (original === 'deku king') record.name = 'Rey Deku';
+      if (original === 'deku royal family') record.name = 'Familia Real Deku';
+      if (original === 'deku butler') record.name = 'Mayordomo Deku';
+    }
     const override = lore.get(original) || editorialOverrides.get(original);
     if (override) record.description = override;
     else {
@@ -194,10 +213,6 @@ function inferredLore(record) {
   if (/fisher|fishing|angler/i.test(text)) return `${record.name} atiende la pesca y recibe a los visitantes de las aguas de la región${games ? ` en ${games}` : ''}.`;
   if (/musician|singer|tenor|choir|band|dancer|performer|guru-guru/i.test(text)) return `${record.name} es músico y aporta sus melodías a los encuentros de Link${games ? ` en ${games}` : ''}.`;
   if (/ranch|farmer|stable|herder/i.test(text)) return `${record.name} trabaja en el cuidado de los animales y las tareas del rancho${games ? ` en ${games}` : ''}.`;
-  const raceIsUsable = race && !['/', 'unknown', 'desconocido', 'character', 'personaje', 'none', 'null'].includes(normalize(race));
-  const identity = [raceIsUsable ? `de raza ${race}` : '', gender && !['/', 'unknown', 'desconocido', 'none', 'null'].includes(gender) ? `de género ${gender}` : ''].filter(Boolean).join(' y ');
-  if (identity && games) return `${record.name}, ${identity}, aparece en ${games}.`;
-  if (identity) return `${record.name} figura en el compendio ${identity}.`;
   if (games) return `${record.name} aparece en ${games}.`;
   return `${record.name} figura entre los registros del compendio de Hyrule.`;
 }
@@ -225,6 +240,28 @@ for (const record of records) {
   const label = role === 'inhabitant' ? record.entity_label || roleLabels.inhabitant : roleLabels[role];
   counts[label] = (counts[label] || 0) + 1;
 }
+for (const [category, list] of Object.entries(data)) {
+  if (!Array.isArray(list)) continue;
+  for (const record of list) {
+    let description = String(record.description || '');
+    const appearance = description.match(/,?\s+aparece en (.+?)(?:\.|;|$)/i)?.[1]?.trim();
+    const games = gameTitles(record).join(', ') || String(record.primary_game || '').trim();
+    if (category === 'characters' && /, de raza |y de g[eé]nero (?:masculino|femenino|male|female)/i.test(description)) {
+      const context = appearance || (games && games !== 'Saga General' ? games : '');
+      description = context ? `${record.name} aparece en ${context}.` : `${record.name} forma parte de los registros de Hyrule.`;
+    }
+    if (category === 'characters' && /como parte de la vida de Hyrule\. Sus encuentros y v[ií]nculos/i.test(description)) {
+      const context = games && games !== 'Saga General' ? games : appearance?.replace(/ como parte.*$/i, '');
+      description = context ? `${record.name} aparece en ${context}.` : `${record.name} forma parte de los registros de Hyrule.`;
+    }
+    if (category === 'characters' && /no tiene nombre en/i.test(description)) {
+      const firstGame = description.match(/aparece en ([^.;]+)[.;]/i)?.[1]?.trim() || (games !== 'Saga General' ? games : '');
+      const edition = description.match(/no tiene nombre en ([^.]+)\.?/i)?.[1]?.trim();
+      description = `${record.name}${firstGame ? ` aparece en ${firstGame}` : ' aparece en la saga'}${edition ? `; en la edición ${edition} no recibe un nombre propio` : ''}.`;
+    }
+    record.description = description;
+  }
+}
 for (const [category, localRecords] of Object.entries(data)) {
   if (!Array.isArray(localRecords) || !Array.isArray(cache.collections[category])) continue;
   const byId = new Map(localRecords.map((record) => [record.id, record]));
@@ -244,3 +281,5 @@ await writeFile(cachePath, `${JSON.stringify(cache, null, 2)}\n`, 'utf8');
 console.log('Etiquetas:', JSON.stringify(counts));
 console.log('Plantillas reescritas:', rewritten);
 console.log('Plantillas restantes:', records.filter((r) => templatePattern.test(String(r.description || ''))).length);
+console.log('Patrones de raza/género/plantilla/nombre sin nombre restantes:', records.filter((r) => /, de raza |y de g[eé]nero (?:masculino|femenino|male|female)|como parte de la vida de Hyrule\. Sus encuentros y v[ií]nculos|no tiene nombre en/i.test(String(r.description || ''))).length);
+console.log('Nombres con punto final restantes:', records.filter((r) => /\.$/.test(String(r.name || ''))).length);
