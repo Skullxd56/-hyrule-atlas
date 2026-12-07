@@ -12,29 +12,22 @@ const englishName = (record) => normalize(record.original_name || record.name);
 const displayName = (record) => normalize(record.name);
 const protagonistPattern = /^(?:(?:young|toon|wolf|bunny|deku|goron|zora|fierce deity|adult|child|frog|dark)\s+)?link$/i;
 const sets = {
-  royalty: new Set(['princess zelda','zelda','sheik','king daphnes','king of red lions','red lion','princess ruto','ruto','princess hilda','hilda','princess midna','goddess hylia','hylia','din','nayru','farore','deku tree','great deku tree','venerable deku tree','lord jabu-jabu','jabu-jabu','valoo','levias']),
+  royalty: new Set(['princess zelda','zelda','sheik','king daphnes','king of red lions','red lion','princess hilda','hilda','princess midna','goddess hylia','hylia','din','nayru','farore','deku tree','great deku tree','venerable deku tree','lord jabu-jabu','jabu-jabu','valoo','levias']),
   companions: new Set(['navi','tatl','tael','midna','fi','ezlo','ciela','linebeck','fairy companion']),
-  sages: new Set(['darunia','saria','impa','rauru','nabooru','medli','makar','urbosa','mipha','revali','daruk','sidon','riju','teba','yunobo','kaepora gaebora','deku tree sprout','deku sprout','deku king','deku butler']),
+  sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk','sidon','riju','teba','yunobo','deku tree sprout','deku sprout','deku king','deku butler']),
   antagonists: new Set(['ganondorf','ganon','skull kid','majora','vaati','zant','ghirahim','demise','herald of demise','yuga','twinrova','koume','kotake','bellum','malladus','agahnim','cia','king bulblin','zant','yuga ganon','dark link','shadow link','phantom ganon','calamity ganon','demon king ganondorf']),
   fauna: new Set(['cow','dog','cucco','chicken','horse','pig','cat','owl','frog','fish','goat','fox','squirrel','deer','sheep','bee','butterfly','bird','rabbit','crab','turtle','seal','monkey','eagle','parrot','rooster','duck','donkey','seahorse','animal companion','foolish monkey','frog choir','fabulous five froggish tenors','giant turtle','flying rooster','flying cucco','cucco chick','storytelling bird','wind fish','cheval','cloud','puini','storm','mama turtle','magic bee']),
+  artisans: new Set(['carpenter','carpenters','mutoh','gabora','zubora','blacksmith','craftsman']),
+  allies: new Set(['bonooru','pierre','kaepora gaebora','tingle','guru-guru','dampe','dampe the gravedigger']),
+  merchants: new Set(['carpet merchant','beedle','terry','bean seller','mask salesman','happy mask salesman','bazaar owner','bombchu shop owner']),
 };
 const enemyNames = new Set([...(data.monsters || []), ...(data.bosses || [])].flatMap((record) => [record.original_name, record.name].filter(Boolean).map(normalize)));
 const hostility = /\b(enemy|enemies|monster|monsters|hostile|boss|miniboss|attacks?|villain|antagonist|enemigo|monstruo|hostil|jefe|villano|ataca)\b/i;
-function classifyPrevious(record) {
-  const n = englishName(record), shown = displayName(record);
-  if (protagonistPattern.test(n) || protagonistPattern.test(shown)) return 'protagonist';
-  if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|phantom ganon|calamity ganon|twinrova|majora|malladus|demise)\b/i.test(`${record.original_name} ${record.name}`)) return 'antagonist';
-  if (sets.royalty.has(n) || sets.royalty.has(shown) || /^(?:princess|king|queen|goddess)\s+(?:hilda|midna|zelda|daphnes|hylia)$/i.test(record.original_name || '')) return 'royalty';
-  if (sets.companions.has(n) || sets.companions.has(shown) || /\bfairy\b/i.test(`${record.original_name} ${record.name}`)) return 'companion';
-  if (sets.sages.has(n) || sets.sages.has(shown) || /\b(sage|elder|chief|leader)\b/i.test(`${record.original_name} ${record.name}`)) return 'sage';
-  if (sets.fauna.has(n) || sets.fauna.has(shown) || record.entity_type === 'fauna') return 'fauna';
-  if (record.entity_type === 'enemy' || (enemyNames.has(n) && hostility.test(`${record.original_name} ${record.name} ${record.description || ''}`))) return 'enemy';
-  return 'npc';
-}
 const roleLabels = {
   protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA',
   sage: 'SABIO / LÍDER', antagonist: 'ANTAGONISTA', enemy: 'ENEMIGO',
-  fauna: 'FAUNA', npc: 'HABITANTE / MERCADER',
+  fauna: 'FAUNA', merchant: 'MERCADER', artisan: 'ARTESANO / OBRERO',
+  ally: 'ALIADO / ESPECIAL', inhabitant: 'HABITANTE',
 };
 const lore = new Map(Object.entries({
   'princess zelda': 'Princesa heredera del Reino de Hyrule y portadora de la Trifuerza de la Sabiduría, guía de Link en la defensa del reino frente a Ganondorf.',
@@ -71,8 +64,14 @@ const lore = new Map(Object.entries({
   'deku sprout': 'Renuevo del Venerable Árbol Deku que nace en el Bosque Kokiri tras la liberación del Templo del Bosque. Su aparición en Ocarina of Time revela a Link una verdad sobre su origen y anuncia la continuidad del guardián del bosque.',
   'deku butler': "Leal consejero de la realeza de los matorrales Deku en el Palacio Deku de Majora's Mask. Tras perder a su hijo, guía a Link por el sendero que conduce al santuario del bosque.",
   'deku king': "Monarca de los matorrales Deku en el Palacio Deku, en el Pantano del Sur durante Majora's Mask. Su preocupación por la princesa Deku impulsa los sucesos que conducen al Templo del Bosque Catarata.",
+  'bonooru': 'Espantapájaros del Lago Hylia que memoriza la melodía compuesta con la ocarina de Link para acudir en su ayuda en Ocarina of Time.',
+  'carpenter': 'Cuadrilla de obreros liderada por Mutoh, encargada de las construcciones en Kakariko y de reparar el puente del Valle Gerudo en Ocarina of Time.',
+  'carpenters': 'Cuadrilla de obreros liderada por Mutoh, encargada de las construcciones en Kakariko y de reparar el puente del Valle Gerudo en Ocarina of Time.',
+  'carpet merchant': 'Mercader ambulante que viaja sobre una alfombra voladora en el Desierto Encantado, donde vende Bombchus a los viajeros en Ocarina of Time.',
+  'cursed rich man': 'Patriarca de una familia de Kakariko que sufrió una maldición por su codicia y quedó transformado en Skulltula hasta que Link reúne los símbolos de Skulltula Dorada en Ocarina of Time.',
+  'rich man': 'Patriarca de una familia de Kakariko que sufrió una maldición por su codicia y quedó transformado en Skulltula hasta que Link reúne los símbolos de Skulltula Dorada en Ocarina of Time.',
   'beedle': 'Comerciante ambulante que recorre los mares y regiones de Hyrule vendiendo provisiones desde su barco o mochila. Sus tiendas ofrecen suministros útiles a quienes viajan junto a Link.',
-  'terry': 'Comerciante ambulante que recorre las regiones de Hyrule ofreciendo provisiones y artículos para la aventura. Sus puestos acercan suministros a los viajeros lejos de las aldeas.',
+  'terry': 'Comerciante ambulante que recorre las regiones de Hyrule y vende provisiones y artículos para la aventura. Sus puestos acercan suministros a los viajeros lejos de las aldeas.',
   'talon': 'Granjero y padre de Malon, encargado del Rancho Lon Lon en Ocarina of Time. Su afición por dormir contrasta con su cariño por su hija y por los animales del rancho.',
   'malon': 'Hija de Talon y cuidadora de los caballos del Rancho Lon Lon. Malon enseña a Link la canción de Epona y mantiene vivo el rancho durante los cambios que atraviesa Hyrule.',
   'ingo': 'Trabajador del Rancho Lon Lon que aprovecha la ausencia de Talon para apoderarse del negocio. Su ambición lo lleva a maltratar a Epona y a desafiar a Link.',
@@ -85,18 +84,22 @@ const lore = new Map(Object.entries({
   'great fairy of power': 'Gran Hada que habita una fuente encantada y brinda a Link una mejora para afrontar los peligros de Hyrule.',
   'great fairy of wisdom': 'Gran Hada que protege una fuente mágica y ayuda a Link con un don ligado a la exploración y la supervivencia.',
 }));
-const templatePattern = /cumple el papel de|\b(?:dentro del mundo|vinculado a|en la historia de|durante los sucesos de)\s+[^,.]+,\s+[^,.]+\s+cumple|es un personaje[^.]*presente en|es un personaje[^.]*que aparece en distintas aventuras|es un personaje del universo de The Legend of Zelda|su ficha reúne las apariciones y los datos de identidad disponibles/i;
+const templatePattern = /pertenece al pueblo|su ficha conserva los vínculos conocidos|cumple el papel de|\b(?:dentro del mundo|vinculado a|en la historia de|durante los sucesos de)\s+[^,.]+,\s+[^,.]+\s+cumple|es un personaje[^.]*presente en|es un personaje[^.]*que aparece en distintas aventuras|es un personaje del universo de The Legend of Zelda|su ficha reúne las apariciones y los datos de identidad disponibles|Artesano de Ocarina of Time/i;
 const names = new Set([...records.flatMap((r) => [englishName(r), displayName(r)])]);
 function classify(record) {
   const n = englishName(record), shown = displayName(record), both = `${record.original_name || ''} ${record.name || ''}`;
   if (protagonistPattern.test(n) || protagonistPattern.test(shown)) return 'protagonist';
   if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|ganon|majora|vaati|zant|ghirahim|demise|twinrova|malladus|bellum|agahnim|yuga)\b/i.test(both)) return 'antagonist';
+  if (sets.sages.has(n) || sets.sages.has(shown) || /\b(sage|elder|chief|leader)\b/i.test(both)) return 'sage';
   if (sets.royalty.has(n) || sets.royalty.has(shown) || /^(?:princess|king|queen|goddess)\s+(?:zelda|hilda|midna|daphnes|hylia)$/i.test(record.original_name || '')) return 'royalty';
   if (sets.companions.has(n) || sets.companions.has(shown) || /\b(?:great fairy|fairy|sprite)\b/i.test(both)) return 'companion';
-  if (sets.sages.has(n) || sets.sages.has(shown) || /\b(sage|elder|chief|leader)\b/i.test(both)) return 'sage';
   if (sets.fauna.has(n) || sets.fauna.has(shown) || record.entity_type === 'fauna') return 'fauna';
   if (record.entity_type === 'enemy' || (enemyNames.has(n) && hostility.test(both + ' ' + (record.description || '')))) return 'enemy';
-  return 'npc';
+  if (sets.artisans.has(n) || sets.artisans.has(shown) || /carpenter|blacksmith|construction crew|cuadrilla de obreros|herrero|carpinter/i.test(`${both} ${record.description || ''}`)) return 'artisan';
+  const salesDescription = /\b(sell|sells|selling|trade|trades|trading|shop|store|sells?|venta|vende|vender|comercia|intercambia|intercambio|tienda|negocio|trueque|canjea)\b/i.test(String(record.description || ''));
+  if (salesDescription) return 'merchant';
+  if (sets.allies.has(n) || sets.allies.has(shown) || /\b(helper|ally|guide|compa[ñn]ero|ayudante|gu[ií]a)\b/i.test(String(record.description || ''))) return 'ally';
+  return 'inhabitant';
 }
 function gameTitles(record) {
   return [...new Set([...(record.game_names || []), ...(record.appearances || [])].map((v) => typeof v === 'string' ? v.match(/\/games\/([^/?#]+)/i)?.[1] || v : '').map((v) => {
@@ -105,37 +108,38 @@ function gameTitles(record) {
   }).filter(Boolean))];
 }
 function inferredLore(record) {
-  const original = record.original_name || record.name;
-  const text = `${original} ${record.name}`;
-  const game = gameTitles(record)[0] || record.primary_game || 'la saga The Legend of Zelda';
-  const race = String(record.race || '').replace(/^hylian$/i, 'hyliano').replace(/^goron$/i, 'Goron').replace(/^zora$/i, 'Zora');
-  if (/great fairy|fairy|sprite|gran hada|hada/i.test(text)) return `${record.name} protege una fuente mágica de Hyrule y concede ayuda a quienes logran encontrarla. Su don acompaña a Link en ${game}.`;
-  if (/merchant|seller|shop|vendor|trader|bazaar|bazar/i.test(text)) return `Comerciante de ${game}, ${record.name} ofrece productos y provisiones a quienes recorren la región. Su puesto forma parte de la actividad cotidiana de Hyrule y permite a Link prepararse para el viaje.`;
-  if (/guard|soldier|knight|warrior|patrol/i.test(text)) return `Guardia de ${game}, ${record.name} vigila los accesos de su comunidad y protege a sus habitantes. Su presencia refleja las medidas de defensa de la región.`;
-  if (/carpenter|craftsman|builder|blacksmith|worker/i.test(text)) return `Artesano de ${game}, ${record.name} trabaja en los oficios que sostienen la vida de su comunidad. Su actividad está ligada a las construcciones y tareas cotidianas de la región.`;
-  if (/fisher|fishing|angler/i.test(text)) return `Encargado de la pesca en ${game}, ${record.name} recibe a quienes visitan las aguas de la región. El lugar que atiende ofrece una pausa y una actividad opcional durante la aventura.`;
-  if (/musician|singer|tenor|choir|band|dancer|performer|guru-guru/i.test(text)) return `Músico de ${game}, ${record.name} aporta una melodía propia a la vida de la región. La música que interpreta acompaña los encuentros de Link con sus habitantes.`;
-  if (/ranch|farmer|stable|herder|horse/i.test(text)) return `Vinculado a la cría y cuidado de animales en ${game}, ${record.name} mantiene una parte esencial de la vida rural de Hyrule. Su labor conecta la aventura con las comunidades del campo.`;
-  if (race && /deku/i.test(race)) return `Integrante de la comunidad Deku de ${game}, ${record.name} está ligado a la vida del Palacio Deku y del Pantano del Sur. Sus acciones reflejan las costumbres y tensiones de este pueblo.`;
-  if (race && /goron/i.test(race)) return `Habitante Goron de ${game}, ${record.name} pertenece al pueblo que vive en las montañas de Hyrule. Su presencia da cuenta de la comunidad y las costumbres de los Goron.`;
-  if (race && /zora/i.test(race)) return `Habitante Zora de ${game}, ${record.name} pertenece a la comunidad acuática de Hyrule. Su historia se relaciona con la vida y las responsabilidades del Dominio Zora.`;
-  if (race && /gerudo/i.test(race)) return `Integrante del pueblo Gerudo en ${game}, ${record.name} forma parte de la comunidad del desierto. Su presencia muestra una faceta de la vida y las tradiciones de las Gerudo.`;
-  if (race && /lokomo/i.test(race)) return `Miembro del pueblo Lokomo en ${game}, ${record.name} está ligado a la protección de las vías sagradas y al destino de la Torre de los Dioses.`;
-  if (race) return `${record.name} pertenece al pueblo ${race} y aparece en ${game}. Su ficha conserva los vínculos conocidos con esa comunidad y con las aventuras de Link.`;
-  return `${record.name} aparece en ${game} como parte de la vida de Hyrule. Sus encuentros y vínculos con los habitantes acompañan el recorrido de Link en esa aventura.`;
+  const text = `${record.original_name || ''} ${record.name || ''}`;
+  const appearances = gameTitles(record).slice(0, 4);
+  const games = appearances.length ? appearances.join(', ') : String(record.primary_game || '').trim();
+  const race = String(record.race || '').trim().replace(/^hylian$/i, 'hyliano');
+  const gender = String(record.gender || '').trim().toLocaleLowerCase('es');
+  if (/merchant|seller|salesman|shop|vendor|trader|bazaar|bazar|beedle|terry|owner/i.test(text)) return `${record.name} vende provisiones y objetos a los viajeros${games ? ` en ${games}` : ' de Hyrule'}.`;
+  if (/carpenter|craftsman|builder|blacksmith|worker|mutoh|gabora|zubora/i.test(text)) return `${record.name} participa en los trabajos de construcción y reparación de su comunidad${games ? `, como muestran sus apariciones en ${games}` : ''}.`;
+  if (/guard|soldier|knight|warrior|patrol/i.test(text)) return `${record.name} vigila los accesos y participa en la defensa de su región${games ? ` en ${games}` : ''}.`;
+  if (/fisher|fishing|angler/i.test(text)) return `${record.name} atiende la pesca y recibe a los visitantes de las aguas de la región${games ? ` en ${games}` : ''}.`;
+  if (/musician|singer|tenor|choir|band|dancer|performer|guru-guru/i.test(text)) return `${record.name} es músico y aporta sus melodías a los encuentros de Link${games ? ` en ${games}` : ''}.`;
+  if (/ranch|farmer|stable|herder/i.test(text)) return `${record.name} trabaja en el cuidado de los animales y las tareas del rancho${games ? ` en ${games}` : ''}.`;
+  const raceIsUsable = race && !['/', 'unknown', 'desconocido', 'character', 'personaje', 'none', 'null'].includes(normalize(race));
+  const identity = [raceIsUsable ? `de raza ${race}` : '', gender && !['/', 'unknown', 'desconocido', 'none', 'null'].includes(gender) ? `de género ${gender}` : ''].filter(Boolean).join(' y ');
+  if (identity && games) return `${record.name}, ${identity}, aparece en ${games}.`;
+  if (identity) return `${record.name} figura en el compendio ${identity}.`;
+  if (games) return `${record.name} aparece en ${games}.`;
+  return `${record.name} figura entre los registros del compendio de Hyrule.`;
 }
 const counts = Object.fromEntries(Object.values(roleLabels).map((label) => [label, 0]));
 let rewritten = 0;
 for (const record of records) {
-  const role = classify(record);
-  record.entity_type = role;
-  counts[roleLabels[role]]++;
   const original = englishName(record);
   if (original === 'princess ruto' && record.name === 'Princesa ruto') record.name = 'Princesa Ruto';
   if (original === 'deku butler' && record.name === 'Mayordomo deku') record.name = 'Mayordomo Deku';
   const curated = lore.get(original) || lore.get(displayName(record));
-  if (curated) { record.description = curated; continue; }
-  if (templatePattern.test(String(record.description || ''))) { record.description = inferredLore(record); rewritten++; }
+  if (curated) record.description = curated;
+  else if (templatePattern.test(String(record.description || ''))) { record.description = inferredLore(record); rewritten++; }
+  const merchantName = sets.merchants.has(original) || sets.merchants.has(displayName(record));
+  if (merchantName && !/\b(sell|sells|selling|trade|trades|trading|store|shop|venta|vende|vender|comercia|intercambia|intercambio|tienda|negocio|trueque|canjea)\b/i.test(String(record.description || ''))) record.description = `${record.description} En esta entrega vende productos y provisiones a los viajeros.`;
+  const role = classify(record);
+  record.entity_type = role;
+  counts[roleLabels[role]]++;
 }
 const byId = new Map(records.map((record) => [record.id, record]));
 for (const record of cache.collections.characters || []) {
