@@ -13,6 +13,8 @@ const displayName = (record) => normalize(record.name);
 const protagonistPattern = /^(?:(?:young|toon|wolf|bunny|deku|goron|zora|fierce deity|adult|child|frog|dark)\s+)?link$/i;
 const sets = {
   royalty: new Set(['princess zelda','zelda','sheik','king daphnes','king of red lions','red lion','princess hilda','hilda','princess midna','goddess hylia','hylia','din','nayru','farore','deku tree','great deku tree','venerable deku tree','lord jabu-jabu','jabu-jabu','valoo','levias']),
+  dekuRoyalty: new Set(['deku princess','princess deku','deku king','king deku','deku royal family']),
+  dekuAdvisors: new Set(['deku butler','mayordomo deku']),
   companions: new Set(['navi','tatl','tael','midna','fi','ezlo','ciela','linebeck','fairy companion']),
   sages: new Set(['darunia','saria','impa','rauru','nabooru','princess ruto','ruto','medli','makar','urbosa','mipha','revali','daruk']),
   sageRoles: new Map([
@@ -31,6 +33,7 @@ const enemyNames = new Set([...(data.monsters || []), ...(data.bosses || [])].fl
 const hostility = /\b(enemy|enemies|monster|monsters|hostile|boss|miniboss|attacks?|villain|antagonist|enemigo|monstruo|hostil|jefe|villano|ataca)\b/i;
 const roleLabels = {
   protagonist: 'PROTAGONISTA', royalty: 'REALEZA / DEIDAD', companion: 'COMPAÑERO / HADA',
+  deku_royalty: 'REALEZA / DEKU', deku_advisor: 'CONSEJERO / DEKU',
   sage: 'SABIO', sage_guardian: 'SABIO / GUARDIANA', sage_kokiri: 'SABIO / KOKIRI',
   sage_patriarch: 'SABIO / PATRIARCA', sage_princess: 'SABIO / PRINCESA',
   sage_warrior: 'SABIO / GUERRERA', sage_ancestor: 'SABIO / ANCESTRO',
@@ -92,6 +95,10 @@ const lore = new Map(Object.entries({
   'deku sprout': 'Renuevo del Venerable Árbol Deku que nace en el Bosque Kokiri tras la liberación del Templo del Bosque. Su aparición en Ocarina of Time revela a Link una verdad sobre su origen y anuncia la continuidad del guardián del bosque.',
   'deku butler': "Leal consejero de la realeza de los matorrales Deku en el Palacio Deku de Majora's Mask. Tras perder a su hijo, guía a Link por el sendero que conduce al santuario del bosque.",
   'deku king': "Monarca de los matorrales Deku en el Palacio Deku, en el Pantano del Sur durante Majora's Mask. Su preocupación por la princesa Deku impulsa los sucesos que conducen al Templo del Bosque Catarata.",
+  'deku princess': "Hija del Rey Deku y heredera del Palacio Deku en Majora's Mask. Tras ser capturada en el Templo del Bosque Catarata, Link la rescata y la transporta en una botella de regreso ante su padre.",
+  'princess deku': "Hija del Rey Deku y heredera del Palacio Deku en Majora's Mask. Tras ser capturada en el Templo del Bosque Catarata, Link la rescata y la transporta en una botella de regreso ante su padre.",
+  'deku royal family': "La familia real Deku gobierna el Palacio Deku y su reino en el Pantano del Sur durante Majora's Mask.",
+  'ooccoo': 'Ooccoo es una viajera alada que ayuda a Link a regresar a las mazmorras que ya ha visitado en Twilight Princess.',
   'bonooru': 'Espantapájaros del Lago Hylia que memoriza la melodía compuesta con la ocarina de Link para acudir en su ayuda en Ocarina of Time.',
   'carpenter': 'Cuadrilla de obreros liderada por Mutoh, encargada de las construcciones en Kakariko y de reparar el puente del Valle Gerudo en Ocarina of Time.',
   'carpenters': 'Cuadrilla de obreros liderada por Mutoh, encargada de las construcciones en Kakariko y de reparar el puente del Valle Gerudo en Ocarina of Time.',
@@ -118,6 +125,8 @@ function classify(record) {
   const n = englishName(record), shown = displayName(record), both = `${record.original_name || ''} ${record.name || ''}`;
   if (protagonistPattern.test(n) || protagonistPattern.test(shown)) return 'protagonist';
   if (sets.antagonists.has(n) || sets.antagonists.has(shown) || /\b(ganondorf|ganon|majora|vaati|zant|ghirahim|demise|twinrova|malladus|bellum|agahnim|yuga)\b/i.test(both)) return 'antagonist';
+  if (sets.dekuRoyalty.has(n) || sets.dekuRoyalty.has(shown)) return 'deku_royalty';
+  if (sets.dekuAdvisors.has(n) || sets.dekuAdvisors.has(shown)) return 'deku_advisor';
   const specificSage = sets.sageRoles.get(n) || sets.sageRoles.get(shown);
   if (specificSage) return specificSage;
   if (sets.sages.has(n) || sets.sages.has(shown) || /\bsage\b/i.test(both)) return 'sage';
@@ -131,6 +140,41 @@ function classify(record) {
   if (salesDescription) return 'merchant';
   if (sets.allies.has(n) || sets.allies.has(shown) || /\b(helper|ally|guide|compa[ñn]ero|ayudante|gu[ií]a)\b/i.test(String(record.description || ''))) return 'ally';
   return 'inhabitant';
+}
+const editorialOverrides = new Map([
+  ['barnes', 'Barnes es el dueño de la tienda de bombas de Kakariko en Twilight Princess y abastece a Link durante su viaje.'],
+  ['rutela', 'Rutela fue reina de los Zora y gobernó el Dominio de Zora en Twilight Princess. Su espíritu guía a Link y confía a su hijo la defensa de su pueblo.'],
+  ['amira', 'Amira vive en Hateno junto a su familia durante los acontecimientos de Breath of the Wild.'],
+  ['joute', 'Joute es un entusiasta de los caballos que vive en Hateno Village en Breath of the Wild.'],
+  ['gaspra', "Astrónomo de la corte de Tolemac que convoca a la princesa Zelda para combatir a Ganon y rescatar a Link en Zelda's Adventure."],
+  ['shurmak', "Guía de la princesa Zelda en Tolemac; le ofrece consejos para recorrer la región y sus santuarios en Zelda's Adventure."],
+  ['subrosian smelter', 'La fundición Subrosiana despeja el acceso a la Torre de Otoño. Si Link reúne mineral rojo y azul, sus trabajadores pueden forjar mineral duro para fabricar un escudo de hierro o un escudo espejo en Oracle of Seasons.'],
+  ['tick tock', 'Relojero que vive en el pueblo de Horon en Oracle of Seasons.'],
+  ['bella', "Propietaria de una cafetería en Port Town en Freshly-Picked Tingle's Rosy Rupeeland. Compra ingredientes a Tingle y también le vende recetas de zumos que pueden ayudar a curar al periodista."],
+  ['uncle rupee', "Uncle Rupee promete a Tingle la entrada al paraíso de Rupeeland si reúne suficientes rupias. Al comienzo de Freshly-Picked Tingle's Rosy Rupeeland, lo transforma en Tingle y lo impulsa a buscar más riquezas."],
+  ['odolwa', "Odolwa es el jefe del Templo del Bosque Catarata en Majora's Mask. Este guerrero de aspecto tribal blande una enorme espada y mantiene cautivo a uno de los Cuatro Gigantes; su presencia también envenena las aguas del Pantano del Sur."],
+  ['the great deku tree', 'El Gran Árbol Deku es el guardián ancestral de los bosques de Hyrule. En Ocarina of Time protege a los Kokiri y confía a Link la primera misión de su aventura; en The Wind Waker vela por los Koroks del Bosque Prohibido.'],
+]);
+const englishSentencePattern = /^(.+?) es un personaje en (.+?)(?=\.|$)/i;
+for (const [category, list] of Object.entries(data)) {
+  if (!Array.isArray(list)) continue;
+  for (const record of list) {
+    const original = englishName(record);
+    if (original === 'deku princess') record.name = 'Princesa Deku';
+    if (original === 'deku king') record.name = 'Rey Deku';
+    if (original === 'deku royal family') record.name = 'Familia Real Deku';
+    if (original === 'deku butler') record.name = 'Mayordomo Deku';
+    const override = lore.get(original) || editorialOverrides.get(original);
+    if (override) record.description = override;
+    else {
+      const description = String(record.description || '').replace(/\bEl Deku Princess\b/gi, 'La Princesa Deku').replace(/\bDeku Princess\b/gi, 'Princesa Deku');
+      const converted = description.replace(englishSentencePattern, '$1 aparece en $2');
+      if (/\bis a character and item\b/i.test(converted)) {
+        const game = converted.match(/\bin\s+([^.!?]+)[.!?]?$/i)?.[1]?.trim() || 'la saga';
+        record.description = `${record.name} aparece en ${game} y está vinculado a los sucesos de esa aventura.`;
+      } else record.description = converted;
+    }
+  }
 }
 function gameTitles(record) {
   return [...new Set([...(record.game_names || []), ...(record.appearances || [])].map((v) => typeof v === 'string' ? v.match(/\/games\/([^/?#]+)/i)?.[1] || v : '').map((v) => {
@@ -162,6 +206,7 @@ let rewritten = 0;
 for (const record of records) {
   const original = englishName(record);
   if (original === 'princess ruto' && record.name === 'Princesa ruto') record.name = 'Princesa Ruto';
+  if (original === 'deku princess') record.name = 'Princesa Deku';
   if (original === 'deku butler' && record.name === 'Mayordomo deku') record.name = 'Mayordomo Deku';
   const curated = lore.get(original) || lore.get(displayName(record));
   if (curated) record.description = curated;
@@ -180,12 +225,18 @@ for (const record of records) {
   const label = role === 'inhabitant' ? record.entity_label || roleLabels.inhabitant : roleLabels[role];
   counts[label] = (counts[label] || 0) + 1;
 }
-const byId = new Map(records.map((record) => [record.id, record]));
-for (const record of cache.collections.characters || []) {
-  const local = byId.get(record.id);
-  if (local) {
-    record.name = local.name; record.description = local.description; record.entity_type = local.entity_type;
-    if (local.entity_label) record.entity_label = local.entity_label; else delete record.entity_label;
+for (const [category, localRecords] of Object.entries(data)) {
+  if (!Array.isArray(localRecords) || !Array.isArray(cache.collections[category])) continue;
+  const byId = new Map(localRecords.map((record) => [record.id, record]));
+  for (const record of cache.collections[category]) {
+    const local = byId.get(record.id);
+    if (!local) continue;
+    record.name = local.name;
+    record.description = local.description;
+    if (local.entity_type) record.entity_type = local.entity_type;
+    else delete record.entity_type;
+    if (local.entity_label) record.entity_label = local.entity_label;
+    else delete record.entity_label;
   }
 }
 await writeFile(dataPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
